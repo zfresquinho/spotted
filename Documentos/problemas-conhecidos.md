@@ -1,6 +1,6 @@
 # Problemas conhecidos
 
-Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 5 de novembro de 2026.
+Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 23 de novembro de 2026.
 
 Quando um problema for resolvido, mover para a secção **Resolvidos** com a data e o commit.
 
@@ -19,7 +19,7 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 | # | Problema | Onde | Impacto | Correção proposta | Prioridade |
 |---|---|---|---|---|---|
 | A2 | A validação de email aceita `@.` | `register_widget.dart`, `auth.controller.js` | Contas com emails inválidos (já existe uma: utilizador 5) | Validar com expressão regular nos dois lados | Média |
-| A4 | O registo não pede peso nem sexo | `register_widget.dart` | Contas novas não têm estimativa de alcoolemia | Pedir no registo ou no ecrã de perfil | Média |
+| A6 | O servidor aceita peso entre 1 e 29 kg, mas a BD só aceita 30–300 | `auth.controller.js` (`adicionarpeso`), `perfil_editar_dialog.dart` | Peso fora do intervalo devolve erro 500 em vez de uma mensagem | Validar 30–300 no servidor (400) e na app | Baixa |
 
 ## Outros
 
@@ -46,3 +46,4 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 | N9 | `serie()` usa `?? DateTime.now()` | 08/11/2026 | 5aada8e |
 | O2 | O filtro de preço só vai até 3 | 08/11/2026 | 86c764c |
 | O3 | O `AndroidManifest.xml` principal não declara permissões | 08/11/2026 | ebff853 |
+| A4 | O registo não pede peso nem sexo (resolvido no ecrã de perfil) | 23/11/2026 | 2169537 |
