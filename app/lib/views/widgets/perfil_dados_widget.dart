@@ -42,7 +42,9 @@ class PerfilDadosWidget extends StatelessWidget {
                 child: const Text("Adicionar", style: TextStyle(color: Tema.rosa)),
                 )
                 else
+                TextButton(onPressed: onAdicionar, child: 
                 Text("${pesoKg!.toStringAsFixed(0)} kg · $sexo")
+                ),
             ]),
                 const SizedBox(height: 12),
                 const Text("Usados apenas para a estimativa de alcoolemia, nunca apresentados no teu perfil público.",
