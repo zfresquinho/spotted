@@ -1,3 +1,5 @@
+import 'package:spotted/models/bebida.dart';
+
 /// Model: representa um spot tal como chega da API (GET /api/spots).
 class Spot {
   final int id;
@@ -18,48 +20,51 @@ class Spot {
   final double? mediaPreco;
   final double? mediaServico;
   final String? horaFecho;
+  final List<BebidaAvaliada> cocktails;
 
-  const Spot({
-    required this.id,
-    required this.nome,
-    this.descricao,
-    required this.morada,
-    required this.latitude,
-    required this.longitude,
-    required this.nivelPreco,
-    required this.zona,
-    required this.tipo,
-    this.media,
-    required this.nAvaliacoes,
-    this.pessoasAgora,
-    this.horaAbertura,
-    this.mediaAmbiente,
-    this.mediaMusica,
-    this.horaFecho,
-    this.mediaPreco,
-    this.mediaServico
-  });
+  const Spot(
+      {required this.id,
+      required this.nome,
+      this.descricao,
+      required this.morada,
+      required this.latitude,
+      required this.longitude,
+      required this.nivelPreco,
+      required this.zona,
+      required this.tipo,
+      this.media,
+      required this.nAvaliacoes,
+      this.pessoasAgora,
+      this.horaAbertura,
+      this.mediaAmbiente,
+      this.mediaMusica,
+      this.horaFecho,
+      this.mediaPreco,
+      this.mediaServico,
+      this.cocktails = const []});
 
   factory Spot.fromJson(Map<String, dynamic> json) => Spot(
-        id: json['id'] as int,
-        nome: json['nome'] as String,
-        descricao: json['descricao'] as String?,
-        morada: json['morada'] as String,
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-        nivelPreco: json['nivelPreco'] as int,
-        zona: json['zona'] as String,
-        tipo: json['tipo'] as String,
-        media: (json['media'] as num?)?.toDouble(),
-        nAvaliacoes: json['nAvaliacoes'] as int,
-        mediaAmbiente: (json['mediaAmbiente'] as num?)?.toDouble(),
-        pessoasAgora: json['pessoasAgora'] as int?,
-        horaAbertura: json['horaAbertura'] as String?,
-        mediaMusica: (json['mediaMusica'] as num?)?.toDouble(),
-        mediaPreco: (json['mediaPreco'] as num?)?.toDouble(),
-        mediaServico: (json['mediaServico'] as num?)?.toDouble(),
-        horaFecho: (json["horaFecho"] as String?)
-      );
+      id: json['id'] as int,
+      nome: json['nome'] as String,
+      descricao: json['descricao'] as String?,
+      morada: json['morada'] as String,
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
+      nivelPreco: json['nivelPreco'] as int,
+      zona: json['zona'] as String,
+      tipo: json['tipo'] as String,
+      media: (json['media'] as num?)?.toDouble(),
+      nAvaliacoes: json['nAvaliacoes'] as int,
+      mediaAmbiente: (json['mediaAmbiente'] as num?)?.toDouble(),
+      pessoasAgora: json['pessoasAgora'] as int?,
+      horaAbertura: json['horaAbertura'] as String?,
+      mediaMusica: (json['mediaMusica'] as num?)?.toDouble(),
+      mediaPreco: (json['mediaPreco'] as num?)?.toDouble(),
+      mediaServico: (json['mediaServico'] as num?)?.toDouble(),
+      horaFecho: (json["horaFecho"] as String?),
+      cocktails: (json['cocktails'] as List<dynamic>? ?? [])
+    .map((e) => BebidaAvaliada.fromJson(e as Map<String, dynamic>))
+    .toList(),);
 
   String get precoEmEuros => '€' * nivelPreco;
 }

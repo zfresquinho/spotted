@@ -23,3 +23,15 @@ class Bebida {
 
   double get gramasAlcool => volumeMl * teorAlcool / 100 * 0.789;
 }
+
+class BebidaAvaliada {
+  final String nome;
+  final double? media;
+
+  const BebidaAvaliada({required this.nome, required this.media});
+
+  factory BebidaAvaliada.fromJson(Map<String, dynamic> json) => BebidaAvaliada(
+        nome: json["nome"] as String,
+        media: (json["media"] as num?)?.toDouble(),
+      );
+}
