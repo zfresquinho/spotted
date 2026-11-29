@@ -36,6 +36,34 @@ class ApiService {
     return Spot.fromJson(corpo as Map<String, dynamic>);
   }
 
+  Future<String> avaliarSpot({
+    required int idSpot,
+    required int ambiente,
+    required int musica,
+    required int preco,
+    required int servico,
+    String? comentario,
+  }) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/spots/$idSpot/avaliacoes"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({
+        "ambiente": ambiente,
+        "musica": musica,
+        "preco": preco,
+        "servico": servico,
+        "comentario": comentario,
+      }),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 201) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao avaliar o spot");
+    }
+    return corpo["mensagem"] as String;
+  }
+
   //post /api/auth/register
 
   Future<String?> registar({

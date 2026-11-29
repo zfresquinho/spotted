@@ -56,4 +56,21 @@ class SpotController extends ChangeNotifier {
     }
   }
   Future<Spot> obterDetalhes(int id) => _api.obterSpot(id);
+
+  Future<String?> avaliar(int idSpot, int ambiente, int musica, int preco,
+      int servico, String? comentario) async {
+    try {
+      await _api.avaliarSpot(
+        idSpot: idSpot,
+        ambiente: ambiente,
+        musica: musica,
+        preco: preco,
+        servico: servico,
+        comentario: comentario,
+      );
+      return null;
+    } catch (e) {
+      return e.toString().replaceFirst('Exception: ', '');
+    }
+  }
 }
