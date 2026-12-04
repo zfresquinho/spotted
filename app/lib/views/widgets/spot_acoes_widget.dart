@@ -6,13 +6,15 @@ class SpotAcoesWidget extends StatelessWidget {
   final VoidCallback? onAvaliar;
   final VoidCallback? onChat;
   final bool temCheckin;
+  final bool jaAvaliou;
 
   const SpotAcoesWidget(
       {super.key,
       this.onCheckin,
       this.onAvaliar,
       this.onChat,
-      this.temCheckin = false});
+      this.temCheckin = false,
+      this.jaAvaliou = false});
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +24,12 @@ class SpotAcoesWidget extends StatelessWidget {
           children: [
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: temCheckin ? onAvaliar : onCheckin,
+                onPressed: !temCheckin ? onCheckin : (jaAvaliou ? null : onAvaliar),
                 icon: Icon(temCheckin ? Icons.star : Icons.qr_code_scanner),
-                label: Text(temCheckin ? "Avaliar" : "Fazer check-in",
+                label: Text(
+                    !temCheckin
+                        ? "Fazer check-in"
+                        : (jaAvaliou ? "Já avaliaste" : "Avaliar"),
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),
                 style: ElevatedButton.styleFrom(

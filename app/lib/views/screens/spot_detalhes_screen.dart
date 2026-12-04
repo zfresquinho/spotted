@@ -43,6 +43,7 @@ class _SpotDetalhesScreenState extends State<SpotDetalhesScreen> {
     await showDialog(
         context: context, builder: (_) => AvaliarSpotDialog(idSpot: s.id));
     if (!mounted) return;
+    context.read<CheckinController>().carregar();
     setState(() {
       _futuro = context.read<SpotController>().obterDetalhes(widget.spot.id);
     });
@@ -66,6 +67,8 @@ class _SpotDetalhesScreenState extends State<SpotDetalhesScreen> {
         }
         final s = snapshot.data ?? widget.spot;
         final temCheckin = checkins.any((k) => k.idspot == s.id);
+        final jaAvaliou =
+            checkins.any((k) => k.idspot == s.id && k.avaliado);
         return Scaffold(
             backgroundColor: Tema.fundo,
             body: SingleChildScrollView(
@@ -98,6 +101,7 @@ class _SpotDetalhesScreenState extends State<SpotDetalhesScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
                   child: SpotAcoesWidget(
                     temCheckin: temCheckin,
+                    jaAvaliou: jaAvaliou,
                     onCheckin: () => _fazerCheckin(s),
                     onAvaliar: () => _abrirAvaliar(s),
                     onChat: () => ScaffoldMessenger.of(context).showSnackBar(
