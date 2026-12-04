@@ -42,7 +42,22 @@ class _PerfilScreenState extends State<PerfilScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (c.erro != null) {
-      return Center(child: Text(c.erro!));
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(c.erro!),
+            const SizedBox(height: 16),
+            TextButton.icon(
+              onPressed: () => context.read<AuthController>().sair(),
+              icon: const Icon(Icons.logout, color: Tema.rosa),
+              label: const Text("Terminar sessão",
+                  style: TextStyle(
+                      color: Tema.rosa, fontWeight: FontWeight.bold)),
+            ),
+          ],
+        ),
+      );
     }
     if (c.utilizador == null) {
       return const SizedBox.shrink();
