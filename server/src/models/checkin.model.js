@@ -126,9 +126,11 @@ exports.listarAtivos = async (idUtilizador) => {
             c.id_spot,
             c.metodo,
             c.feito_em,
-            s.nome AS spot_nome
+            s.nome AS spot_nome,
+            (a.id_avaliacao IS NOT NULL) AS avaliado
          FROM checkin c
          JOIN spot s ON s.id_spot = c.id_spot
+         LEFT JOIN avaliacao_spot a ON a.id_checkin = c.id_checkin
          WHERE c.id_utilizador = ?
            AND c.terminado_em IS NULL
            AND c.feito_em >= NOW() - INTERVAL 4 HOUR

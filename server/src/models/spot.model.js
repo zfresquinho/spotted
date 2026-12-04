@@ -24,5 +24,31 @@ exports.listar = async ({ zona }) => {
 
 exports.obterPorId = async (id) => {
   const [rows] = await db.query(BASE + ' WHERE s.id_spot = ?' + GROUP, [id]);
-  return rows[0] || null;
+  const spot = rows[0];
+  if(!spot) return null;
+  const [detalhe] = await db.query(`
+    SELECT ROUND(AVG(a.ambiente), 1) AS mediaAmbiente,
+           ROUND(AVG(a.musica), 1)   AS mediaMusica,
+           ROUND(AVG(a.preco), 1)    AS mediaPreco,
+           ROUND(AVG(a.servico), 1)  AS mediaServico,
+           (SELECT COUNT(*) FROM checkin c2
+             WHERE c2.id_spot = ?
+               AND c2.terminado_em IS NULL
+               AND c2.feito_em > NOW() - INTERVAL 4 HOUR) AS pessoasAgora
+    FROM checkin c
+    LEFT JOIN avaliacao_spot a ON a.id_checkin = c.id_checkin
+    WHERE c.id_spot = ?`, [id, id]);
+
+    const [cocktails] = await db.query(`
+  SELECT COALESCE(bs.nome_na_carta, b.nome) AS nome,
+         ROUND(AVG(ab.nota), 1)              AS media
+  FROM bebida_spot bs
+  JOIN bebida b            ON b.id_bebida = bs.id_bebida
+  JOIN avaliacao_bebida ab ON ab.id_bebida_spot = bs.id_bebida_spot
+  WHERE bs.id_spot = ?
+  GROUP BY bs.id_bebida_spot, nome
+  ORDER BY media DESC
+  LIMIT 3`, [id]);
+
+  return  {...spot, ...detalhe[0], cocktails };
 };
