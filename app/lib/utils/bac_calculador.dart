@@ -60,17 +60,25 @@ class BACCalculador {
     if (taxaEm(fimAbsorcao) < limite) {
       return null;
     }
-    // 2. Hora da primeira bebida
-    final t0 = consumos.first.consumidoEm;
+    // 2. Início: no fim da absorção ainda está acima do limite
+    var a = fimAbsorcao;
 
-    // 3. Gramas de álcool bebidos até agora
-    final gramas = consumos.fold<double>(0, (soma, c) => soma + c.gramasAlcool);
+    // 3. Fim: depois de (taxa / beta) horas, a taxa já chegou a zero
+    var b = fimAbsorcao.add(
+        Duration(minutes: (taxaEm(fimAbsorcao) / beta * 60).ceil() + 1));
 
-    // 4. Horas até atingir o limite
-    final horas = (gramas / (r * pesoKg) - limite) / beta;
+    // 4. Bisseção: corta o intervalo ao meio até ficar com menos de 1 minuto
+    while (b.difference(a).inSeconds > 60) {
+      final meio = a.add(Duration(seconds: b.difference(a).inSeconds ~/ 2));
+      if (taxaEm(meio) > limite) {
+        a = meio; // ainda acima: a resposta está à direita
+      } else {
+        b = meio; // já abaixo: a resposta está à esquerda
+      }
+    }
 
-    // 5. Hora estimada de atingir o limite
-    return t0.add(Duration(seconds: (horas * 3600).round()));
+    // 5. Primeiro momento abaixo do limite
+    return b;
   }
 
   List<(DateTime, double)> serie(
