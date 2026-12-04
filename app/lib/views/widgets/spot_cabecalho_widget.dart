@@ -32,7 +32,30 @@ class SpotCabecalhoWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                  Text(spot.nome, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(spot.nome,
+                            style: const TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                      ),
+                      if (spot.horaFecho != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Tema.rosa.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text("Até ${spot.horaFecho!.substring(0, 5)}",
+                              style: const TextStyle(
+                                  color: Tema.rosa,
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                    ],
+                  ),
                   Text("${spot.tipo} · ${spot.morada} · ${spot.precoEmEuros}", style: const TextStyle(color: Tema.textoSecundario)),
                   const SizedBox(height: 8),
                    Row(
