@@ -71,7 +71,7 @@ exports.login = async (req, res, next) => {
 exports.adicionarpeso = async (req, res, next) => {
     try {
         const {pesoKg} = req.body;
-        if(pesoKg <= 0 || typeof pesoKg != "number") {
+        if(pesoKg < 30 || pesoKg > 300 || typeof pesoKg != "number") {
             return res.status(400).json({message: "Peso invalido"})
         }
         const atualizar = await Utilizador.adicionarpeso(req.utilizadorId, pesoKg);

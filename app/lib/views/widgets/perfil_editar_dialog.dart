@@ -33,7 +33,7 @@ class _PerfilEditarDialogState extends State<PerfilEditarDialog> {
 
   Future<void> _guardar() async {
     final peso = double.tryParse(_pesoController.text.replaceAll(",", "."));
-    if (peso == null || peso <= 30 || _sexo == null) {
+    if (peso == null || peso < 30 || peso > 300 || _sexo == null) {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Indica um peso válido e o sexo")));
       return;
