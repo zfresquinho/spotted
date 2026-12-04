@@ -112,3 +112,22 @@ try{
 
 } catch (e) {next (e) };
 };
+exports.exportarDados = async (req, res, next) => {
+  try {
+    const dados = await Utilizador.exportarDados(req.utilizadorId);
+    if (!dados) {
+      return res.status(404).json({message: "User não encontrado"});
+    }
+    res.json(dados);
+  } catch (e) { next(e); }
+};
+
+exports.eliminarConta = async (req, res, next) => {
+  try {
+    const apagado = await Utilizador.eliminar(req.utilizadorId);
+    if (!apagado) {
+      return res.status(404).json({message: "User não encontrado"});
+    }
+    res.status(200).json({message: "Conta eliminada"});
+  } catch (e) { next(e); }
+};

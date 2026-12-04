@@ -266,4 +266,29 @@ class ApiService {
           corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Sexo');
     }
   }
+
+  Future<Map<String, dynamic>> exportarDados() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/auth/exportar"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao exportar dados');
+    }
+    return corpo as Map<String, dynamic>;
+  }
+
+  Future<void> eliminarConta() async {
+    final resposta = await _client.delete(
+      Uri.parse("${Config.apiBaseUrl}/auth/conta"),
+      headers: await _cabecalhos(),
+    );
+    if (resposta.statusCode != 200) {
+      final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao eliminar conta');
+    }
+  }
 }

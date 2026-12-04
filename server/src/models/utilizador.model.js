@@ -64,3 +64,55 @@ exports.obterAccount = async (id) => {
   );
   return rows[0] || null;
 };
+
+exports.exportarDados = async (id) => {
+  const [conta] = await db.query(
+    `SELECT nome, email, data_nascimento AS dataNascimento, peso_kg AS pesoKg,
+            sexo, criado_em AS criadoEm
+     FROM utilizador WHERE id_utilizador = ?`, [id]);
+  if (!conta[0]) return null;
+
+  const [checkins] = await db.query(
+    `SELECT s.nome AS spot, c.metodo, c.feito_em AS feitoEm, c.terminado_em AS terminadoEm
+     FROM checkin c JOIN spot s ON s.id_spot = c.id_spot
+     WHERE c.id_utilizador = ? ORDER BY c.feito_em DESC`, [id]);
+
+  const [avaliacoes] = await db.query(
+    `SELECT s.nome AS spot, a.ambiente, a.musica, a.preco, a.servico,
+            a.comentario, a.criada_em AS criadaEm
+     FROM avaliacao_spot a
+     JOIN checkin c ON c.id_checkin = a.id_checkin
+     JOIN spot s ON s.id_spot = c.id_spot
+     WHERE c.id_utilizador = ?`, [id]);
+
+  const [avaliacoesBebidas] = await db.query(
+    `SELECT COALESCE(bs.nome_na_carta, b.nome) AS bebida, ab.nota,
+            ab.comentario, ab.criada_em AS criadaEm
+     FROM avaliacao_bebida ab
+     JOIN checkin c ON c.id_checkin = ab.id_checkin
+     JOIN bebida_spot bs ON bs.id_bebida_spot = ab.id_bebida_spot
+     JOIN bebida b ON b.id_bebida = bs.id_bebida
+     WHERE c.id_utilizador = ?`, [id]);
+
+  const [consumos] = await db.query(
+    `SELECT b.nome AS bebida, co.consumido_em AS consumidoEm, n.iniciada_em AS noite
+     FROM consumo co
+     JOIN noite n ON n.id_noite = co.id_noite
+     JOIN bebida b ON b.id_bebida = co.id_bebida
+     WHERE n.id_utilizador = ? ORDER BY co.consumido_em DESC`, [id]);
+
+  const [mensagens] = await db.query(
+    `SELECT s.nome AS spot, m.texto, m.enviada_em AS enviadaEm
+     FROM mensagem m JOIN spot s ON s.id_spot = m.id_spot
+     WHERE m.id_utilizador = ?`, [id]);
+
+  return { conta: conta[0], checkins, avaliacoes, avaliacoesBebidas, consumos, mensagens };
+};
+
+exports.eliminar = async (id) => {
+  const [resultado] = await db.query(
+    "DELETE FROM utilizador WHERE id_utilizador = ?",
+    [id],
+  );
+  return resultado.affectedRows > 0;
+};

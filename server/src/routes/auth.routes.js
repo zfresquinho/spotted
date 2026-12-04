@@ -13,4 +13,8 @@ router.put("/sexo", token, authController.adicionarsexo);
 
 router.get("/perfil", token, authController.obterPerfil);
 
+router.get("/exportar", token, authController.exportarDados);
+
+router.delete("/conta", token, authController.eliminarConta);
+
 module.exports = router;

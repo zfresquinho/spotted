@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:spotted/services/api_service.dart';
 import '../models/utilizador.dart';
@@ -33,6 +34,25 @@ class UtilizadorController extends ChangeNotifier {
       return null;
     } catch (e) {
       return "Não foi possível guardar os dados";
+    }
+  }
+
+  Future<String?> exportarDados() async {
+    try {
+      final dados = await _api.exportarDados();
+      return const JsonEncoder.withIndent("  ").convert(dados);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<bool> eliminarConta() async {
+    try {
+      await _api.eliminarConta();
+      utilizador = null;
+      return true;
+    } catch (e) {
+      return false;
     }
   }
 }

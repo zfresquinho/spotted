@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:spotted/controllers/utilizador_controller.dart';
 import 'package:spotted/views/widgets/perfil_cabecalho_widget.dart';
@@ -23,6 +24,61 @@ class _PerfilScreenState extends State<PerfilScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<UtilizadorController>().carregar();
     });
+  }
+
+  Future<void> _eliminar() async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text("Eliminar conta"),
+        content: const Text(
+            "Todos os teus dados (check-ins, avaliações, noites) vão ser apagados. Esta ação não pode ser desfeita."),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text("Cancelar")),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text("Eliminar",
+                  style: TextStyle(color: Tema.rosa))),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+    final ok = await context.read<UtilizadorController>().eliminarConta();
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Não foi possível eliminar a conta")));
+      return;
+    }
+    context.read<AuthController>().sair();
+  }
+
+  Future<void> _exportar() async {
+    final texto = await context.read<UtilizadorController>().exportarDados();
+    if (!mounted) return;
+    if (texto == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Não foi possível exportar os dados")));
+      return;
+    }
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text("Os teus dados"),
+        content: SingleChildScrollView(child: SelectableText(texto)),
+        actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(ClipboardData(text: texto)),
+            child: const Text("Copiar"),
+          ),
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Fechar")),
+        ],
+      ),
+    );
   }
 
   void _abrirDialogo() {
@@ -117,12 +173,14 @@ class _PerfilScreenState extends State<PerfilScreen> {
               Divider(height: 1),
               PerfilLinhaWidget(
                   icone: Icons.download_outlined,
-                  titulo: "Exportar os meus dados"),
+                  titulo: "Exportar os meus dados",
+                  onTap: _exportar),
               const Divider(height: 1, color: Tema.borda),
               PerfilLinhaWidget(
                 icone: Icons.delete_outline,
                 titulo: "Eliminar conta",
                 cor: Tema.rosa,
+                onTap: _eliminar,
               ),
             ],
           ),
