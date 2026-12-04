@@ -19,7 +19,6 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 | # | Problema | Onde | Impacto | Correção proposta | Prioridade |
 |---|---|---|---|---|---|
 | A2 | A validação de email aceita `@.` | `register_widget.dart`, `auth.controller.js` | Contas com emails inválidos (já existe uma: utilizador 5) | Validar com expressão regular nos dois lados | Média |
-| A6 | O servidor aceita peso entre 1 e 29 kg, mas a BD só aceita 30–300 | `auth.controller.js` (`adicionarpeso`), `perfil_editar_dialog.dart` | Peso fora do intervalo devolve erro 500 em vez de uma mensagem | Validar 30–300 no servidor (400) e na app | Baixa |
 
 ## Outros
 
@@ -47,3 +46,4 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 | O2 | O filtro de preço só vai até 3 | 08/11/2026 | 86c764c |
 | O3 | O `AndroidManifest.xml` principal não declara permissões | 08/11/2026 | ebff853 |
 | A4 | O registo não pede peso nem sexo (resolvido no ecrã de perfil) | 23/11/2026 | 2169537 |
+| A6 | O servidor aceitava peso entre 1 e 29 kg, mas a BD só aceita 30–300 | 04/12/2026 | 5f6ed9c |
