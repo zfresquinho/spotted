@@ -5,6 +5,7 @@ class Checkin {
   final DateTime? terminadoem;
   final String metodo;
   final String? spotNome;
+  final bool avaliado;
 
   const Checkin({
     required this.idcheckin,
@@ -13,6 +14,7 @@ class Checkin {
     this.terminadoem,
     required this.metodo,
     this.spotNome,
+    this.avaliado = false,
   });
 
   factory Checkin.fromJson(Map<String, dynamic> json) => Checkin(
@@ -24,5 +26,6 @@ class Checkin {
             : null,
         metodo: json['metodo'] as String,
         spotNome: json['spot_nome'] as String?,
+        avaliado: json['avaliado'] == 1,
       );
 }

@@ -1,5 +1,7 @@
 // Pool de ligações MySQL partilhado por todos os models
 const mysql = require('mysql2/promise');
+const fs = require('fs');
+const path = require('path');
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -11,6 +13,9 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   dateStrings: true,
   decimalNumbers: true,   // latitude, médias… chegam como número e não como texto
+  ssl: process.env.DB_SSL === 'true'
+    ? { ca: fs.readFileSync(path.join(__dirname, '../../ca.pem')) }
+    : undefined,
 });
 
 module.exports = pool;
