@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotted/models/bebida.dart';
+import 'package:spotted/models/utilizador.dart';
 import '../models/consumo.dart';
 import '../models/spot.dart';
 import '../models/checkin.dart';
@@ -224,6 +225,70 @@ class ApiService {
       throw Exception(corpo["erro"] ??
           corpo["message"] ??
           "Erro ${resposta.statusCode} ao terminar check-in");
+    }
+  }
+
+  Future<Utilizador> obterPerfil() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/auth/perfil"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao obter Perfil');
+    }
+    return Utilizador.fromJson(corpo as Map<String, dynamic>);
+  }
+
+  Future<void> atualizarPeso(double peso) async {
+    final resposta = await _client.put(
+      Uri.parse("${Config.apiBaseUrl}/auth/peso"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"pesoKg": peso}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Peso');
+    }
+  }
+
+  Future<void> atualizarsexo(String sexo) async {
+    final resposta = await _client.put(
+      Uri.parse("${Config.apiBaseUrl}/auth/sexo"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"sexo": sexo}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Sexo');
+    }
+  }
+
+  Future<Map<String, dynamic>> exportarDados() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/auth/exportar"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao exportar dados');
+    }
+    return corpo as Map<String, dynamic>;
+  }
+
+  Future<void> eliminarConta() async {
+    final resposta = await _client.delete(
+      Uri.parse("${Config.apiBaseUrl}/auth/conta"),
+      headers: await _cabecalhos(),
+    );
+    if (resposta.statusCode != 200) {
+      final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao eliminar conta');
     }
   }
 }

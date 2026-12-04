@@ -23,6 +23,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
 
   final _mapa = MapController();
   LatLng? _eu;
+  bool _mapaPronto = false;
 
   @override
   void initState() {
@@ -58,10 +59,8 @@ class _SpotsScreenState extends State<SpotsScreen> {
     }
     final pos = await Geolocator.getCurrentPosition();
     if (!mounted) return;
-    setState(() {
-      _eu = LatLng(pos.latitude, pos.longitude);
-      _mapa.move(_eu!, 15);
-    });
+    setState(() => _eu = LatLng(pos.latitude, pos.longitude));
+    if (_mapaPronto) _mapa.move(_eu!, 15);
   }
 
   @override
@@ -140,9 +139,10 @@ class _SpotsScreenState extends State<SpotsScreen> {
 
           return FlutterMap(
             mapController: _mapa,
-            options: const MapOptions(
-              initialCenter: LatLng(38.7223, -9.1393),
-              initialZoom: 13,
+            options: MapOptions(
+              initialCenter: _eu ?? const LatLng(38.7223, -9.1393),
+              initialZoom: _eu != null ? 15 : 13,
+              onMapReady: () => _mapaPronto = true,
             ),
             children: [
               TileLayer(
