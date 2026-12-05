@@ -5,9 +5,9 @@ const db = require('../config/db');
 // Procurar um Spot pelo seu identificador
 exports.obterSpotPorId = async (idSpot) => {
     const [rows] = await db.query(
-        `SELECT id_spot AS id, latitude, longitude
+        `SELECT spo_id AS id, spo_latitude AS latitude, spo_longitude AS longitude
          FROM spot
-         WHERE id_spot = ?`,
+         WHERE spo_id = ?`,
         [idSpot]
     );
 
@@ -17,9 +17,9 @@ exports.obterSpotPorId = async (idSpot) => {
 // Procurar um Spot através do código QR
 exports.obterSpotPorCodigoQR = async (codigoQR) => {
     const [rows] = await db.query(
-        `SELECT id_spot AS id, latitude, longitude
+        `SELECT spo_id AS id, spo_latitude AS latitude, spo_longitude AS longitude
          FROM spot
-         WHERE codigo_qr = ?`,
+         WHERE spo_codigo_qr = ?`,
         [codigoQR]
     );
 
@@ -29,14 +29,14 @@ exports.obterSpotPorCodigoQR = async (codigoQR) => {
 // Consultar check-in ativo de um utilizador num Spot
 exports.obterAtivo = async (idUtilizador, idSpot) => {
     const [rows] = await db.query(
-        `SELECT id_checkin, id_utilizador, id_spot,
-                metodo, feito_em, terminado_em
+        `SELECT che_id AS id_checkin, che_uti_id AS id_utilizador, che_spo_id AS id_spot,
+                che_metodo AS metodo, che_feito_em AS feito_em, che_terminado_em AS terminado_em
          FROM checkin
-         WHERE id_utilizador = ?
-           AND id_spot = ?
-           AND terminado_em IS NULL
-           AND feito_em >= NOW() - INTERVAL 4 HOUR
-         ORDER BY feito_em DESC
+         WHERE che_uti_id = ?
+           AND che_spo_id = ?
+           AND che_terminado_em IS NULL
+           AND che_feito_em >= NOW() - INTERVAL 4 HOUR
+         ORDER BY che_feito_em DESC
          LIMIT 1`,
         [idUtilizador, idSpot]
     );
@@ -60,9 +60,9 @@ exports.criar = async ({ idUtilizador, idSpot, metodo }) => {
 
         // Bloquear temporariamente o registo do utilizador
         const [utilizadores] = await connection.query(
-            `SELECT id_utilizador
+            `SELECT uti_id
              FROM utilizador
-             WHERE id_utilizador = ?
+             WHERE uti_id = ?
              FOR UPDATE`,
             [idUtilizador]
         );
@@ -76,12 +76,12 @@ exports.criar = async ({ idUtilizador, idSpot, metodo }) => {
 
         // Verificar se já existe um check-in ativo no mesmo Spot
         const [ativos] = await connection.query(
-            `SELECT id_checkin
+            `SELECT che_id AS id_checkin
              FROM checkin
-             WHERE id_utilizador = ?
-               AND id_spot = ?
-               AND terminado_em IS NULL
-               AND feito_em >= NOW() - INTERVAL 4 HOUR
+             WHERE che_uti_id = ?
+               AND che_spo_id = ?
+               AND che_terminado_em IS NULL
+               AND che_feito_em >= NOW() - INTERVAL 4 HOUR
              LIMIT 1`,
             [idUtilizador, idSpot]
         );
@@ -97,7 +97,7 @@ exports.criar = async ({ idUtilizador, idSpot, metodo }) => {
 
         const [resultado] = await connection.query(
             `INSERT INTO checkin
-                (id_utilizador, id_spot, metodo)
+                (che_uti_id, che_spo_id, che_metodo)
              VALUES (?, ?, ?)`,
             [idUtilizador, idSpot, metodo]
         );
@@ -122,19 +122,19 @@ exports.criar = async ({ idUtilizador, idSpot, metodo }) => {
 exports.listarAtivos = async (idUtilizador) => {
     const [rows] = await db.query(
         `SELECT
-            c.id_checkin,
-            c.id_spot,
-            c.metodo,
-            c.feito_em,
-            s.nome AS spot_nome,
-            (a.id_avaliacao IS NOT NULL) AS avaliado
+            c.che_id       AS id_checkin,
+            c.che_spo_id   AS id_spot,
+            c.che_metodo   AS metodo,
+            c.che_feito_em AS feito_em,
+            s.spo_nome     AS spot_nome,
+            (a.avs_id IS NOT NULL) AS avaliado
          FROM checkin c
-         JOIN spot s ON s.id_spot = c.id_spot
-         LEFT JOIN avaliacao_spot a ON a.id_checkin = c.id_checkin
-         WHERE c.id_utilizador = ?
-           AND c.terminado_em IS NULL
-           AND c.feito_em >= NOW() - INTERVAL 4 HOUR
-         ORDER BY c.feito_em DESC`,
+         JOIN spot s ON s.spo_id = c.che_spo_id
+         LEFT JOIN avaliacao_spot a ON a.avs_che_id = c.che_id
+         WHERE c.che_uti_id = ?
+           AND c.che_terminado_em IS NULL
+           AND c.che_feito_em >= NOW() - INTERVAL 4 HOUR
+         ORDER BY c.che_feito_em DESC`,
         [idUtilizador]
     );
 
@@ -145,10 +145,10 @@ exports.listarAtivos = async (idUtilizador) => {
 exports.terminar = async (idCheckin, idUtilizador) => {
     const [resultado] = await db.query(
         `UPDATE checkin
-         SET terminado_em = CURRENT_TIMESTAMP
-         WHERE id_checkin = ?
-           AND id_utilizador = ?
-           AND terminado_em IS NULL`,
+         SET che_terminado_em = CURRENT_TIMESTAMP
+         WHERE che_id = ?
+           AND che_uti_id = ?
+           AND che_terminado_em IS NULL`,
         [idCheckin, idUtilizador]
     );
 

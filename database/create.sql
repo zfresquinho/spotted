@@ -1,184 +1,262 @@
 -- =============================================================
--- Spotted — criação da base de dados (MySQL 8)
--- Versão inicial (Sprint 1). Rever com o modelo ER final.
+-- Spotted — criação da base de dados (MySQL 8), segundo a convenção da UC
 -- Uso: mysql -u root -p < database/create.sql
+-- Prefixos:
+--   utilizador uti · zona zon · tipo_spot tip · spot spo · checkin che
+--   avaliacao_spot avs · bebida beb · bebida_spot bsp · avaliacao_bebida avb
+--   noite noi · consumo con · mensagem men · denuncia den · bloqueio blo
 -- =============================================================
 
-SET NAMES utf8mb4;
-DROP DATABASE IF EXISTS spotted;
-CREATE DATABASE spotted CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE spotted;
+set names utf8mb4;
+drop database if exists spotted;
+create database spotted character set utf8mb4 collate utf8mb4_0900_ai_ci;
+use spotted;
 
--- -------------------------------------------------------------
--- Utilizadores
--- -------------------------------------------------------------
-CREATE TABLE utilizador (
-  ut_id_utilizador     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ut_nome              VARCHAR(80)  NOT NULL,
-  ut_email             VARCHAR(120) NOT NULL UNIQUE,
-  ut_password_hash     CHAR(60)     NOT NULL,                  -- bcrypt
-  ut_data_nascimento   DATE         NOT NULL,                  -- validar >= 18 anos na API
-  ut_peso_kg           DECIMAL(5,1) NULL,                      -- opcional (estimativa)
-  ut_sexo              ENUM('M','F') NULL,                     -- opcional (fator de Widmark)
-  ut_aceitou_rgpd_em   DATETIME     NOT NULL,
-  ut_criado_em         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT chk_peso CHECK (peso_kg IS NULL OR peso_kg BETWEEN 30 AND 300)
+create table utilizador (
+					uti_id int unsigned not null auto_increment,
+					uti_nome varchar(80) not null,					#nome do utilizador
+					uti_email varchar(120) not null unique,			#email (login)
+					uti_password_hash char(60) not null,			#hash bcrypt da palavra-passe
+					uti_data_nascimento date not null,				#data de nascimento (validar >= 18 anos na API)
+					uti_peso_kg decimal(5,1),						#peso, opcional (estimativa de alcoolemia)
+					uti_sexo enum('M','F'),							#sexo, opcional (fator de Widmark)
+					uti_aceitou_rgpd_em datetime not null,			#data em que aceitou a política de privacidade
+					uti_criado_em datetime not null default current_timestamp,
+					primary key (uti_id),
+					constraint utilizador_chk_peso check (uti_peso_kg is null or uti_peso_kg between 30 and 300)
 );
 
--- -------------------------------------------------------------
--- Spots
--- -------------------------------------------------------------
-CREATE TABLE zona (
-  id_zona  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nome     VARCHAR(60) NOT NULL UNIQUE                      -- ex.: Bairro Alto, Cais do Sodré
+create table zona (
+					zon_id int unsigned not null auto_increment,
+					zon_nome varchar(60) not null unique,			#ex.: Bairro Alto, Cais do Sodré
+					primary key (zon_id)
 );
 
-CREATE TABLE tipo_spot (
-  id_tipo  TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nome     VARCHAR(30) NOT NULL UNIQUE                      -- Bar, Discoteca, Rooftop…
+create table tipo_spot (
+					tip_id tinyint unsigned not null auto_increment,
+					tip_nome varchar(30) not null unique,			#Bar, Discoteca, Rooftop…
+					primary key (tip_id)
 );
 
-CREATE TABLE spot (
-  id_spot        INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nome           VARCHAR(100) NOT NULL,
-  descricao      VARCHAR(500) NULL,
-  morada         VARCHAR(200) NOT NULL,
-  latitude       DECIMAL(9,6) NOT NULL,
-  longitude      DECIMAL(9,6) NOT NULL,
-  nivel_preco    TINYINT UNSIGNED NOT NULL,                 -- 1 a 4 (€ a €€€€)
-  hora_abertura  TIME NULL,
-  hora_fecho     TIME NULL,
-  codigo_qr      CHAR(36) NOT NULL UNIQUE,                  -- UUID impresso no QR
-  id_zona        INT UNSIGNED NOT NULL,
-  id_tipo        TINYINT UNSIGNED NOT NULL,
-  CONSTRAINT fk_spot_zona FOREIGN KEY (id_zona) REFERENCES zona(id_zona),
-  CONSTRAINT fk_spot_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_spot(id_tipo),
-  CONSTRAINT chk_preco CHECK (nivel_preco BETWEEN 1 AND 4)
+create table spot (
+					spo_id int unsigned not null auto_increment,
+					spo_nome varchar(100) not null,					#nome do spot
+					spo_descricao varchar(500),						#descrição curta
+					spo_morada varchar(200) not null,				#morada
+					spo_latitude decimal(9,6) not null,
+					spo_longitude decimal(9,6) not null,
+					spo_nivel_preco tinyint unsigned not null,		#1 a 4 (€ a €€€€)
+					spo_hora_abertura time,
+					spo_hora_fecho time,
+					spo_codigo_qr char(36) not null unique,			#UUID impresso no QR
+					spo_zon_id int unsigned not null,				#FK para zona
+					spo_tip_id tinyint unsigned not null,			#FK para tipo_spot
+					primary key (spo_id),
+					constraint spot_chk_preco check (spo_nivel_preco between 1 and 4)
 );
 
--- -------------------------------------------------------------
--- Check-in (entidade central: desbloqueia avaliação e chat)
--- -------------------------------------------------------------
-CREATE TABLE checkin (
-  id_checkin     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_utilizador  INT UNSIGNED NOT NULL,
-  id_spot        INT UNSIGNED NOT NULL,
-  metodo         ENUM('QR','GPS') NOT NULL,
-  feito_em       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  terminado_em   DATETIME NULL,                             -- NULL = check-in ativo
-  CONSTRAINT fk_checkin_utilizador FOREIGN KEY (id_utilizador) REFERENCES utilizador(id_utilizador) ON DELETE CASCADE,
-  CONSTRAINT fk_checkin_spot       FOREIGN KEY (id_spot)       REFERENCES spot(id_spot),
-  INDEX idx_checkin_spot_data (id_spot, feito_em)
+create table checkin (
+					che_id int unsigned not null auto_increment,
+					che_uti_id int unsigned not null,				#FK para utilizador
+					che_spo_id int unsigned not null,				#FK para spot
+					che_metodo enum('QR','GPS') not null,			#como foi feito o check-in
+					che_feito_em datetime not null default current_timestamp,
+					che_terminado_em datetime,						#NULL = check-in ativo
+					primary key (che_id),
+					index checkin_idx_spot_data (che_spo_id, che_feito_em)
 );
 
--- -------------------------------------------------------------
--- Avaliação do spot (4 critérios, só com check-in)
--- -------------------------------------------------------------
-CREATE TABLE avaliacao_spot (
-  id_avaliacao   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_checkin     INT UNSIGNED NOT NULL UNIQUE,              -- 1 avaliação por check-in
-  ambiente       TINYINT UNSIGNED NOT NULL,
-  musica         TINYINT UNSIGNED NOT NULL,
-  preco          TINYINT UNSIGNED NOT NULL,
-  servico        TINYINT UNSIGNED NOT NULL,
-  comentario     VARCHAR(500) NULL,
-  criada_em      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_aval_checkin FOREIGN KEY (id_checkin) REFERENCES checkin(id_checkin) ON DELETE CASCADE,
-  CONSTRAINT chk_aval_notas CHECK (ambiente BETWEEN 1 AND 5 AND musica BETWEEN 1 AND 5
-                                   AND preco BETWEEN 1 AND 5 AND servico BETWEEN 1 AND 5)
+create table avaliacao_spot (
+					avs_id int unsigned not null auto_increment,
+					avs_che_id int unsigned not null unique,		#FK para checkin (1 avaliação por check-in)
+					avs_ambiente tinyint unsigned not null,			#nota de 1 a 5
+					avs_musica tinyint unsigned not null,			#nota de 1 a 5
+					avs_preco tinyint unsigned not null,			#nota de 1 a 5
+					avs_servico tinyint unsigned not null,			#nota de 1 a 5
+					avs_comentario varchar(500),
+					avs_criada_em datetime not null default current_timestamp,
+					primary key (avs_id),
+					constraint avaliacao_spot_chk_notas check (avs_ambiente between 1 and 5 and avs_musica between 1 and 5
+					                                           and avs_preco between 1 and 5 and avs_servico between 1 and 5)
 );
 
--- -------------------------------------------------------------
--- Bebidas: catálogo geral + carta de cada spot
--- -------------------------------------------------------------
-CREATE TABLE bebida (
-  id_bebida      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nome           VARCHAR(80) NOT NULL,
-  categoria      ENUM('Cerveja','Vinho','Cocktail','Shot','Destilado','Sem alcool') NOT NULL,
-  volume_ml      SMALLINT UNSIGNED NOT NULL,
-  teor_alcool    DECIMAL(4,1) NOT NULL,                     -- % vol.
-  CONSTRAINT chk_teor CHECK (teor_alcool BETWEEN 0 AND 80)
+create table bebida (
+					beb_id int unsigned not null auto_increment,
+					beb_nome varchar(80) not null,					#nome genérico (catálogo)
+					beb_categoria enum('Cerveja','Vinho','Cocktail','Shot','Destilado','Sem alcool') not null,
+					beb_volume_ml smallint unsigned not null,		#volume de uma dose
+					beb_teor_alcool decimal(4,1) not null,			#% vol.
+					primary key (beb_id),
+					constraint bebida_chk_teor check (beb_teor_alcool between 0 and 80)
 );
 
-CREATE TABLE bebida_spot (
-  id_bebida_spot INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_spot        INT UNSIGNED NOT NULL,
-  id_bebida      INT UNSIGNED NOT NULL,
-  nome_na_carta  VARCHAR(80) NULL,                          -- ex.: "Mojito da Casa"
-  preco_eur      DECIMAL(5,2) NULL,
-  CONSTRAINT fk_bs_spot   FOREIGN KEY (id_spot)   REFERENCES spot(id_spot)     ON DELETE CASCADE,
-  CONSTRAINT fk_bs_bebida FOREIGN KEY (id_bebida) REFERENCES bebida(id_bebida),
-  UNIQUE KEY uq_bebida_spot (id_spot, id_bebida, nome_na_carta)
+create table bebida_spot (
+					bsp_id int unsigned not null auto_increment,
+					bsp_spo_id int unsigned not null,				#FK para spot
+					bsp_beb_id int unsigned not null,				#FK para bebida
+					bsp_nome_na_carta varchar(80),					#ex.: "Mojito da Casa"
+					bsp_preco_eur decimal(5,2),						#preço na carta
+					primary key (bsp_id),
+					unique key bebida_spot_uq (bsp_spo_id, bsp_beb_id, bsp_nome_na_carta)
 );
 
-CREATE TABLE avaliacao_bebida (
-  id_avaliacao_bebida INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_checkin          INT UNSIGNED NOT NULL,
-  id_bebida_spot      INT UNSIGNED NOT NULL,
-  nota                TINYINT UNSIGNED NOT NULL,
-  comentario          VARCHAR(300) NULL,
-  criada_em           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_ab_checkin FOREIGN KEY (id_checkin)     REFERENCES checkin(id_checkin)         ON DELETE CASCADE,
-  CONSTRAINT fk_ab_bs      FOREIGN KEY (id_bebida_spot) REFERENCES bebida_spot(id_bebida_spot) ON DELETE CASCADE,
-  UNIQUE KEY uq_ab (id_checkin, id_bebida_spot),
-  CONSTRAINT chk_ab_nota CHECK (nota BETWEEN 1 AND 5)
+create table avaliacao_bebida (
+					avb_id int unsigned not null auto_increment,
+					avb_che_id int unsigned not null,				#FK para checkin
+					avb_bsp_id int unsigned not null,				#FK para bebida_spot
+					avb_nota tinyint unsigned not null,				#nota de 1 a 5
+					avb_comentario varchar(300),
+					avb_criada_em datetime not null default current_timestamp,
+					primary key (avb_id),
+					unique key avaliacao_bebida_uq (avb_che_id, avb_bsp_id),
+					constraint avaliacao_bebida_chk_nota check (avb_nota between 1 and 5)
 );
 
--- -------------------------------------------------------------
--- A minha noite (privado)
--- -------------------------------------------------------------
-CREATE TABLE noite (
-  id_noite       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_utilizador  INT UNSIGNED NOT NULL,
-  iniciada_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  terminada_em   DATETIME NULL,                             -- NULL = noite ativa
-  CONSTRAINT fk_noite_utilizador FOREIGN KEY (id_utilizador) REFERENCES utilizador(id_utilizador) ON DELETE CASCADE
+create table noite (
+					noi_id int unsigned not null auto_increment,
+					noi_uti_id int unsigned not null,				#FK para utilizador
+					noi_iniciada_em datetime not null default current_timestamp,
+					noi_terminada_em datetime,						#NULL = noite ativa
+					primary key (noi_id)
 );
 
-CREATE TABLE consumo (
-  id_consumo     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_noite       INT UNSIGNED NOT NULL,
-  id_bebida      INT UNSIGNED NOT NULL,
-  id_spot        INT UNSIGNED NULL,                         -- onde bebeu (opcional)
-  consumido_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_consumo_noite  FOREIGN KEY (id_noite)  REFERENCES noite(id_noite)   ON DELETE CASCADE,
-  CONSTRAINT fk_consumo_bebida FOREIGN KEY (id_bebida) REFERENCES bebida(id_bebida),
-  CONSTRAINT fk_consumo_spot   FOREIGN KEY (id_spot)   REFERENCES spot(id_spot)     ON DELETE SET NULL
+create table consumo (
+					con_id int unsigned not null auto_increment,
+					con_noi_id int unsigned not null,				#FK para noite
+					con_beb_id int unsigned not null,				#FK para bebida
+					con_spo_id int unsigned,						#FK para spot (onde bebeu, opcional)
+					con_consumido_em datetime not null default current_timestamp,
+					primary key (con_id)
 );
 
--- -------------------------------------------------------------
--- Chat do spot (mensagens apagadas às 06:00 por tarefa agendada)
--- -------------------------------------------------------------
-CREATE TABLE mensagem (
-  id_mensagem    BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_spot        INT UNSIGNED NOT NULL,
-  id_utilizador  INT UNSIGNED NOT NULL,
-  texto          VARCHAR(500) NOT NULL,
-  enviada_em     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_msg_spot       FOREIGN KEY (id_spot)       REFERENCES spot(id_spot)             ON DELETE CASCADE,
-  CONSTRAINT fk_msg_utilizador FOREIGN KEY (id_utilizador) REFERENCES utilizador(id_utilizador) ON DELETE CASCADE,
-  INDEX idx_msg_spot_data (id_spot, enviada_em)
+create table mensagem (
+					men_id bigint unsigned not null auto_increment,
+					men_spo_id int unsigned not null,				#FK para spot (chat do spot)
+					men_uti_id int unsigned not null,				#FK para utilizador (autor)
+					men_texto varchar(500) not null,
+					men_enviada_em datetime not null default current_timestamp,
+					primary key (men_id),
+					index mensagem_idx_spot_data (men_spo_id, men_enviada_em)
 );
 
-CREATE TABLE denuncia (
-  id_denuncia    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_mensagem    BIGINT UNSIGNED NULL,                      -- fica NULL quando a mensagem expira
-  id_denunciante INT UNSIGNED NOT NULL,
-  id_denunciado  INT UNSIGNED NOT NULL,
-  texto_copia    VARCHAR(500) NOT NULL,                     -- cópia para moderação
-  motivo         VARCHAR(200) NULL,
-  criada_em      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_den_msg   FOREIGN KEY (id_mensagem)    REFERENCES mensagem(id_mensagem)       ON DELETE SET NULL,
-  CONSTRAINT fk_den_autor FOREIGN KEY (id_denunciante) REFERENCES utilizador(id_utilizador) ON DELETE CASCADE,
-  CONSTRAINT fk_den_alvo  FOREIGN KEY (id_denunciado)  REFERENCES utilizador(id_utilizador) ON DELETE CASCADE
+create table denuncia (
+					den_id int unsigned not null auto_increment,
+					den_men_id bigint unsigned,						#FK para mensagem (NULL quando a mensagem expira)
+					den_uti_id_denunciante int unsigned not null,	#FK para utilizador (quem denuncia)
+					den_uti_id_denunciado int unsigned not null,	#FK para utilizador (quem é denunciado)
+					den_texto_copia varchar(500) not null,			#cópia da mensagem para moderação
+					den_motivo varchar(200),
+					den_criada_em datetime not null default current_timestamp,
+					primary key (den_id)
 );
 
-CREATE TABLE bloqueio (
-  id_utilizador  INT UNSIGNED NOT NULL,
-  id_bloqueado   INT UNSIGNED NOT NULL,
-  criado_em      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id_utilizador, id_bloqueado),
-  CONSTRAINT fk_bl_autor FOREIGN KEY (id_utilizador) REFERENCES utilizador(id_utilizador) ON DELETE CASCADE,
-  CONSTRAINT fk_bl_alvo  FOREIGN KEY (id_bloqueado)  REFERENCES utilizador(id_utilizador) ON DELETE CASCADE,
-  CONSTRAINT chk_bl CHECK (id_utilizador <> id_bloqueado)
+create table bloqueio (
+					blo_uti_id int unsigned not null,				#FK para utilizador (quem bloqueia)
+					blo_uti_id_bloqueado int unsigned not null,		#FK para utilizador (quem é bloqueado)
+					blo_criado_em datetime not null default current_timestamp,
+					primary key (blo_uti_id, blo_uti_id_bloqueado),
+					constraint bloqueio_chk_diferentes check (blo_uti_id <> blo_uti_id_bloqueado)
 );
+
+
+-- Foreign Keys
+
+alter table spot
+add constraint spot_fk_zona
+foreign key (spo_zon_id) references zona(zon_id)
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+alter table spot
+add constraint spot_fk_tipo_spot
+foreign key (spo_tip_id) references tipo_spot(tip_id)
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+alter table checkin
+add constraint checkin_fk_utilizador
+foreign key (che_uti_id) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table checkin
+add constraint checkin_fk_spot
+foreign key (che_spo_id) references spot(spo_id)
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+alter table avaliacao_spot
+add constraint avaliacao_spot_fk_checkin
+foreign key (avs_che_id) references checkin(che_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table bebida_spot
+add constraint bebida_spot_fk_spot
+foreign key (bsp_spo_id) references spot(spo_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table bebida_spot
+add constraint bebida_spot_fk_bebida
+foreign key (bsp_beb_id) references bebida(beb_id)
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+alter table avaliacao_bebida
+add constraint avaliacao_bebida_fk_checkin
+foreign key (avb_che_id) references checkin(che_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table avaliacao_bebida
+add constraint avaliacao_bebida_fk_bebida_spot
+foreign key (avb_bsp_id) references bebida_spot(bsp_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table noite
+add constraint noite_fk_utilizador
+foreign key (noi_uti_id) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table consumo
+add constraint consumo_fk_noite
+foreign key (con_noi_id) references noite(noi_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table consumo
+add constraint consumo_fk_bebida
+foreign key (con_beb_id) references bebida(beb_id)
+ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+alter table consumo
+add constraint consumo_fk_spot
+foreign key (con_spo_id) references spot(spo_id)
+ON DELETE SET NULL ON UPDATE NO ACTION;
+
+alter table mensagem
+add constraint mensagem_fk_spot
+foreign key (men_spo_id) references spot(spo_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table mensagem
+add constraint mensagem_fk_utilizador
+foreign key (men_uti_id) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table denuncia
+add constraint denuncia_fk_mensagem
+foreign key (den_men_id) references mensagem(men_id)
+ON DELETE SET NULL ON UPDATE NO ACTION;
+
+alter table denuncia
+add constraint denuncia_fk_utilizador_denunciante
+foreign key (den_uti_id_denunciante) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table denuncia
+add constraint denuncia_fk_utilizador_denunciado
+foreign key (den_uti_id_denunciado) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table bloqueio
+add constraint bloqueio_fk_utilizador
+foreign key (blo_uti_id) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;
+
+alter table bloqueio
+add constraint bloqueio_fk_utilizador_bloqueado
+foreign key (blo_uti_id_bloqueado) references utilizador(uti_id)
+ON DELETE CASCADE ON UPDATE NO ACTION;

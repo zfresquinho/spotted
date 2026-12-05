@@ -1,13 +1,14 @@
 # Base de dados: convenção de nomes
 
-Esta pasta tem duas versões do esquema da BD.
+Os ficheiros desta pasta seguem a **convenção de nomes da UC** e são os que a API (`server/`) usa.
 
 | Ficheiro | Para que serve |
 |---|---|
-| `create.sql`, `populate.sql`, `queries.sql` | Versão **em uso** pela API (`server/`). Não alterar por agora. |
-| `create_convencao.sql`, `populate_convencao.sql` | Mesma estrutura e mesmos dados, com os nomes segundo a **convenção da UC**. Servem para o professor validar e ainda **não** são usadas pelo servidor. |
+| `create.sql` | Cria a BD `spotted` e as 14 tabelas (apaga a BD se já existir). |
+| `populate.sql` | Dados de exemplo fictícios. Correr depois do `create.sql`. |
+| `queries.sql` | Pesquisas relevantes Q1–Q7, para o relatório. |
 
-As duas versões têm as mesmas 14 tabelas, os mesmos tipos, `CHECK`, `UNIQUE`, `ON DELETE` e dados. **Só mudam os nomes.**
+Em relação à versão anterior, as tabelas, os tipos, os `CHECK`, os `UNIQUE`, os `ON DELETE` e os dados são os mesmos. **Só mudaram os nomes das colunas.** Os `SELECT` dos models usam `AS` para a API devolver o mesmo JSON de antes, e por isso a app Flutter não mudou.
 
 ## Regras da convenção
 
@@ -58,30 +59,11 @@ O `checkin` usa `che` e não `chk`, para não se confundir com as restrições `
 - **Duas chaves estrangeiras para a mesma tabela** (`denuncia`, `bloqueio`). O exemplo da UC não tem nenhum caso destes. Ao nome normal acrescenta-se o papel: `den_uti_id_denunciante` e `den_uti_id_denunciado`.
 - **`bloqueio` sem `blo_id`.** Mantém a chave primária composta (`blo_uti_id`, `blo_uti_id_bloqueado`), como no original. Assim o mesmo bloqueio não pode ficar repetido.
 - **`ON DELETE`.** O exemplo usa sempre `NO ACTION`. Aqui mantêm-se as regras do original (`CASCADE` e `SET NULL`), porque a eliminação de conta (RF17) depende delas.
-- **Sem `DROP/CREATE DATABASE`**, como no exemplo. O ficheiro cria só as tabelas, e por isso não apaga a BD `spotted` por engano.
+- **Com `DROP/CREATE DATABASE`** no início do `create.sql`, ao contrário do exemplo, para recriar a BD `spotted` de raiz com um só comando.
 
-## Como testar
-
-Numa BD à parte, sem mexer na `spotted`:
+## Como criar a BD
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE spotted_conv CHARACTER SET utf8mb4"
-mysql -u root -p spotted_conv < database/create_convencao.sql
-mysql -u root -p spotted_conv < database/populate_convencao.sql
-# no fim
-mysql -u root -p -e "DROP DATABASE spotted_conv"
+mysql -u root -p < database/create.sql
+mysql -u root -p spotted < database/populate.sql
 ```
-
-> O utilizador `spotted` do `server/.env` não tem permissão para criar bases de dados. É preciso o `root`.
-
-## ⚠️ Avisos: o que falta mudar se adotarmos a convenção
-
-Os ficheiros `_convencao` ainda **não** substituem os originais. Para passar a usá-los, é preciso:
-
-- [ ] **`database/queries.sql`**: reescrever as 7 consultas (Q1–Q7) com os nomes novos.
-- [ ] **Models do servidor**: todo o SQL de `server/src/models/`, ou seja, `utilizador.model.js`, `spot.model.js`, `checkin.model.js`, `noite.model.js` e `bebida.model.js`.
-  - Os `AS` dos `SELECT` têm de manter os nomes que a app espera (`id`, `nome`, `nivelPreco`, `mediaAmbiente`…). Assim a app Flutter não precisa de mudar.
-  - Nos sítios que usam colunas sem `AS`, os nomes mudam no JSON e é preciso mudar também o controller ou a app. Exemplos: `utilizador.password_hash` no login e `checkin.id_checkin` na avaliação.
-- [ ] **Substituir** `create.sql` e `populate.sql` pelas versões `_convencao` (ou renomeá-las). Voltar a pôr o `DROP/CREATE DATABASE spotted` no início do create.
-- [ ] **Recriar a BD local** e testar todas as rotas no Postman antes de fazer merge.
-- [ ] **Documentação**: atualizar o modelo ER e o `Documentos/api.md` se mostrarem nomes de colunas.
