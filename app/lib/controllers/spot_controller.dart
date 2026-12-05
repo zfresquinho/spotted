@@ -37,8 +37,9 @@ class SpotController extends ChangeNotifier {
       .where((s) =>
           (filtroTipo == null || s.tipo == filtroTipo) &&
           (filtroPreco == null || s.nivelPreco == filtroPreco) &&
-          (filtroPesquisa.isEmpty || s.nome.toLowerCase().contains(filtroPesquisa) ||
-           s.zona.toLowerCase().contains(filtroPesquisa)))
+          (filtroPesquisa.isEmpty ||
+              s.nome.toLowerCase().contains(filtroPesquisa) ||
+              s.zona.toLowerCase().contains(filtroPesquisa)))
       .toList();
 
   Future<void> carregar({int? zona}) async {
@@ -52,6 +53,24 @@ class SpotController extends ChangeNotifier {
     } finally {
       aCarregar = false;
       notifyListeners();
+    }
+  }
+  Future<Spot> obterDetalhes(int id) => _api.obterSpot(id);
+
+  Future<String?> avaliar(int idSpot, int ambiente, int musica, int preco,
+      int servico, String? comentario) async {
+    try {
+      await _api.avaliarSpot(
+        idSpot: idSpot,
+        ambiente: ambiente,
+        musica: musica,
+        preco: preco,
+        servico: servico,
+        comentario: comentario,
+      );
+      return null;
+    } catch (e) {
+      return e.toString().replaceFirst('Exception: ', '');
     }
   }
 }

@@ -69,5 +69,24 @@ class Tema {
                 const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
+        // Diálogos: cartão escuro, cantos redondos, borda subtil (como os cartões da app)
+        dialogTheme: DialogThemeData(
+          backgroundColor: superficie,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: const BorderSide(color: borda),
+          ),
+          titleTextStyle: const TextStyle(
+              color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+          contentTextStyle:
+              const TextStyle(color: textoSecundario, fontSize: 15),
+        ),
+        // Botões de texto (Cancelar, Guardar, Publicar…): cor da marca, a negrito
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: destaque,
+            textStyle: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ),
       );
 }

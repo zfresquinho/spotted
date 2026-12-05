@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotted/models/bebida.dart';
+import 'package:spotted/models/utilizador.dart';
 import '../models/consumo.dart';
 import '../models/spot.dart';
+import '../models/checkin.dart';
 import '../utils/config.dart';
 
 /// Service: única camada que fala com a API REST.
@@ -21,6 +23,46 @@ class ApiService {
     }
     final lista = jsonDecode(utf8.decode(resposta.bodyBytes)) as List<dynamic>;
     return lista.map((e) => Spot.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<Spot> obterSpot(int id) async {
+    final resposta = await _client.get(
+      Uri.parse('${Config.apiBaseUrl}/spots/$id'),
+    );
+    if (resposta.statusCode != 200) {
+      throw Exception('Erro ${resposta.statusCode} ao obter spots');
+    }
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+
+    return Spot.fromJson(corpo as Map<String, dynamic>);
+  }
+
+  Future<String> avaliarSpot({
+    required int idSpot,
+    required int ambiente,
+    required int musica,
+    required int preco,
+    required int servico,
+    String? comentario,
+  }) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/spots/$idSpot/avaliacoes"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({
+        "ambiente": ambiente,
+        "musica": musica,
+        "preco": preco,
+        "servico": servico,
+        "comentario": comentario,
+      }),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 201) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao avaliar o spot");
+    }
+    return corpo["mensagem"] as String;
   }
 
   //post /api/auth/register
@@ -113,6 +155,140 @@ class ApiService {
         .toList();
     final pesoKg = (corpo["pesoKg"] as num?)?.toDouble();
     final sexo = corpo["sexo"] as String?;
-    return (consumos, pesoKg , sexo);
+    return (consumos, pesoKg, sexo);
+  }
+
+  Future<String> checkinQr(String codigoQR) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/checkins/qr"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"codigoQR": codigoQR}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200 && resposta.statusCode != 201) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao fazer check-in");
+    }
+    return corpo["mensagem"] as String;
+  }
+
+  Future<String> checkinGps({
+    required int idSpot,
+    required double latitude,
+    required double longitude,
+    required double accuracy,
+  }) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/checkins/gps"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({
+        "idSpot": idSpot,
+        "latitude": latitude,
+        "longitude": longitude,
+        "accuracy": accuracy,
+      }),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200 && resposta.statusCode != 201) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao fazer check-in");
+    }
+    return corpo["mensagem"] as String;
+  }
+
+  Future<List<Checkin>> listarCheckinAtivos() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/checkins/ativos"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao obter check-ins ativos");
+    }
+    final lista = corpo as List<dynamic>;
+    return lista
+        .map((e) => Checkin.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<void> terminarCheckin(int idCheckin) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/checkins/$idCheckin/checkout"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao terminar check-in");
+    }
+  }
+
+  Future<Utilizador> obterPerfil() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/auth/perfil"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao obter Perfil');
+    }
+    return Utilizador.fromJson(corpo as Map<String, dynamic>);
+  }
+
+  Future<void> atualizarPeso(double peso) async {
+    final resposta = await _client.put(
+      Uri.parse("${Config.apiBaseUrl}/auth/peso"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"pesoKg": peso}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Peso');
+    }
+  }
+
+  Future<void> atualizarsexo(String sexo) async {
+    final resposta = await _client.put(
+      Uri.parse("${Config.apiBaseUrl}/auth/sexo"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"sexo": sexo}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Sexo');
+    }
+  }
+
+  Future<Map<String, dynamic>> exportarDados() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/auth/exportar"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao exportar dados');
+    }
+    return corpo as Map<String, dynamic>;
+  }
+
+  Future<void> eliminarConta() async {
+    final resposta = await _client.delete(
+      Uri.parse("${Config.apiBaseUrl}/auth/conta"),
+      headers: await _cabecalhos(),
+    );
+    if (resposta.statusCode != 200) {
+      final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao eliminar conta');
+    }
   }
 }
