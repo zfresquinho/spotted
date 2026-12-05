@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:spotted/controllers/spot_controller.dart';
+import 'package:spotted/utils/tema.dart';
 
 class AvaliarSpotDialog extends StatefulWidget {
   final int idSpot;
@@ -12,6 +13,7 @@ class AvaliarSpotDialog extends StatefulWidget {
 
 class _AvaliarSpotDialogState extends State<AvaliarSpotDialog> {
   final _comentarioController = TextEditingController();
+  String? _aviso; // erro mostrado dentro do painel
   final Map<String, int> _notas = {
     "ambiente": 0,
     "musica": 0,
@@ -27,8 +29,7 @@ class _AvaliarSpotDialogState extends State<AvaliarSpotDialog> {
 
   Future<void> _publicar() async {
     if (_notas.values.contains(0)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Dá uma nota a cada critério")));
+      setState(() => _aviso = "Dá uma nota a cada critério");
       return;
     }
     final comentario = _comentarioController.text.trim();
@@ -42,7 +43,7 @@ class _AvaliarSpotDialogState extends State<AvaliarSpotDialog> {
         );
     if (!mounted) return;
     if (erro != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(erro)));
+      setState(() => _aviso = erro);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Avaliação publicada")));
@@ -72,32 +73,44 @@ class _AvaliarSpotDialogState extends State<AvaliarSpotDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text("Avaliar spot"),
-      content: SingleChildScrollView(
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 24),
+      child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const Text("Avaliar spot",
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
             _linha("Ambiente", "ambiente"),
             _linha("Música", "musica"),
             _linha("Preço", "preco"),
             _linha("Serviço", "servico"),
+            const SizedBox(height: 16),
             TextField(
               controller: _comentarioController,
               maxLength: 500,
               maxLines: 3,
+              onTapOutside: (_) => FocusScope.of(context).unfocus(),
               decoration:
                   const InputDecoration(labelText: "Comentário (opcional)"),
             ),
+            const SizedBox(height: 16),
+            if (_aviso != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(_aviso!, style: const TextStyle(color: Tema.rosa)),
+              ),
+            ElevatedButton(onPressed: _publicar, child: const Text("Publicar")),
+            TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text("Cancelar")),
           ],
         ),
       ),
-      actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancelar")),
-        TextButton(onPressed: _publicar, child: const Text("Publicar")),
-      ],
     );
   }
 }

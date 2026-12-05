@@ -40,8 +40,15 @@ class _SpotDetalhesScreenState extends State<SpotDetalhesScreen> {
   }
 
   Future<void> _abrirAvaliar(Spot s) async {
-    await showDialog(
-        context: context, builder: (_) => AvaliarSpotDialog(idSpot: s.id));
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Tema.superficie,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      builder: (_) => AvaliarSpotDialog(idSpot: s.id),
+    );
     if (!mounted) return;
     context.read<CheckinController>().carregar();
     setState(() {
