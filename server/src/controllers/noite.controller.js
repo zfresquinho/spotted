@@ -14,6 +14,7 @@ exports.registarConsumo = async (req, res, next) => {
         if(!bebida){
             return res.status(404).json({message: "Bebida não encontrada"});
         }
+        await Noite.fecharParadas(req.utilizadorId); // 6 h sem bebidas = noite nova
         const noite = await Noite.obterAtiva(req.utilizadorId);
         const idNoite = noite ? noite.id : await Noite.criarNoite(req.utilizadorId);
 
@@ -27,6 +28,7 @@ exports.registarConsumo = async (req, res, next) => {
 
     exports.obterConsumos = async (req, res, next) => {
         try{
+            await Noite.fecharParadas(req.utilizadorId);
             const noite = await Noite.obterAtiva(req.utilizadorId);
             const perfil = await Utilizador.obterPerfil(req.utilizadorId);
             if(!perfil){
@@ -47,6 +49,7 @@ exports.registarConsumo = async (req, res, next) => {
 
 exports.listarNoites = async (req, res, next) => {
     try {
+        await Noite.fecharParadas(req.utilizadorId);
         const noites = await Noite.listarNoites(req.utilizadorId);
         res.status(200).json(noites);
     } catch (e) {
