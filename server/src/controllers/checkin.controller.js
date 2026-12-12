@@ -1,5 +1,6 @@
 
 const Checkin = require('../models/checkin.model');
+const Avaliacao = require('../models/avaliacao.model');
 
 // Configurações de GPS
 const RAIO_GPS = Number(process.env.CHECKIN_GPS_RADIUS_METERS) || 100;
@@ -135,6 +136,42 @@ exports.listarAtivos = async (req, res, next) => {
         const checkins = await Checkin.listarAtivos(req.utilizadorId);
         res.json(checkins);
     } catch (error) {
+        next(error);
+    }
+};
+
+// RF15: avaliar uma bebida da carta do spot do check-in
+exports.avaliarBebida = async (req, res, next) => {
+    try {
+        const idCheckin = Number(req.params.id);
+        const idBebidaSpot = Number(req.body?.idBebidaSpot);
+        const nota = req.body?.nota;
+        const comentario = req.body?.comentario;
+
+        if (!Number.isInteger(idCheckin) || idCheckin <= 0 ||
+            !Number.isInteger(idBebidaSpot) || idBebidaSpot <= 0) {
+            return res.status(400).json({ erro: 'Check-in ou bebida inválidos.' });
+        }
+        if (!Number.isInteger(nota) || nota < 1 || nota > 5) {
+            return res.status(400).json({ erro: 'A nota tem de ser um número inteiro de 1 a 5.' });
+        }
+        if (comentario != null && (typeof comentario !== 'string' || comentario.length > 300)) {
+            return res.status(400).json({ erro: 'O comentário tem de ter no máximo 300 caracteres.' });
+        }
+
+        const valida = await Checkin.bebidaNaCartaDoCheckin(idCheckin, req.utilizadorId, idBebidaSpot);
+        if (!valida) {
+            return res.status(403).json({
+                erro: 'Só podes avaliar bebidas da carta do spot onde tens check-in ativo.'
+            });
+        }
+
+        await Avaliacao.criarBebida({ idCheckin, idBebidaSpot, nota, comentario });
+        res.status(201).json({ mensagem: 'Avaliação da bebida publicada.' });
+    } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ erro: 'Já avaliaste esta bebida nesta visita.' });
+        }
         next(error);
     }
 };

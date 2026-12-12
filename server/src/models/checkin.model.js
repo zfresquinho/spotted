@@ -175,3 +175,48 @@ exports.listarSpotsVisitados = async (idUtilizador) => {
     );
     return rows;
 };
+
+// RF15: depois de registar uma bebida, vê se a pessoa a pode avaliar:
+// check-in ativo (menos de 4 h, sem checkout) num spot que tem esta bebida
+// na carta, e ainda sem avaliação dessa bebida nesse check-in.
+// Devolve o que a app precisa para o diálogo, ou null.
+exports.bebidaParaAvaliar = async (idUtilizador, idBebida) => {
+    const [rows] = await db.query(
+        `SELECT
+            c.che_id                                   AS idCheckin,
+            bs.bsp_id                                  AS idBebidaSpot,
+            s.spo_nome                                 AS spot,
+            COALESCE(bs.bsp_nome_na_carta, b.beb_nome) AS bebida
+         FROM checkin c
+         JOIN spot s         ON s.spo_id = c.che_spo_id
+         JOIN bebida_spot bs ON bs.bsp_spo_id = c.che_spo_id AND bs.bsp_beb_id = ?
+         JOIN bebida b       ON b.beb_id = bs.bsp_beb_id
+         LEFT JOIN avaliacao_bebida ab
+                ON ab.avb_che_id = c.che_id AND ab.avb_bsp_id = bs.bsp_id
+         WHERE c.che_uti_id = ?
+           AND c.che_terminado_em IS NULL
+           AND c.che_feito_em >= NOW() - INTERVAL 4 HOUR
+           AND ab.avb_id IS NULL
+         ORDER BY c.che_feito_em DESC
+         LIMIT 1`,
+        [idBebida, idUtilizador]
+    );
+    return rows[0] || null;
+};
+
+// RF15: confirma que o check-in é desta pessoa, está ativo
+// e que a bebida (linha da carta) é do spot desse check-in.
+exports.bebidaNaCartaDoCheckin = async (idCheckin, idUtilizador, idBebidaSpot) => {
+    const [rows] = await db.query(
+        `SELECT bs.bsp_id AS idBebidaSpot
+         FROM checkin c
+         JOIN bebida_spot bs ON bs.bsp_spo_id = c.che_spo_id
+         WHERE c.che_id = ?
+           AND c.che_uti_id = ?
+           AND c.che_terminado_em IS NULL
+           AND c.che_feito_em >= NOW() - INTERVAL 4 HOUR
+           AND bs.bsp_id = ?`,
+        [idCheckin, idUtilizador, idBebidaSpot]
+    );
+    return rows[0] || null;
+};

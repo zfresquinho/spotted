@@ -127,7 +127,9 @@ class ApiService {
         .toList();
   }
 
-  Future<Consumo> registarConsumo(int idBebida) async {
+  /// Devolve o consumo e, se a bebida puder ser avaliada (RF15), os dados
+  /// para o diálogo; senão o segundo valor é null.
+  Future<(Consumo, BebidaParaAvaliar?)> registarConsumo(int idBebida) async {
     final resposta = await _client.post(
       Uri.parse("${Config.apiBaseUrl}/noites/atual/consumos"),
       headers: await _cabecalhos(),
@@ -138,7 +140,34 @@ class ApiService {
       throw Exception(
           corpo["message"] ?? "Erro ${resposta.statusCode} ao registar bebida");
     }
-    return Consumo.fromJson(corpo as Map<String, dynamic>);
+    final json = corpo as Map<String, dynamic>;
+    final avaliar = json["avaliar"] == null
+        ? null
+        : BebidaParaAvaliar.fromJson(json["avaliar"] as Map<String, dynamic>);
+    return (Consumo.fromJson(json), avaliar);
+  }
+
+  Future<void> avaliarBebida({
+    required int idCheckin,
+    required int idBebidaSpot,
+    required int nota,
+    String? comentario,
+  }) async {
+    final resposta = await _client.post(
+      Uri.parse("${Config.apiBaseUrl}/checkins/$idCheckin/avaliacoes-bebida"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({
+        "idBebidaSpot": idBebidaSpot,
+        "nota": nota,
+        "comentario": comentario,
+      }),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 201) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao avaliar a bebida");
+    }
   }
 
   Future<(List<Consumo>, double?, String?)> obterNoiteAtual() async {
