@@ -9,8 +9,8 @@
 | **5. Unidade(s) curricular(es)** | Projeto de Desenvolvimento Móvel · Programação de Dispositivos Móveis · Bases de Dados · Redes e Comunicação de Dados · Interfaces e Usabilidade · Matemática Discreta |
 | **6. Docente(s)** | Fabio Guilherme (Projeto de Desenvolvimento Móvel) · João Monge (Programação de Dispositivos Móveis) · Miguel Boavida (Bases de Dados) · Nathan Campos e Pedro Rosa (Redes e Comunicação de Dados) · Paula Neves (Interfaces e Usabilidade) · André Torcato e Ricardo Sousa (Matemática Discreta) |
 | **7. Estudantes participantes** | Ver tabela abaixo |
-| **8. Palavras-chave** | Vida noturna; geolocalização; check-in por QR Code; avaliações verificadas; chat por local; consumo responsável; estimativa de alcoolemia; Flutter; Node.js; MySQL |
-| **9. Tecnologias utilizadas** | Flutter 3 / Dart, Node.js 20, Express, Socket.io, MySQL 8, OpenStreetMap (flutter_map), Figma, GitHub, GitHub Projects, Postman |
+| **8. Palavras-chave** | Vida noturna; geolocalização; check-in por QR Code; avaliações verificadas; consumo responsável; estimativa de alcoolemia; método da bisseção; Flutter; Node.js; MySQL |
+| **9. Tecnologias utilizadas** | Flutter 3 / Dart, Node.js 20, Express, MySQL 8 (Aiven), Render, flutter_map com mapas CARTO/OpenStreetMap, JWT, bcrypt, Figma, GitHub, GitHub Projects, Postman |
 
 ## Estudantes
 
@@ -22,7 +22,7 @@
 
 ## 10. Resumo curto
 
-A Spotted é uma app móvel para a vida noturna de Lisboa. Mostra num mapa bares, discotecas e rooftops e permite ao utilizador fazer check-in no local através de um código QR ou do GPS. O check-in desbloqueia avaliações verificadas do spot e dos cocktails e o acesso a um chat efémero com quem está no mesmo sítio, cujas mensagens desaparecem às 06:00. A app inclui ainda um contador de bebidas que estima a taxa de álcool no sangue através do modelo de Widmark e de métodos numéricos (Newton e bisseção), indica a hora a partir da qual a estimativa desce abaixo de 0,5 g/L e sugere transporte alternativo quando o utilizador não deve conduzir. O projeto foi desenvolvido em Flutter, com uma API REST em Node.js e base de dados MySQL, seguindo a arquitetura MVC e os princípios do RGPD. *(≈ 130 palavras)*
+A Spotted é uma app móvel para a vida noturna de Lisboa. Mostra num mapa 31 bares, discotecas e rooftops, com filtros, fichas detalhadas e os spots com mais gente no momento. O utilizador faz check-in no local por código QR ou por GPS (a menos de 100 m), e só com check-in pode avaliar o spot e as bebidas, o que torna as avaliações verificadas. A app inclui um contador de bebidas que estima a taxa de álcool no sangue com o modelo de Widmark, calcula pelo método da bisseção a hora a que a estimativa desce abaixo de 0,5 g/L e, acima desse valor, sugere transporte para casa. O projeto usa Flutter, uma API REST em Node.js e MySQL, em arquitetura MVC, e segue o RGPD (exportar e eliminar a conta). *(≈ 130 palavras)*
 
 ## Repositório
 

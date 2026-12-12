@@ -17,7 +17,7 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 | Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) · [.docx](Documentos/g09-relatorio-intermedio.docx) |
 | Relatório final | 11/12/2026 | — | — |
 | Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) · [testes das rotas](postman/RESULTADOS.md) | — |
-| Manual do utilizador | 11/12/2026 | — | — |
+| Manual do utilizador | 11/12/2026 | [manual-utilizador.md](Documentos/manual-utilizador.md) | — |
 
 - 📁 [Memória e arquivo documental](Spotted/) (estrutura obrigatória do ponto 9.2.3 do briefing) · [guia do arquivo](Documentos/guia-arquivo.md)
 - 🎨 Figma: [Protótipo Spotted](https://www.figma.com/design/QpbrqDKeT3QHM4EgVSrmUi/Sem-t%C3%ADtulo?node-id=0-1&t=7jvGWiV2OBHeQSxG-1)
