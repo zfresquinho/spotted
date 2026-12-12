@@ -9,7 +9,6 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
-
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -23,26 +22,47 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   @override
-  Widget build(BuildContext context ){
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Tema.fundo,
       body: paginas[indiceAtual],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: indiceAtual,
-        type: BottomNavigationBarType.fixed,
-        onTap: (novoindice){
-          setState (() => indiceAtual = novoindice);
-      },
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), 
-        label: "Home"),
-        BottomNavigationBarItem(icon: Icon(Icons.qr_code_scanner),
-        label: "Check-In"),
-        BottomNavigationBarItem(icon: Icon(Icons.access_time), 
-        label:"Minha Noite"),
-        BottomNavigationBarItem(icon: Icon(Icons.account_circle), 
-        label:"Account")
-      ],
+      // Barra de baixo como no Figma: linha fina por cima, ícones de contorno,
+      // nomes em português e o separador escolhido em rosa.
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: Tema.borda)),
+        ),
+        child: BottomNavigationBar(
+          currentIndex: indiceAtual,
+          type: BottomNavigationBarType.fixed,
+          onTap: (novoindice) => setState(() => indiceAtual = novoindice),
+          backgroundColor: Tema.fundo,
+          elevation: 0,
+          selectedItemColor: Tema.rosa,
+          unselectedItemColor: Tema.textoSecundario,
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0.2),
+          unselectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w500, letterSpacing: 0.2),
+          items: const [
+            BottomNavigationBarItem(
+                icon: Icon(Icons.place_outlined),
+                activeIcon: Icon(Icons.place),
+                label: "Mapa"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.qr_code_scanner), label: "Check-in"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.access_time),
+                activeIcon: Icon(Icons.access_time_filled),
+                label: "A minha noite"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.account_circle_outlined),
+                activeIcon: Icon(Icons.account_circle),
+                label: "Perfil"),
+          ],
+        ),
       ),
     );
   }

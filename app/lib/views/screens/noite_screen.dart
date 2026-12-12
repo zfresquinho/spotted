@@ -1,3 +1,4 @@
+import 'package:spotted/views/widgets/cabecalho_ecra_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:spotted/views/widgets/bebida_botton_widget.dart';
@@ -56,25 +57,12 @@ class _NoiteScreenState extends State<NoiteScreen> {
 
     return SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
-      Row(
-        children: [
-          const Expanded(
-            child: Text("A minha noite",
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-          ),
-          if (desde != null)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
-                color: Tema.superficie,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Text("desde ${_hm(desde)}",
-                  style: const TextStyle(color: Tema.textoSecundario)),
-            ),
-        ],
+      CabecalhoEcra(
+        titulo: "A minha noite",
+        subtitulo: desde != null
+            ? "Desde as ${_hm(desde)}"
+            : "Ainda sem bebidas esta noite",
       ),
-      const SizedBox(height: 20),
       if (c.aCarregar) const LinearProgressIndicator(),
       if (c.erro != null)
         Text(c.erro!, style: const TextStyle(color: Tema.seguranca)),

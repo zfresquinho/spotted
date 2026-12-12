@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../controllers/bebida_controller.dart';
 import '../../models/bebida.dart';
 import '../../utils/tema.dart';
+import 'avaliar_bebida_dialog.dart';
 
 /// Os botões "Adicionar bebida". Tocar num botão abre um balão por cima
 /// dos botões com as bebidas dessa categoria; tocar numa bebida regista-a (RF09).
@@ -44,11 +45,23 @@ class _BotoesBebidaState extends State<BotoesBebida> {
 
   Future<void> _registar(Bebida b) async {
     _balao.hide();
-    await context.read<NoiteController>().adicionarBebida(b.id);
+    final avaliar = await context.read<NoiteController>().adicionarBebida(b.id);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text("${b.nome} registada"),
         duration: const Duration(seconds: 1)));
+    // RF15: só quando o servidor diz que esta bebida pode ser avaliada.
+    if (avaliar != null) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        backgroundColor: Tema.superficie,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+        builder: (_) => AvaliarBebidaDialog(bebida: avaliar),
+      );
+    }
   }
 
   @override

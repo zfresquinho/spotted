@@ -1,6 +1,7 @@
 const Noite = require("../models/noite.model.js");
 const Bebida = require("../models/bebida.model.js");
 const Utilizador = require("../models/utilizador.model.js");
+const Checkin = require("../models/checkin.model.js");
 
 
 
@@ -20,7 +21,10 @@ exports.registarConsumo = async (req, res, next) => {
 
         const idConsumo = await Noite.adicionarConsumo(idNoite, idBebida);
         const consumo = await Noite.obterConsumo(idConsumo);
-        res.status(201).json(consumo);
+        // RF15: se estiver num spot com esta bebida na carta (e ainda não a avaliou),
+        // a app abre o diálogo para avaliar.
+        const avaliar = await Checkin.bebidaParaAvaliar(req.utilizadorId, idBebida);
+        res.status(201).json({ ...consumo, avaliar });
     }catch (e){
         next(e);
     }

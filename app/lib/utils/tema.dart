@@ -69,6 +69,48 @@ class Tema {
                 const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
+        // Calendário (data de nascimento) com o aspeto da Spotted em vez do
+        // Material genérico: fundo escuro, dia escolhido em rosa, cantos redondos.
+        datePickerTheme: DatePickerThemeData(
+          backgroundColor: superficie,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: const BorderSide(color: borda),
+          ),
+          headerBackgroundColor: fundo,
+          headerForegroundColor: Colors.white,
+          headerHelpStyle: const TextStyle(
+              color: textoSecundario, letterSpacing: 1.2, fontSize: 12),
+          headerHeadlineStyle:
+              const TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+          weekdayStyle: const TextStyle(color: textoSecundario),
+          dayForegroundColor: WidgetStateProperty.resolveWith(
+              (estados) => estados.contains(WidgetState.selected)
+                  ? Colors.white
+                  : estados.contains(WidgetState.disabled)
+                      ? borda
+                      : Colors.white),
+          dayBackgroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected) ? rosa : null),
+          todayForegroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected) ? Colors.white : rosa),
+          todayBackgroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected) ? rosa : null),
+          todayBorder: const BorderSide(color: rosa),
+          yearForegroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected)
+                  ? Colors.white
+                  : Colors.white70),
+          yearBackgroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected) ? rosa : null),
+          dividerColor: borda,
+          cancelButtonStyle:
+              TextButton.styleFrom(foregroundColor: textoSecundario),
+          confirmButtonStyle: TextButton.styleFrom(
+              foregroundColor: rosa,
+              textStyle: const TextStyle(fontWeight: FontWeight.bold)),
+        ),
         // Diálogos: cartão escuro, cantos redondos, borda subtil (como os cartões da app)
         dialogTheme: DialogThemeData(
           backgroundColor: superficie,

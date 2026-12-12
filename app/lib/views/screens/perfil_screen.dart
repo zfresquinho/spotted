@@ -1,3 +1,4 @@
+import 'package:spotted/views/widgets/cabecalho_ecra_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -127,10 +128,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            "Perfil",
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-          ),
+          const CabecalhoEcra(titulo: "Perfil"),
           PerfilCabecalhoWidget(
               nome: u.nome,
               email: u.email,

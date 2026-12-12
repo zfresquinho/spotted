@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:spotted/views/widgets/logo_widget.dart';
 import "../../services/api_service.dart";
 import '../../utils/tema.dart';
 
@@ -32,11 +33,17 @@ class _RegisterSpottedState extends State<RegisterSpotted> {
   }
 
   void dataNascimento() async {
+    final hoje = DateTime.now();
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
+      // Abre 18 anos atrás (a idade mínima), em vez de hoje.
+      initialDate:
+          datenacimento ?? DateTime(hoje.year - 18, hoje.month, hoje.day),
       firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      lastDate: hoje,
+      helpText: 'DATA DE NASCIMENTO',
+      cancelText: 'Cancelar',
+      confirmText: 'Confirmar',
     );
     if (picked != null && picked != datenacimento) {
       setState(() {
@@ -55,7 +62,7 @@ class _RegisterSpottedState extends State<RegisterSpotted> {
         );
         return;
       }
-      if (passwordController.text != confirmPasswordController.text){
+      if (passwordController.text != confirmPasswordController.text) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('As palavras-passe não coincidem.')),
         );
@@ -113,19 +120,7 @@ class _RegisterSpottedState extends State<RegisterSpotted> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Logo: "spott" branco + "ed" rosa
-              RichText(
-                text: const TextSpan(
-                  style: TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                  ),
-                  children: [
-                    TextSpan(text: 'spott'),
-                    TextSpan(text: 'ed', style: TextStyle(color: Tema.rosa)),
-                  ],
-                ),
-              ),
+              const LogoSpotted(tamanho: 48),
               const SizedBox(height: 12),
               const Text(
                 'Descobre os melhores spots da noite, vê quem lá está e volta a casa em segurança.',
