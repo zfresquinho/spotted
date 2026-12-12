@@ -8,15 +8,22 @@ class BotaoGps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return OutlinedButton.icon(
       onPressed: aCarregar ? null : onPressed,
-      style: ElevatedButton.styleFrom(backgroundColor: Tema.superficie),
-      child: aCarregar
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Colors.white,
+        minimumSize: const Size.fromHeight(56),
+        side: const BorderSide(color: Tema.rosa, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      ),
+      icon: aCarregar
           ? const SizedBox(
-              width: 24,
-              height: 24,
+              width: 20,
+              height: 20,
               child: CircularProgressIndicator(strokeWidth: 2))
-          : const Text("Sem QR? Check-in por GPS"),
+          : const Icon(Icons.my_location, color: Tema.rosa),
+      label: Text(aCarregar ? "A procurar..." : "Sem QR? Check-in por GPS"),
     );
   }
 }

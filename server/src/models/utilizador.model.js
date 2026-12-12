@@ -50,6 +50,14 @@ exports.adicionarsexo = async (id, sexo) => {
   return resultado.affectedRows > 0;
 };
 
+exports.alterarEmail = async (id, email) => {
+  const [resultado] = await db.query(
+    "UPDATE utilizador SET uti_email = ? WHERE uti_id = ?",
+    [email, id],
+  );
+  return resultado.affectedRows > 0;
+};
+
 exports.obterAccount = async (id) => {
   const [rows] = await db.query(
     `SELECT uti_nome            AS nome,

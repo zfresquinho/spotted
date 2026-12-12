@@ -44,3 +44,12 @@ exports.registarConsumo = async (req, res, next) => {
 
     
 
+
+exports.listarNoites = async (req, res, next) => {
+    try {
+        const noites = await Noite.listarNoites(req.utilizadorId);
+        res.status(200).json(noites);
+    } catch (e) {
+        next(e);
+    }
+};

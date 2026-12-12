@@ -61,3 +61,20 @@ WHERE c.con_id = ?`,
     );
     return rows[0] || null; // Retorna o primeiro consumo da noite especificada ou null se não houver nenhum
 };
+// Todas as noites da pessoa, da mais recente para a mais antiga,
+// com quantas bebidas teve cada uma (LEFT JOIN: uma noite sem consumos conta 0).
+exports.listarNoites = async (id_utilizador) => {
+    const [rows] = await db.query(
+        `SELECT n.noi_id           AS id,
+                n.noi_iniciada_em  AS iniciadaEm,
+                n.noi_terminada_em AS terminadaEm,
+                COUNT(c.con_id)    AS nBebidas
+         FROM noite n
+         LEFT JOIN consumo c ON c.con_noi_id = n.noi_id
+         WHERE n.noi_uti_id = ?
+         GROUP BY n.noi_id
+         ORDER BY n.noi_iniciada_em DESC`,
+        [id_utilizador]
+    );
+    return rows;
+};

@@ -154,3 +154,24 @@ exports.terminar = async (idCheckin, idUtilizador) => {
 
     return resultado.affectedRows > 0;
 };
+
+// Um registo por spot visitado: quantas vezes lá foi e quando foi a última,
+// do mais recente para o mais antigo.
+exports.listarSpotsVisitados = async (idUtilizador) => {
+    const [rows] = await db.query(
+        `SELECT
+            s.spo_id            AS id_spot,
+            s.spo_nome          AS nome,
+            z.zon_nome          AS zona,
+            COUNT(c.che_id)     AS visitas,
+            MAX(c.che_feito_em) AS ultima_visita
+         FROM checkin c
+         JOIN spot s ON s.spo_id = c.che_spo_id
+         JOIN zona z ON z.zon_id = s.spo_zon_id
+         WHERE c.che_uti_id = ?
+         GROUP BY s.spo_id, s.spo_nome, z.zon_nome
+         ORDER BY ultima_visita DESC`,
+        [idUtilizador]
+    );
+    return rows;
+};

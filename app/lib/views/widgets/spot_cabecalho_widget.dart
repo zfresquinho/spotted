@@ -6,20 +6,20 @@ class SpotCabecalhoWidget extends StatelessWidget {
   final Spot spot;
 
   const SpotCabecalhoWidget({super.key, required this.spot});
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-            height: 220,
-            decoration: BoxDecoration(
+        ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              gradient:const  LinearGradient(
-                colors: [Tema.destaque, Tema.rosa, Tema.seguranca],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
+              child: Image.asset(
+                 spot.foto,
+                 height: 220,
+                 width: double.infinity,
+                 fit: BoxFit.cover,
               ),
-            )),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: 170, left: 16, right: 16),
               child: Container(

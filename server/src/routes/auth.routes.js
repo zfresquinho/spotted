@@ -11,6 +11,8 @@ router.put("/peso", token, authController.adicionarpeso);
 
 router.put("/sexo", token, authController.adicionarsexo);
 
+router.put("/email", token, authController.alterarEmail);
+
 router.get("/perfil", token, authController.obterPerfil);
 
 router.get("/exportar", token, authController.exportarDados);

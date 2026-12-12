@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:spotted/models/checkin.dart';
+import 'package:spotted/models/spot.dart';
 import '../services/api_service.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -26,36 +27,74 @@ class CheckinController extends ChangeNotifier {
     }
   }
 
+  /// Última posição lida no GPS: é usada no check-in a seguir,
+  /// para não pedirmos a localização duas vezes.
+  Position? _posicao;
+
+  /// Pede autorização e lê a posição. Se falhar, preenche o [erro] e devolve null.
+  Future<Position?> _obterPosicao() async {
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      erro = "Serviço de localização desativado";
+      return null;
+    }
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        erro = "Permissão de localização negada, não podemos fazer o check-in";
+        return null;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      erro =
+          "Permissão de localização negada permanentemente, não podemos fazer o check-in";
+      return null;
+    }
+    return Geolocator.getCurrentPosition();
+  }
+
+  /// Lê o GPS e devolve os 5 spots mais perto, do mais perto para o mais longe,
+  /// cada um com a distância em metros. Lista vazia se não houver localização.
+  Future<List<({Spot spot, double metros})>> spotsMaisPerto(
+      List<Spot> spots) async {
+    if (aCarregar) return [];
+    aCarregar = true;
+    erro = null;
+    mensagem = null;
+    notifyListeners();
+    try {
+      _posicao = await _obterPosicao();
+      final pos = _posicao;
+      if (pos == null) return [];
+      final comDistancia = [
+        for (final s in spots)
+          (
+            spot: s,
+            metros: Geolocator.distanceBetween(
+                pos.latitude, pos.longitude, s.latitude, s.longitude),
+          ),
+      ]..sort((a, b) => a.metros.compareTo(b.metros));
+      return comDistancia.take(5).toList();
+    } catch (e) {
+      erro = e.toString().replaceFirst('Exception: ', '');
+      return [];
+    } finally {
+      aCarregar = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> iniciarCheckin(int idSpot) async {
     if (aCarregar) return;
-    LocationPermission permission;
-    final bool localizacaoativa;
     aCarregar = true;
     erro = null;
     mensagem = null;
     notifyListeners();
 
     try {
-      localizacaoativa = await Geolocator.isLocationServiceEnabled();
-      if (!localizacaoativa) {
-        erro = "Serviço de localização desativado";
-        return;
-      }
-      permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          erro =
-              "Permissão de localização negada, nao podemos fazer o check in";
-          return;
-        }
-      }
-      if (permission == LocationPermission.deniedForever) {
-        erro =
-            "Permissão de localização negada permanentemente, nao podemos fazer o check in";
-        return;
-      }
-      final pos = await Geolocator.getCurrentPosition();
+      // Reaproveita a posição lida ao procurar os spots; se não houver, lê agora.
+      final pos = _posicao ?? await _obterPosicao();
+      if (pos == null) return;
       mensagem = await _api.checkinGps(
         idSpot: idSpot,
         latitude: pos.latitude,
@@ -66,6 +105,7 @@ class CheckinController extends ChangeNotifier {
     } catch (e) {
       erro = e.toString().replaceFirst('Exception: ', '');
     } finally {
+      _posicao = null; // a próxima vez lê de novo (a pessoa pode ter-se mexido)
       aCarregar = false;
       notifyListeners();
     }
