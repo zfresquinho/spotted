@@ -139,6 +139,16 @@ exports.listarAtivos = async (req, res, next) => {
     }
 };
 
+// Spots onde a pessoa já fez check-in
+exports.listarSpotsVisitados = async (req, res, next) => {
+    try {
+        const spots = await Checkin.listarSpotsVisitados(req.utilizadorId);
+        res.json(spots);
+    } catch (error) {
+        next(error);
+    }
+};
+
 // Terminar check-in
 exports.checkout = async (req, res, next) => {
     try {

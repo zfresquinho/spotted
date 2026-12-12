@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:spotted/services/api_service.dart';
 import '../models/utilizador.dart';
+import '../models/historico.dart';
 
 class UtilizadorController extends ChangeNotifier {
   final ApiService _api;
@@ -10,6 +11,8 @@ class UtilizadorController extends ChangeNotifier {
   Utilizador? utilizador;
   bool aCarregar = false;
   String? erro;
+  List<NoiteResumo> noites = [];
+  List<SpotVisitado> spotsVisitados = [];
 
   Future<void> carregar() async {
     aCarregar = true;
@@ -19,6 +22,14 @@ class UtilizadorController extends ChangeNotifier {
       utilizador = await _api.obterPerfil();
     } catch (e) {
       erro = "Não foi possivel carregar o perfil";
+    }
+    // Histórico à parte: se falhar, o perfil aparece na mesma (só sem histórico).
+    try {
+      noites = await _api.listarNoites();
+      spotsVisitados = await _api.listarSpotsVisitados();
+    } catch (e) {
+      noites = [];
+      spotsVisitados = [];
     } finally {
       aCarregar = false;
       notifyListeners();
@@ -34,6 +45,18 @@ class UtilizadorController extends ChangeNotifier {
       return null;
     } catch (e) {
       return "Não foi possível guardar os dados";
+    }
+  }
+
+  /// Muda o email. Devolve null se correu bem, senão a mensagem de erro
+  /// do servidor (ex.: "Email já registado.").
+  Future<String?> alterarEmail(String email) async {
+    try {
+      await _api.atualizarEmail(email);
+      await carregar();
+      return null;
+    } catch (e) {
+      return e.toString().replaceFirst('Exception: ', '');
     }
   }
 

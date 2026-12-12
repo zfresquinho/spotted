@@ -8,7 +8,11 @@ import 'package:spotted/views/widgets/perfil_linha_widget.dart';
 import 'package:spotted/views/widgets/perfil_seccao_widget.dart';
 import 'package:spotted/utils/tema.dart';
 import 'package:spotted/controllers/auth_controller.dart';
+import 'package:spotted/controllers/preferencias_controller.dart';
 import 'package:spotted/views/widgets/perfil_editar_dialog.dart';
+import 'package:spotted/views/widgets/email_editar_dialog.dart';
+import 'package:spotted/views/widgets/historico_dialogs.dart';
+import 'package:spotted/models/historico.dart';
 
 class PerfilScreen extends StatefulWidget {
   const PerfilScreen({super.key});
@@ -17,7 +21,6 @@ class PerfilScreen extends StatefulWidget {
 }
 
 class _PerfilScreenState extends State<PerfilScreen> {
-  bool localizacao = true;
   @override
   void initState() {
     super.initState();
@@ -39,8 +42,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
               child: const Text("Cancelar")),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text("Eliminar",
-                  style: TextStyle(color: Tema.rosa))),
+              child:
+                  const Text("Eliminar", style: TextStyle(color: Tema.rosa))),
         ],
       ),
     );
@@ -83,12 +86,12 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
   void _abrirDialogo() {
     final u = context.read<UtilizadorController>().utilizador;
-    showDialog(context: context, builder: ((context) => 
-     PerfilEditarDialog(
-      pesoInicial: u?.pesokg,   // pode ser null
-      sexoInicial: u?.sexo,
-    )
-    ));
+    showDialog(
+        context: context,
+        builder: ((context) => PerfilEditarDialog(
+              pesoInicial: u?.pesokg, // pode ser null
+              sexoInicial: u?.sexo,
+            )));
   }
 
   @override
@@ -108,8 +111,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
               onPressed: () => context.read<AuthController>().sair(),
               icon: const Icon(Icons.logout, color: Tema.rosa),
               label: const Text("Terminar sessão",
-                  style: TextStyle(
-                      color: Tema.rosa, fontWeight: FontWeight.bold)),
+                  style:
+                      TextStyle(color: Tema.rosa, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -128,7 +131,12 @@ class _PerfilScreenState extends State<PerfilScreen> {
             "Perfil",
             style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
           ),
-          PerfilCabecalhoWidget(nome: u.nome, email: u.email),
+          PerfilCabecalhoWidget(
+              nome: u.nome,
+              email: u.email,
+              onEditar: () => showDialog(
+                  context: context,
+                  builder: (_) => EmailEditarDialog(emailInicial: u.email))),
           const SizedBox(height: 24),
           PerfilDadosWidget(
               dataNascimento: u.dataNascimento,
@@ -136,20 +144,32 @@ class _PerfilScreenState extends State<PerfilScreen> {
               sexo: u.sexo,
               onAdicionar: _abrirDialogo),
           const SizedBox(height: 24),
-          const PerfilSeccaoWidget(
+          PerfilSeccaoWidget(
             titulo: "AS TUAS NOITES",
             filhos: [
               PerfilLinhaWidget(
                   icone: Icons.history,
                   titulo: "Histórico de noites",
-                  subtitulo: "Última: 17 out. · 3 spots",
-                  valor: "12 noites"),
+                  // as listas vêm ordenadas da mais recente: a primeira é a última
+                  subtitulo: c.noites.isEmpty
+                      ? "Ainda sem noites"
+                      : "Última: ${dataCurta(c.noites.first.iniciadaEm)} · ${c.noites.first.nBebidas} bebidas",
+                  valor: "${c.noites.length} noites",
+                  onTap: () => showDialog(
+                      context: context,
+                      builder: (_) => NoitesDialog(noites: c.noites))),
               const Divider(height: 1),
               PerfilLinhaWidget(
                   icone: Icons.place_outlined,
                   titulo: "Spots visitados",
-                  subtitulo: "Mais recente: Terraço Lua Nova",
-                  valor: "8 spots"),
+                  subtitulo: c.spotsVisitados.isEmpty
+                      ? "Ainda sem check-ins"
+                      : "Mais recente: ${c.spotsVisitados.first.nome}",
+                  valor: "${c.spotsVisitados.length} spots",
+                  onTap: () => showDialog(
+                      context: context,
+                      builder: (_) =>
+                          SpotsVisitadosDialog(spots: c.spotsVisitados))),
             ],
           ),
           const SizedBox(height: 24),
@@ -161,9 +181,11 @@ class _PerfilScreenState extends State<PerfilScreen> {
                     color: Tema.textoSecundario),
                 title: const Text("Permitir localização"),
                 subtitle: const Text("Só ao usar a app"),
-                value: localizacao,
-                activeColor: Tema.rosa,
-                onChanged: (novo) => setState(() => localizacao = novo),
+                value: context.watch<PreferenciasController>().localizacao,
+                activeThumbColor: Tema.rosa,
+                onChanged: (novo) => context
+                    .read<PreferenciasController>()
+                    .definirLocalizacao(novo),
               ),
               PerfilLinhaWidget(
                   icone: Icons.lock_outline,
