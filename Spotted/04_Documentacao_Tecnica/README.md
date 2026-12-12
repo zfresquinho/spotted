@@ -1,6 +1,6 @@
 # Documentação técnica — Spotted
 
-Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 8 de novembro de 2026 (versão alfa, 2.ª entrega).
+Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 12 de dezembro de 2026 (versão final, 3.ª entrega).
 
 | Item | Onde |
 |---|---|
@@ -32,9 +32,10 @@ flowchart TB
   end
   S -- "HTTP / JSON" --> R
   MD --> DB[("MySQL 8")]
-  APP -. "mosaicos do mapa" .-> OSM["OpenStreetMap"]
+  APP -. "mosaicos do mapa" .-> OSM["CARTO Dark Matter<br/>(dados OpenStreetMap)"]
 ```
 
+- A API corre no **Render** (`https://spotted-htb7.onrender.com/api`) e a BD MySQL no **Aiven**. A app escolhe o servidor pelo `API_URL` do `.env`.
 - A estimativa de alcoolemia é calculada **no dispositivo** (`BACCalculador`, modelo de Widmark).
 - A validação do check-in (distância por Haversine, raio de 100 m, janela de 4 h) é feita **no servidor**, para não poder ser contornada.
 
@@ -46,7 +47,7 @@ flowchart TB
 
 ## b. Diagrama de classes (esboço)
 
-Diagrama conceptual das entidades e relações, tirado do `create.sql`. A cinzento ficam as que só entram na 3.ª entrega (avaliações, chat, denúncias, bloqueios).
+Diagrama conceptual das entidades e relações, tirado do `create.sql`. A cinzento ficam as do chat (mensagens, denúncias e bloqueios, RF12–14), que existem na BD mas ainda não na app.
 
 ```mermaid
 classDiagram
@@ -139,9 +140,6 @@ classDiagram
   Utilizador "1" -- "*" Denuncia : denuncia / é denunciado
   Utilizador "1" -- "*" Bloqueio : bloqueia / é bloqueado
 
-  style AvaliacaoSpot fill:#ddd
-  style AvaliacaoBebida fill:#ddd
-  style BebidaSpot fill:#ddd
   style Mensagem fill:#ddd
   style Denuncia fill:#ddd
   style Bloqueio fill:#ddd
@@ -151,4 +149,4 @@ As avaliações ligam-se ao **check-in** e não ao utilizador: assim só avalia 
 
 ## c. Estrutura da base de dados
 
-MySQL 8 com 14 tabelas: `utilizador`, `zona`, `tipo_spot`, `spot`, `checkin`, `avaliacao_spot`, `bebida`, `bebida_spot`, `avaliacao_bebida`, `noite`, `consumo`, `mensagem`, `denuncia`, `bloqueio`. O Dicionário de Dados, o Guia de Dados e o BD Report são entregues mais tarde, com autorização do docente de Bases de Dados.
+MySQL 8 com 14 tabelas, com os nomes da convenção da UC (prefixo de 3 letras por tabela): `utilizador`, `zona`, `tipo_spot`, `spot`, `checkin`, `avaliacao_spot`, `bebida`, `bebida_spot`, `avaliacao_bebida`, `noite`, `consumo`, `mensagem`, `denuncia`, `bloqueio`. Os dados de exemplo têm 31 spots reais de Lisboa e 23 utilizadores fictícios. O resumo tabela a tabela, as relações e o guia de dados estão em [`contexto_bd.md`](../../contexto_bd.md); as regras da convenção em [`database/README.md`](../../database/README.md). O Dicionário de Dados, o Guia de Dados e o BD Report são entregues mais tarde, com autorização do docente de Bases de Dados.

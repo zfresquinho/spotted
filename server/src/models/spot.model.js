@@ -7,7 +7,12 @@ const BASE = `
          s.spo_hora_abertura AS horaAbertura, s.spo_hora_fecho AS horaFecho,
          z.zon_nome AS zona, t.tip_nome AS tipo,
          ROUND(AVG((a.avs_ambiente + a.avs_musica + a.avs_preco + a.avs_servico) / 4), 2) AS media,
-         COUNT(a.avs_id) AS nAvaliacoes
+         COUNT(a.avs_id) AS nAvaliacoes,
+         -- RF18: pessoas com check-in ativo agora (mesma regra da ficha: sem checkout e < 4 h)
+         (SELECT COUNT(*) FROM checkin c2
+           WHERE c2.che_spo_id = s.spo_id
+             AND c2.che_terminado_em IS NULL
+             AND c2.che_feito_em > NOW() - INTERVAL 4 HOUR) AS pessoasAgora
   FROM spot s
   JOIN zona z ON z.zon_id = s.spo_zon_id
   JOIN tipo_spot t ON t.tip_id = s.spo_tip_id

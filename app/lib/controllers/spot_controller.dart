@@ -58,6 +58,11 @@ class SpotController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// RF18: spots com pessoas com check-in ativo, do mais cheio para o menos.
+  List<Spot> get spotsEmAlta =>
+      spots.where((s) => (s.pessoasAgora ?? 0) > 0).toList()
+        ..sort((a, b) => (b.pessoasAgora ?? 0).compareTo(a.pessoasAgora ?? 0));
+
   List<Spot> get spotsFiltrados => spots
       .where((s) =>
           (filtroTipos.isEmpty || filtroTipos.contains(s.tipo)) &&
@@ -82,6 +87,7 @@ class SpotController extends ChangeNotifier {
       notifyListeners();
     }
   }
+
   Future<Spot> obterDetalhes(int id) => _api.obterSpot(id);
 
   Future<String?> avaliar(int idSpot, int ambiente, int musica, int preco,
