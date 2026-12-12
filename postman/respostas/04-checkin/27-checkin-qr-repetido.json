@@ -1,0 +1,22 @@
+{
+  "teste": "Segundo check-in no mesmo spot (devolve o que já está ativo)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/qr",
+    "autenticado": true,
+    "corpo": {
+      "codigoQR": "7c1e4b2a-0001-4a1b-9c00-000000000001"
+    }
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 85,
+    "corpo": {
+      "mensagem": "Já tens um check-in ativo neste Spot.",
+      "idCheckin": 58,
+      "metodo": "QR"
+    }
+  },
+  "resultado": "OK"
+}

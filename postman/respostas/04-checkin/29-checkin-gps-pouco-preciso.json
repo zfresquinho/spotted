@@ -1,0 +1,23 @@
+{
+  "teste": "Check-in por GPS com precisão de 500 m",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/gps",
+    "autenticado": true,
+    "corpo": {
+      "idSpot": 2,
+      "latitude": 38.707167,
+      "longitude": -9.143434,
+      "accuracy": 500
+    }
+  },
+  "esperado": 422,
+  "resposta": {
+    "status": 422,
+    "tempoMs": 163,
+    "corpo": {
+      "erro": "Precisão GPS insuficiente. Tenta obter uma localização mais precisa."
+    }
+  },
+  "resultado": "OK"
+}

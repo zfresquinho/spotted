@@ -1,0 +1,20 @@
+{
+  "teste": "Muda o email para um novo",
+  "pedido": {
+    "metodo": "PUT",
+    "url": "https://spotted-htb7.onrender.com/api/auth/email",
+    "autenticado": true,
+    "corpo": {
+      "email": "teste.1797091210146.novo@exemplo.pt"
+    }
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 97,
+    "corpo": {
+      "message": "Email alterado com sucesso"
+    }
+  },
+  "resultado": "OK"
+}

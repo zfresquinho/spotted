@@ -1,0 +1,32 @@
+{
+  "teste": "Regista um Gin tónico, que está na carta do spot 1 (traz o campo avaliar)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/noites/atual/consumos",
+    "autenticado": true,
+    "corpo": {
+      "idBebida": 5
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 140,
+    "corpo": {
+      "id": 123,
+      "consumidoEm": "2026-12-12 16:00:18",
+      "idBebida": 5,
+      "nome": "Gin tónico",
+      "categoria": "Cocktail",
+      "volumeMl": 300,
+      "teorAlcool": 9,
+      "avaliar": {
+        "idCheckin": 58,
+        "idBebidaSpot": 2,
+        "spot": "Lux Frágil",
+        "bebida": "Gin tónico"
+      }
+    }
+  },
+  "resultado": "OK"
+}

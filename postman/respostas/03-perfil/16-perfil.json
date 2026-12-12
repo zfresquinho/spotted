@@ -1,0 +1,22 @@
+{
+  "teste": "Perfil do utilizador autenticado",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/auth/perfil",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 81,
+    "corpo": {
+      "nome": "Utilizador de Teste",
+      "email": "teste.1797091210146@exemplo.pt",
+      "pesoKg": null,
+      "sexo": null,
+      "dataNascimento": "2000-05-10"
+    }
+  },
+  "resultado": "OK"
+}

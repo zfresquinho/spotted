@@ -1,0 +1,18 @@
+{
+  "teste": "Termina o check-in do spot 1",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/checkout",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 83,
+    "corpo": {
+      "mensagem": "Checkout realizado com sucesso."
+    }
+  },
+  "resultado": "OK"
+}

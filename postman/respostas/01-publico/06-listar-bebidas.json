@@ -1,0 +1,115 @@
+{
+  "teste": "Catálogo de bebidas",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/bebidas",
+    "autenticado": false,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 86,
+    "corpo": [
+      {
+        "id": 2,
+        "nome": "Caneca",
+        "categoria": "Cerveja",
+        "volumeMl": 500,
+        "teorAlcool": 5
+      },
+      {
+        "id": 1,
+        "nome": "Imperial",
+        "categoria": "Cerveja",
+        "volumeMl": 200,
+        "teorAlcool": 5
+      },
+      {
+        "id": 3,
+        "nome": "Copo de vinho",
+        "categoria": "Vinho",
+        "volumeMl": 150,
+        "teorAlcool": 13
+      },
+      {
+        "id": 12,
+        "nome": "Sangria",
+        "categoria": "Vinho",
+        "volumeMl": 250,
+        "teorAlcool": 9
+      },
+      {
+        "id": 6,
+        "nome": "Caipirinha",
+        "categoria": "Cocktail",
+        "volumeMl": 200,
+        "teorAlcool": 15
+      },
+      {
+        "id": 10,
+        "nome": "Espresso Martini",
+        "categoria": "Cocktail",
+        "volumeMl": 120,
+        "teorAlcool": 15
+      },
+      {
+        "id": 5,
+        "nome": "Gin tónico",
+        "categoria": "Cocktail",
+        "volumeMl": 300,
+        "teorAlcool": 9
+      },
+      {
+        "id": 4,
+        "nome": "Mojito",
+        "categoria": "Cocktail",
+        "volumeMl": 250,
+        "teorAlcool": 10
+      },
+      {
+        "id": 11,
+        "nome": "Negroni",
+        "categoria": "Cocktail",
+        "volumeMl": 90,
+        "teorAlcool": 24
+      },
+      {
+        "id": 8,
+        "nome": "Ginjinha",
+        "categoria": "Shot",
+        "volumeMl": 50,
+        "teorAlcool": 20
+      },
+      {
+        "id": 7,
+        "nome": "Shot de tequila",
+        "categoria": "Shot",
+        "volumeMl": 40,
+        "teorAlcool": 38
+      },
+      {
+        "id": 13,
+        "nome": "Whisky",
+        "categoria": "Destilado",
+        "volumeMl": 40,
+        "teorAlcool": 40
+      },
+      {
+        "id": 9,
+        "nome": "Água",
+        "categoria": "Sem alcool",
+        "volumeMl": 330,
+        "teorAlcool": 0
+      },
+      {
+        "id": 14,
+        "nome": "Sumo de laranja",
+        "categoria": "Sem alcool",
+        "volumeMl": 250,
+        "teorAlcool": 0
+      }
+    ]
+  },
+  "resultado": "OK"
+}

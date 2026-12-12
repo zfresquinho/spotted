@@ -1,0 +1,23 @@
+{
+  "teste": "Avaliar o spot 3, onde não há check-in",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/spots/3/avaliacoes",
+    "autenticado": true,
+    "corpo": {
+      "ambiente": 4,
+      "musica": 4,
+      "preco": 3,
+      "servico": 4
+    }
+  },
+  "esperado": 403,
+  "resposta": {
+    "status": 403,
+    "tempoMs": 86,
+    "corpo": {
+      "erro": "Precisas de check-in neste spot para avaliar."
+    }
+  },
+  "resultado": "OK"
+}

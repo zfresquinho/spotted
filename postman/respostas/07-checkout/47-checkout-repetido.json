@@ -1,0 +1,18 @@
+{
+  "teste": "Checkout de um check-in que já terminou",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/checkout",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 404,
+  "resposta": {
+    "status": 404,
+    "tempoMs": 77,
+    "corpo": {
+      "erro": "Check-in ativo não encontrado."
+    }
+  },
+  "resultado": "OK"
+}

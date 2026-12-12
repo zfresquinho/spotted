@@ -1,0 +1,21 @@
+{
+  "teste": "Segunda avaliação da mesma bebida na mesma visita",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/avaliacoes-bebida",
+    "autenticado": true,
+    "corpo": {
+      "idBebidaSpot": 2,
+      "nota": 3
+    }
+  },
+  "esperado": 409,
+  "resposta": {
+    "status": 409,
+    "tempoMs": 81,
+    "corpo": {
+      "erro": "Já avaliaste esta bebida nesta visita."
+    }
+  },
+  "resultado": "OK"
+}

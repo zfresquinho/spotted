@@ -1,0 +1,18 @@
+{
+  "teste": "Elimina a conta de teste (apaga tudo em cascata)",
+  "pedido": {
+    "metodo": "DELETE",
+    "url": "https://spotted-htb7.onrender.com/api/auth/conta",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 79,
+    "corpo": {
+      "message": "Conta eliminada"
+    }
+  },
+  "resultado": "OK"
+}

@@ -1,7 +1,7 @@
 import 'package:spotted/views/widgets/cabecalho_ecra_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:spotted/views/widgets/bebida_botton_widget.dart';
+import 'package:spotted/views/widgets/bebida_botoes_widget.dart';
 import 'package:spotted/views/widgets/grafico_noite_widget.dart';
 
 import '../../controllers/bebida_controller.dart';

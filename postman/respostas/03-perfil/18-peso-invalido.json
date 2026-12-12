@@ -1,0 +1,20 @@
+{
+  "teste": "Peso fora do intervalo 30–300 kg",
+  "pedido": {
+    "metodo": "PUT",
+    "url": "https://spotted-htb7.onrender.com/api/auth/peso",
+    "autenticado": true,
+    "corpo": {
+      "pesoKg": 10
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 84,
+    "corpo": {
+      "message": "Peso invalido"
+    }
+  },
+  "resultado": "OK"
+}

@@ -1,0 +1,31 @@
+{
+  "teste": "Spots visitados (RF16)",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/spots",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 97,
+    "corpo": [
+      {
+        "id_spot": 1,
+        "nome": "Lux Frágil",
+        "zona": "Santa Apolónia",
+        "visitas": 1,
+        "ultima_visita": "2026-12-12 16:00:15"
+      },
+      {
+        "id_spot": 2,
+        "nome": "Musicbox",
+        "zona": "Cais do Sodré",
+        "visitas": 1,
+        "ultima_visita": "2026-12-12 16:00:15"
+      }
+    ]
+  },
+  "resultado": "OK"
+}

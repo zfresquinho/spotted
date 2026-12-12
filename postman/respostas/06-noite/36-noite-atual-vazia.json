@@ -1,0 +1,22 @@
+{
+  "teste": "Noite atual antes de registar bebidas",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/noites/atual",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 77,
+    "corpo": {
+      "id": null,
+      "iniciadaEm": null,
+      "pesoKg": 70,
+      "sexo": "F",
+      "consumos": []
+    }
+  },
+  "resultado": "OK"
+}

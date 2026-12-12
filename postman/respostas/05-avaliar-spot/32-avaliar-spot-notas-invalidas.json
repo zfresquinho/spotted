@@ -1,0 +1,23 @@
+{
+  "teste": "Notas fora de 1–5",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/spots/1/avaliacoes",
+    "autenticado": true,
+    "corpo": {
+      "ambiente": 7,
+      "musica": 4,
+      "preco": 3,
+      "servico": 4
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 78,
+    "corpo": {
+      "erro": "As notas têm de ser números inteiros de 1 a 5."
+    }
+  },
+  "resultado": "OK"
+}

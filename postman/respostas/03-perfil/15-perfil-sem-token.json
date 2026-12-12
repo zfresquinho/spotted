@@ -1,0 +1,18 @@
+{
+  "teste": "Perfil sem token",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/auth/perfil",
+    "autenticado": false,
+    "corpo": null
+  },
+  "esperado": 401,
+  "resposta": {
+    "status": 401,
+    "tempoMs": 81,
+    "corpo": {
+      "message": "sessao em falta"
+    }
+  },
+  "resultado": "OK"
+}

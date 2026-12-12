@@ -1,0 +1,41 @@
+{
+  "teste": "Noite atual com os dois consumos",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/noites/atual",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 86,
+    "corpo": {
+      "id": 43,
+      "iniciadaEm": "2026-12-12 16:00:18",
+      "pesoKg": 70,
+      "sexo": "F",
+      "consumos": [
+        {
+          "id": 123,
+          "consumidoEm": "2026-12-12 16:00:18",
+          "idBebida": 5,
+          "nome": "Gin tónico",
+          "categoria": "Cocktail",
+          "volumeMl": 300,
+          "teorAlcool": 9
+        },
+        {
+          "id": 124,
+          "consumidoEm": "2026-12-12 16:00:18",
+          "idBebida": 4,
+          "nome": "Mojito",
+          "categoria": "Cocktail",
+          "volumeMl": 250,
+          "teorAlcool": 10
+        }
+      ]
+    }
+  },
+  "resultado": "OK"
+}
