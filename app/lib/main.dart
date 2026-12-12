@@ -9,14 +9,21 @@ import 'controllers/spot_controller.dart';
 import 'utils/tema.dart';
 import 'package:spotted/views/screens/login_screen.dart';
 import 'controllers/bebida_controller.dart';
+import 'controllers/preferencias_controller.dart';
 
-void main() {
+Future<void> main() async {
+  // Precisamos disto para usar o SharedPreferences antes do runApp.
+  WidgetsFlutterBinding.ensureInitialized();
+  final preferencias = PreferenciasController();
+  await preferencias.carregar();
+
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: preferencias),
         ChangeNotifierProvider(create: (_) => SpotController()),
-        ChangeNotifierProvider(create: (_) => 
-        AuthController()..carregarsessao()),
+        ChangeNotifierProvider(
+            create: (_) => AuthController()..carregarsessao()),
         ChangeNotifierProvider(create: (_) => NoiteController()),
         ChangeNotifierProvider(create: (_) => CheckinController()),
         ChangeNotifierProvider(create: (_) => UtilizadorController()),
@@ -29,7 +36,6 @@ void main() {
 
 class SpottedApp extends StatelessWidget {
   const SpottedApp({super.key});
-
 
   @override
   Widget build(BuildContext context) {

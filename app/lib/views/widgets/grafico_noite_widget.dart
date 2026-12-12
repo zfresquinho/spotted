@@ -4,6 +4,16 @@ import 'package:spotted/utils/tema.dart';
 
 class GraficoNoiteWidget extends StatelessWidget {
   const GraficoNoiteWidget({required this.pontos, required this.t0, super.key});
+
+  /// Sem bebidas: o gráfico aparece na mesma, com uma linha a 0 nas últimas
+  /// 2 horas, para o painel não ficar vazio.
+  factory GraficoNoiteWidget.vazio({Key? key}) {
+    final agora = DateTime.now();
+    final inicio = agora.subtract(const Duration(hours: 2));
+    return GraficoNoiteWidget(
+        key: key, pontos: [(inicio, 0), (agora, 0)], t0: inicio);
+  }
+
   final List<(DateTime, double)> pontos;
   final DateTime t0;
 
@@ -12,12 +22,15 @@ class GraficoNoiteWidget extends StatelessWidget {
     final spots = pontos
         .map((p) => FlSpot(p.$1.difference(t0).inMinutes / 60, p.$2))
         .toList();
+    // O eixo vai pelo menos até 1 g/L, para a linha dos 0,5 estar sempre à vista.
+    final maiorTaxa = spots.fold<double>(0, (m, p) => p.y > m ? p.y : m);
 
     return SizedBox(
       height: 200,
       child: LineChart(
         LineChartData(
           minY: 0,
+          maxY: maiorTaxa < 1 ? 1 : null,
           titlesData: FlTitlesData(
             topTitles:
                 const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -42,8 +55,7 @@ class GraficoNoiteWidget extends StatelessWidget {
                 if (valor % 1 != 0) return const SizedBox.shrink();
                 return Text("${hora.hour}h");
               },
-            )
-          ),
+            )),
           ),
           extraLinesData: ExtraLinesData(
             horizontalLines: [
