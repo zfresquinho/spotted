@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:spotted/controllers/auth_controller.dart';
 import 'package:spotted/controllers/checkin_controller.dart';
@@ -44,6 +45,15 @@ class SpottedApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: Tema.escuro, // modo escuro por omissão (uso noturno)
+      // App em português de Portugal: o calendário, os botões "Cancelar"/"OK"
+      // e os textos do Material deixam de aparecer em inglês.
+      locale: const Locale('pt', 'PT'),
+      supportedLocales: const [Locale('pt', 'PT')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       home: Consumer<AuthController>(builder: (_, auth, __) {
         if (auth.aVerificarSessao) {
           return const Scaffold(

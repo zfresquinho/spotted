@@ -7,6 +7,7 @@ import 'package:spotted/views/widgets/perfil_dados_widget.dart';
 import 'package:spotted/views/widgets/perfil_linha_widget.dart';
 import 'package:spotted/views/widgets/perfil_seccao_widget.dart';
 import 'package:spotted/utils/tema.dart';
+import 'package:spotted/views/widgets/logo_widget.dart';
 import 'package:spotted/controllers/auth_controller.dart';
 import 'package:spotted/controllers/preferencias_controller.dart';
 import 'package:spotted/views/widgets/perfil_editar_dialog.dart';
@@ -127,9 +128,24 @@ class _PerfilScreenState extends State<PerfilScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            "Perfil",
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+          // Título como no Figma: "Perfil" à esquerda, logótipo à direita.
+          const Padding(
+            padding: EdgeInsets.only(top: 8, bottom: 20),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Text(
+                    "Perfil",
+                    style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5),
+                  ),
+                ),
+                LogoSpotted(tamanho: 24),
+              ],
+            ),
           ),
           PerfilCabecalhoWidget(
               nome: u.nome,
