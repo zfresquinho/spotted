@@ -1,0 +1,20 @@
+{
+  "teste": "Guarda o peso (70 kg)",
+  "pedido": {
+    "metodo": "PUT",
+    "url": "https://spotted-htb7.onrender.com/api/auth/peso",
+    "autenticado": true,
+    "corpo": {
+      "pesoKg": 70
+    }
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 90,
+    "corpo": {
+      "message": "Peso adicionado com sucesso"
+    }
+  },
+  "resultado": "OK"
+}

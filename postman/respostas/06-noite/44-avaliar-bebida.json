@@ -1,0 +1,22 @@
+{
+  "teste": "Avalia o Gin tónico do spot 1 (RF15)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/avaliacoes-bebida",
+    "autenticado": true,
+    "corpo": {
+      "idBebidaSpot": 2,
+      "nota": 5,
+      "comentario": "Teste automático da API."
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 98,
+    "corpo": {
+      "mensagem": "Avaliação da bebida publicada."
+    }
+  },
+  "resultado": "OK"
+}

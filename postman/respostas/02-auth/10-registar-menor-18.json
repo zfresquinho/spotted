@@ -1,0 +1,24 @@
+{
+  "teste": "Data de nascimento com menos de 18 anos",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/auth/registar",
+    "autenticado": false,
+    "corpo": {
+      "nome": "Utilizador de Teste",
+      "email": "menor.1797091210146@exemplo.pt",
+      "password": "Spotted2026!",
+      "data_nascimento": "2015-01-01",
+      "aceitou_rgpd": true
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 75,
+    "corpo": {
+      "message": "É necessário ter pelo menos 18 anos para se registar."
+    }
+  },
+  "resultado": "OK"
+}

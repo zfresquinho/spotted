@@ -1,0 +1,20 @@
+{
+  "teste": "Regista uma bebida que não existe",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/noites/atual/consumos",
+    "autenticado": true,
+    "corpo": {
+      "idBebida": 9999
+    }
+  },
+  "esperado": 404,
+  "resposta": {
+    "status": 404,
+    "tempoMs": 1071,
+    "corpo": {
+      "message": "Bebida não encontrada"
+    }
+  },
+  "resultado": "OK"
+}

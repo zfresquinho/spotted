@@ -1,0 +1,23 @@
+{
+  "teste": "Segunda avaliação na mesma visita",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/spots/1/avaliacoes",
+    "autenticado": true,
+    "corpo": {
+      "ambiente": 5,
+      "musica": 5,
+      "preco": 5,
+      "servico": 5
+    }
+  },
+  "esperado": 409,
+  "resposta": {
+    "status": 409,
+    "tempoMs": 901,
+    "corpo": {
+      "erro": "Já avaliaste esta visita."
+    }
+  },
+  "resultado": "OK"
+}

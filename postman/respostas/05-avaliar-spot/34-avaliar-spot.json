@@ -1,0 +1,24 @@
+{
+  "teste": "Avalia o spot 1 com check-in ativo",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/spots/1/avaliacoes",
+    "autenticado": true,
+    "corpo": {
+      "ambiente": 5,
+      "musica": 4,
+      "preco": 3,
+      "servico": 4,
+      "comentario": "Teste automático da API."
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 81,
+    "corpo": {
+      "mensagem": "Avaliação publicada."
+    }
+  },
+  "resultado": "OK"
+}

@@ -1,0 +1,23 @@
+{
+  "teste": "Histórico de noites (RF16)",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/noites",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 76,
+    "corpo": [
+      {
+        "id": 43,
+        "iniciadaEm": "2026-12-12 16:00:18",
+        "terminadaEm": null,
+        "nBebidas": 2
+      }
+    ]
+  },
+  "resultado": "OK"
+}

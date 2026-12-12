@@ -1,0 +1,20 @@
+{
+  "teste": "Email que já pertence a outra conta",
+  "pedido": {
+    "metodo": "PUT",
+    "url": "https://spotted-htb7.onrender.com/api/auth/email",
+    "autenticado": true,
+    "corpo": {
+      "email": "beatriz@exemplo.pt"
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 117,
+    "corpo": {
+      "message": "Email já registado."
+    }
+  },
+  "resultado": "OK"
+}

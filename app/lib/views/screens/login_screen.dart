@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/entrada_screen.dart';
+import '../widgets/entrar_widget.dart';
 import '../widgets/register_widget.dart';
 
 

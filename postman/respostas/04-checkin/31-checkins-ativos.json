@@ -1,0 +1,33 @@
+{
+  "teste": "Check-ins ativos (os dois de cima)",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/ativos",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 76,
+    "corpo": [
+      {
+        "id_checkin": 58,
+        "id_spot": 1,
+        "metodo": "QR",
+        "feito_em": "2026-12-12 16:00:15",
+        "spot_nome": "Lux Frágil",
+        "avaliado": 0
+      },
+      {
+        "id_checkin": 59,
+        "id_spot": 2,
+        "metodo": "GPS",
+        "feito_em": "2026-12-12 16:00:15",
+        "spot_nome": "Musicbox",
+        "avaliado": 0
+      }
+    ]
+  },
+  "resultado": "OK"
+}

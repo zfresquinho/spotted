@@ -1,0 +1,23 @@
+{
+  "teste": "Login do utilizador de teste (devolve o token JWT)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/auth/login",
+    "autenticado": false,
+    "corpo": {
+      "email": "teste.1797091210146@exemplo.pt",
+      "password": "Spotted2026!"
+    }
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 399,
+    "corpo": {
+      "message": "Login bem-sucedido",
+      "id": 27,
+      "token": "<token JWT omitido>"
+    }
+  },
+  "resultado": "OK"
+}
