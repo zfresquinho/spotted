@@ -1,3 +1,4 @@
+import 'package:spotted/views/widgets/cabecalho_ecra_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -7,7 +8,6 @@ import 'package:spotted/views/widgets/perfil_dados_widget.dart';
 import 'package:spotted/views/widgets/perfil_linha_widget.dart';
 import 'package:spotted/views/widgets/perfil_seccao_widget.dart';
 import 'package:spotted/utils/tema.dart';
-import 'package:spotted/views/widgets/logo_widget.dart';
 import 'package:spotted/controllers/auth_controller.dart';
 import 'package:spotted/controllers/preferencias_controller.dart';
 import 'package:spotted/views/widgets/perfil_editar_dialog.dart';
@@ -128,25 +128,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Título como no Figma: "Perfil" à esquerda, logótipo à direita.
-          const Padding(
-            padding: EdgeInsets.only(top: 8, bottom: 20),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Text(
-                    "Perfil",
-                    style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.5),
-                  ),
-                ),
-                LogoSpotted(tamanho: 24),
-              ],
-            ),
-          ),
+          const CabecalhoEcra(titulo: "Perfil"),
           PerfilCabecalhoWidget(
               nome: u.nome,
               email: u.email,
