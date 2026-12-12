@@ -39,7 +39,7 @@ spotted/
 ├── app/            # App Flutter (Dart) — MVC
 ├── server/         # API REST Node.js + Express — MVC
 ├── database/       # create.sql, populate.sql, queries.sql
-├── Documentos/     # Propostas, relatórios (md + pdf), documentação REST
+├── Documentos/     # Propostas, relatórios, documentação REST e da BD
 ├── Spotted/        # Memória e arquivo documental (estrutura obrigatória)
 ├── scripts/        # setup-github.sh (configuração inicial do GitHub)
 └── .github/        # Modelos de issues e pull requests
