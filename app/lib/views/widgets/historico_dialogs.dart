@@ -10,6 +10,16 @@ class NoitesDialog extends StatelessWidget {
   String _hm(DateTime h) =>
       "${h.hour.toString().padLeft(2, "0")}:${h.minute.toString().padLeft(2, "0")}";
 
+  /// Hora do fim; se acabou mais de um dia depois, junta a data ("11 dez. 19:22").
+  /// Acabar de madrugada no dia seguinte (ex.: 00:30) continua a mostrar só a hora.
+  String _fim(DateTime inicio, DateTime fim) {
+    final diaInicio = DateTime(inicio.year, inicio.month, inicio.day);
+    final diaFim = DateTime(fim.year, fim.month, fim.day);
+    final dias = diaFim.difference(diaInicio).inDays;
+    final madrugada = dias == 1 && fim.hour < 12;
+    return dias == 0 || madrugada ? _hm(fim) : "${dataCurta(fim)} ${_hm(fim)}";
+  }
+
   @override
   Widget build(BuildContext context) {
     return _ListaDialog(
@@ -24,7 +34,7 @@ class NoitesDialog extends StatelessWidget {
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             subtitle: Text(n.terminadaEm == null
                 ? "Desde as ${_hm(n.iniciadaEm)} · a decorrer"
-                : "${_hm(n.iniciadaEm)} – ${_hm(n.terminadaEm!)}"),
+                : "${_hm(n.iniciadaEm)} – ${_fim(n.iniciadaEm, n.terminadaEm!)}"),
             trailing: Text(
                 "${n.nBebidas} ${n.nBebidas == 1 ? 'bebida' : 'bebidas'}",
                 style: const TextStyle(color: Tema.textoSecundario)),

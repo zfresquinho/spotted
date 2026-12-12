@@ -1,5 +1,22 @@
 const db = require("../config/db");
 
+// Fecha as noites "esquecidas": ativas mas sem bebidas há mais de 6 horas.
+// O fim fica a hora da última bebida (ou o início, se não houver nenhuma).
+exports.fecharParadas = async (id_utilizador) => {
+    await db.query(
+        `UPDATE noite n
+         SET n.noi_terminada_em = COALESCE(
+               (SELECT MAX(c.con_consumido_em) FROM consumo c WHERE c.con_noi_id = n.noi_id),
+               n.noi_iniciada_em)
+         WHERE n.noi_uti_id = ?
+           AND n.noi_terminada_em IS NULL
+           AND COALESCE(
+               (SELECT MAX(c.con_consumido_em) FROM consumo c WHERE c.con_noi_id = n.noi_id),
+               n.noi_iniciada_em) < NOW() - INTERVAL 6 HOUR`,
+        [id_utilizador]
+    );
+};
+
 exports.obterAtiva = async (id_utilizador) => {
     const [rows] = await db.query(
         `SELECT noi_id AS id, noi_uti_id AS idUtilizador, noi_iniciada_em AS dataInicio, noi_terminada_em AS dataFim
