@@ -1,0 +1,20 @@
+{
+  "teste": "Código QR que não é um UUID",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/qr",
+    "autenticado": true,
+    "corpo": {
+      "codigoQR": "codigo-falso"
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 156,
+    "corpo": {
+      "erro": "Código QR inválido."
+    }
+  },
+  "resultado": "OK"
+}

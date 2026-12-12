@@ -1,0 +1,22 @@
+{
+  "teste": "Check-in por QR no spot 1 (Lux Frágil)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/qr",
+    "autenticado": true,
+    "corpo": {
+      "codigoQR": "7c1e4b2a-0001-4a1b-9c00-000000000001"
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 94,
+    "corpo": {
+      "mensagem": "Check-in QR realizado com sucesso.",
+      "idCheckin": 58,
+      "metodo": "QR"
+    }
+  },
+  "resultado": "OK"
+}

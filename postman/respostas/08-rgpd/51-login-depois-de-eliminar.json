@@ -1,0 +1,21 @@
+{
+  "teste": "Login com a conta já eliminada",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/auth/login",
+    "autenticado": true,
+    "corpo": {
+      "email": "teste.1797091210146.novo@exemplo.pt",
+      "password": "Spotted2026!"
+    }
+  },
+  "esperado": 401,
+  "resposta": {
+    "status": 401,
+    "tempoMs": 84,
+    "corpo": {
+      "message": "Credenciais inválidas."
+    }
+  },
+  "resultado": "OK"
+}

@@ -16,7 +16,7 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 | Proposta inicial (v1) | 02/10/2026 | [g09-proposta-v1.md](Documentos/g09-proposta-v1.md) | [g09-proposta-v1.pdf](Documentos/g09-proposta-v1.pdf) |
 | Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) · [.docx](Documentos/g09-relatorio-intermedio.docx) |
 | Relatório final | 11/12/2026 | — | — |
-| Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) | — |
+| Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) · [testes das rotas](postman/RESULTADOS.md) | — |
 | Manual do utilizador | 11/12/2026 | — | — |
 
 - 📁 [Memória e arquivo documental](Spotted/) (estrutura obrigatória do ponto 9.2.3 do briefing) · [guia do arquivo](Documentos/guia-arquivo.md)
@@ -41,6 +41,7 @@ spotted/
 ├── database/       # create.sql, populate.sql, queries.sql
 ├── Documentos/     # Propostas, relatórios, documentação REST e da BD
 ├── Spotted/        # Memória e arquivo documental (estrutura obrigatória)
+├── postman/        # Testes de todas as rotas da API, respostas e coleção Postman
 ├── scripts/        # setup-github.sh (configuração inicial do GitHub)
 └── .github/        # Modelos de issues e pull requests
 ```

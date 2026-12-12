@@ -1,0 +1,25 @@
+{
+  "teste": "Cria o utilizador de teste",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/auth/registar",
+    "autenticado": false,
+    "corpo": {
+      "nome": "Utilizador de Teste",
+      "email": "teste.1797091210146@exemplo.pt",
+      "password": "Spotted2026!",
+      "data_nascimento": "2000-05-10",
+      "aceitou_rgpd": true
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 1922,
+    "corpo": {
+      "message": "Utilizador registado com sucesso.",
+      "id": 27
+    }
+  },
+  "resultado": "OK"
+}

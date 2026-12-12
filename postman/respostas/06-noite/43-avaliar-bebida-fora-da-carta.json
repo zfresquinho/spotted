@@ -1,0 +1,21 @@
+{
+  "teste": "Bebida da carta de um spot sem check-in (idBebidaSpot 8 = Mojito da Pensão, spot 3)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/avaliacoes-bebida",
+    "autenticado": true,
+    "corpo": {
+      "idBebidaSpot": 8,
+      "nota": 4
+    }
+  },
+  "esperado": 403,
+  "resposta": {
+    "status": 403,
+    "tempoMs": 85,
+    "corpo": {
+      "erro": "Só podes avaliar bebidas da carta do spot onde tens check-in ativo."
+    }
+  },
+  "resultado": "OK"
+}

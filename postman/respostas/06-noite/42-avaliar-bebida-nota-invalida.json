@@ -1,0 +1,21 @@
+{
+  "teste": "Nota 9 na avaliação da bebida",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/58/avaliacoes-bebida",
+    "autenticado": true,
+    "corpo": {
+      "idBebidaSpot": 2,
+      "nota": 9
+    }
+  },
+  "esperado": 400,
+  "resposta": {
+    "status": 400,
+    "tempoMs": 75,
+    "corpo": {
+      "erro": "A nota tem de ser um número inteiro de 1 a 5."
+    }
+  },
+  "resultado": "OK"
+}

@@ -1,0 +1,20 @@
+{
+  "teste": "Estado do servidor e da BD",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/health",
+    "autenticado": false,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 300,
+    "corpo": {
+      "estado": "ok",
+      "servico": "spotted-api",
+      "baseDeDados": "ok"
+    }
+  },
+  "resultado": "OK"
+}

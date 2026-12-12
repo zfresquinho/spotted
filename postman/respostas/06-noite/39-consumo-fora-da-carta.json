@@ -1,0 +1,27 @@
+{
+  "teste": "Regista um Mojito, que não está na carta de nenhum check-in ativo (avaliar a null)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/noites/atual/consumos",
+    "autenticado": true,
+    "corpo": {
+      "idBebida": 4
+    }
+  },
+  "esperado": 201,
+  "resposta": {
+    "status": 201,
+    "tempoMs": 87,
+    "corpo": {
+      "id": 124,
+      "consumidoEm": "2026-12-12 16:00:18",
+      "idBebida": 4,
+      "nome": "Mojito",
+      "categoria": "Cocktail",
+      "volumeMl": 250,
+      "teorAlcool": 10,
+      "avaliar": null
+    }
+  },
+  "resultado": "OK"
+}

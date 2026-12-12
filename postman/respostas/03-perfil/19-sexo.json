@@ -1,0 +1,20 @@
+{
+  "teste": "Guarda o sexo (F)",
+  "pedido": {
+    "metodo": "PUT",
+    "url": "https://spotted-htb7.onrender.com/api/auth/sexo",
+    "autenticado": true,
+    "corpo": {
+      "sexo": "F"
+    }
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 98,
+    "corpo": {
+      "message": "Genero adicionado com sucesso"
+    }
+  },
+  "resultado": "OK"
+}

@@ -1,0 +1,25 @@
+{
+  "teste": "Check-in por GPS no spot 2 estando no IADE (longe)",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/gps",
+    "autenticado": true,
+    "corpo": {
+      "idSpot": 2,
+      "latitude": 38.7681,
+      "longitude": -9.0947,
+      "accuracy": 10
+    }
+  },
+  "esperado": 403,
+  "resposta": {
+    "status": 403,
+    "tempoMs": 88,
+    "corpo": {
+      "erro": "Estás fora da área permitida para fazer check-in.",
+      "distancia": 7986,
+      "raioPermitido": 100
+    }
+  },
+  "resultado": "OK"
+}

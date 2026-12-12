@@ -1,0 +1,36 @@
+{
+  "teste": "Ficha completa do spot 1 (médias por critério e bebidas avaliadas)",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/spots/1",
+    "autenticado": false,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 182,
+    "corpo": {
+      "id": 1,
+      "nome": "Lux Frágil",
+      "descricao": "Discoteca de referência à beira-rio, com terraço e música eletrónica.",
+      "morada": "Avenida Infante Dom Henrique, Armazém A",
+      "latitude": 38.714994,
+      "longitude": -9.120618,
+      "nivelPreco": 3,
+      "horaAbertura": "23:00:00",
+      "horaFecho": "06:00:00",
+      "zona": "Santa Apolónia",
+      "tipo": "Discoteca",
+      "media": 3.83,
+      "nAvaliacoes": 3,
+      "pessoasAgora": 0,
+      "mediaAmbiente": 5,
+      "mediaMusica": 5,
+      "mediaPreco": 2,
+      "mediaServico": 3.3,
+      "cocktails": []
+    }
+  },
+  "resultado": "OK"
+}

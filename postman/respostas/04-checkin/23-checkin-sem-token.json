@@ -1,0 +1,20 @@
+{
+  "teste": "Check-in sem token",
+  "pedido": {
+    "metodo": "POST",
+    "url": "https://spotted-htb7.onrender.com/api/checkins/qr",
+    "autenticado": false,
+    "corpo": {
+      "codigoQR": "7c1e4b2a-0001-4a1b-9c00-000000000001"
+    }
+  },
+  "esperado": 401,
+  "resposta": {
+    "status": 401,
+    "tempoMs": 79,
+    "corpo": {
+      "message": "sessao em falta"
+    }
+  },
+  "resultado": "OK"
+}

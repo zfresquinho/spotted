@@ -1,0 +1,71 @@
+{
+  "teste": "Exporta todos os dados do utilizador (RGPD)",
+  "pedido": {
+    "metodo": "GET",
+    "url": "https://spotted-htb7.onrender.com/api/auth/exportar",
+    "autenticado": true,
+    "corpo": null
+  },
+  "esperado": 200,
+  "resposta": {
+    "status": 200,
+    "tempoMs": 178,
+    "corpo": {
+      "conta": {
+        "nome": "Utilizador de Teste",
+        "email": "teste.1797091210146.novo@exemplo.pt",
+        "dataNascimento": "2000-05-10",
+        "pesoKg": 70,
+        "sexo": "F",
+        "criadoEm": "2026-12-12 16:00:11"
+      },
+      "checkins": [
+        {
+          "spot": "Lux Frágil",
+          "metodo": "QR",
+          "feitoEm": "2026-12-12 16:00:15",
+          "terminadoEm": "2026-12-12 16:00:19"
+        },
+        {
+          "spot": "Musicbox",
+          "metodo": "GPS",
+          "feitoEm": "2026-12-12 16:00:15",
+          "terminadoEm": null
+        }
+      ],
+      "avaliacoes": [
+        {
+          "spot": "Lux Frágil",
+          "ambiente": 5,
+          "musica": 4,
+          "preco": 3,
+          "servico": 4,
+          "comentario": "Teste automático da API.",
+          "criadaEm": "2026-12-12 16:00:16"
+        }
+      ],
+      "avaliacoesBebidas": [
+        {
+          "bebida": "Gin tónico",
+          "nota": 5,
+          "comentario": "Teste automático da API.",
+          "criadaEm": "2026-12-12 16:00:18"
+        }
+      ],
+      "consumos": [
+        {
+          "bebida": "Gin tónico",
+          "consumidoEm": "2026-12-12 16:00:18",
+          "noite": "2026-12-12 16:00:18"
+        },
+        {
+          "bebida": "Mojito",
+          "consumidoEm": "2026-12-12 16:00:18",
+          "noite": "2026-12-12 16:00:18"
+        }
+      ],
+      "mensagens": []
+    }
+  },
+  "resultado": "OK"
+}
