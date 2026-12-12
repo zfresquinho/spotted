@@ -19,6 +19,9 @@ router.get('/ativos', checkinController.listarAtivos);
 // Spots onde a pessoa já fez check-in (perfil)
 router.get('/spots', checkinController.listarSpotsVisitados);
 
+// RF15: avaliar uma bebida da carta do spot deste check-in
+router.post('/:id/avaliacoes-bebida', checkinController.avaliarBebida);
+
 // Terminar check-in
 router.post('/:id/checkout', checkinController.checkout);
 

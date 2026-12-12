@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:spotted/utils/bac_calculador.dart';
 import '../models/bebida.dart'; // novo
@@ -35,24 +34,45 @@ class NoiteController extends ChangeNotifier {
     }
   }
 
-  Future<void> adicionarBebida(int idBebida) async {
+  /// Regista a bebida. Devolve os dados para avaliar (RF15) se o servidor
+  /// disser que esta bebida pode ser avaliada; senão null.
+  Future<BebidaParaAvaliar?> adicionarBebida(int idBebida) async {
     try {
-      final novo = await _api.registarConsumo(idBebida);
+      final (novo, avaliar) = await _api.registarConsumo(idBebida);
       consumos.add(novo);
+      return avaliar;
     } catch (e) {
       erro = "Não foi possivel registar a bebida";
+      return null;
     } finally {
       notifyListeners();
     }
   }
-    BACCalculador? get calculador {
-      if (pesoKg == null || sexo == null) {
-        return null;
-      }
-      return BACCalculador(
-        pesoKg: pesoKg!,
-        sexo: sexo!,
-        consumos: consumos,
+
+  /// RF15: devolve null se correu bem, senão a mensagem de erro do servidor.
+  Future<String?> avaliarBebida(
+      BebidaParaAvaliar b, int nota, String? comentario) async {
+    try {
+      await _api.avaliarBebida(
+        idCheckin: b.idCheckin,
+        idBebidaSpot: b.idBebidaSpot,
+        nota: nota,
+        comentario: comentario,
       );
+      return null;
+    } catch (e) {
+      return e.toString().replaceFirst('Exception: ', '');
+    }
+  }
+
+  BACCalculador? get calculador {
+    if (pesoKg == null || sexo == null) {
+      return null;
+    }
+    return BACCalculador(
+      pesoKg: pesoKg!,
+      sexo: sexo!,
+      consumos: consumos,
+    );
   }
 }

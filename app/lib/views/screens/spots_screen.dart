@@ -6,6 +6,7 @@ import 'package:spotted/controllers/preferencias_controller.dart';
 import 'package:spotted/utils/config.dart';
 import 'package:spotted/utils/tema.dart';
 import 'package:spotted/views/widgets/filtros_widget.dart';
+import 'package:spotted/views/widgets/logo_widget.dart';
 import '../../controllers/spot_controller.dart';
 import 'package:geolocator/geolocator.dart';
 import 'spot_detalhes_screen.dart';
@@ -97,19 +98,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
         toolbarHeight: 72,
         centerTitle: false,
         titleSpacing: margem,
-        title: RichText(
-          text: const TextSpan(
-            style: TextStyle(
-              fontSize: 40,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-            ),
-            children: [
-              TextSpan(text: 'spott'),
-              TextSpan(text: 'ed', style: TextStyle(color: Tema.rosa)),
-            ],
-          ),
-        ),
+        title: const LogoSpotted(tamanho: 34),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(72),
           child: Padding(

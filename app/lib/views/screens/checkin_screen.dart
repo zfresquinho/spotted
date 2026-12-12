@@ -1,3 +1,4 @@
+import 'package:spotted/views/widgets/cabecalho_ecra_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:spotted/controllers/checkin_controller.dart';
@@ -24,16 +25,11 @@ class CheckinScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Check-in",
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+          const CabecalhoEcra(
+            titulo: "Check-in",
+            subtitulo:
+                "Aponta a câmara para o código QR que está no balcão do spot.",
           ),
-          const SizedBox(height: 8),
-          const Text(
-            "Aponta a câmara para o código QR que está no balcão do spot.",
-            style: TextStyle(color: Tema.textoSecundario, fontSize: 16),
-          ),
-          const SizedBox(height: 24),
           Expanded(
             child: Center(
               child:

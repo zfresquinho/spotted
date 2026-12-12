@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:spotted/views/widgets/logo_widget.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/auth_controller.dart';
 import '../../utils/tema.dart';
@@ -26,24 +27,12 @@ class _EntrarWidgetState extends State<EntrarWidget> {
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           // Logo: "spott" branco + "ed" rosa
-          RichText(
-            text: const TextSpan(
-              style: TextStyle(
-                fontSize: 48,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
-              children: [
-                TextSpan(text: 'spott'),
-                TextSpan(text: 'ed', style: TextStyle(color: Tema.rosa)),
-              ],
-            ),
-          ),
+          const LogoSpotted(tamanho: 48),
           const SizedBox(height: 12),
-              const Text(
-                'Descobre os melhores spots da noite, vê quem lá está e volta a casa em segurança.',
-                style: TextStyle(fontSize: 16, color: Tema.textoSecundario),
-              ),
+          const Text(
+            'Descobre os melhores spots da noite, vê quem lá está e volta a casa em segurança.',
+            style: TextStyle(fontSize: 16, color: Tema.textoSecundario),
+          ),
           const SizedBox(height: 28),
           TextFormField(
             controller: emailController,
@@ -75,25 +64,25 @@ class _EntrarWidgetState extends State<EntrarWidget> {
           ),
           const SizedBox(height: 20),
           Center(
-                child: GestureDetector(
-                  onTap: widget.aoTrocar,
-                child: RichText(
-                  text: const TextSpan(
-                    style: TextStyle(fontSize: 14, color: Tema.textoSecundario),
-                    children: [
-                      TextSpan(text: 'Ainda não tens conta? '),
-                      TextSpan(
-                        text: 'Registar',
-                        style: TextStyle(
-                          color: Tema.rosa,
-                          fontWeight: FontWeight.bold,
-                        ),
+            child: GestureDetector(
+              onTap: widget.aoTrocar,
+              child: RichText(
+                text: const TextSpan(
+                  style: TextStyle(fontSize: 14, color: Tema.textoSecundario),
+                  children: [
+                    TextSpan(text: 'Ainda não tens conta? '),
+                    TextSpan(
+                      text: 'Registar',
+                      style: TextStyle(
+                        color: Tema.rosa,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  ],
                 ),
               ),
+            ),
+          ),
         ]),
       ),
     );
