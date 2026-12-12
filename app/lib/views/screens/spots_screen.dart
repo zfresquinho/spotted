@@ -7,6 +7,7 @@ import 'package:spotted/utils/config.dart';
 import 'package:spotted/utils/tema.dart';
 import 'package:spotted/views/widgets/filtros_widget.dart';
 import 'package:spotted/views/widgets/logo_widget.dart';
+import 'package:spotted/views/widgets/em_alta_widget.dart';
 import '../../controllers/spot_controller.dart';
 import 'package:geolocator/geolocator.dart';
 import 'spot_detalhes_screen.dart';
@@ -216,22 +217,55 @@ class _SpotsScreenState extends State<SpotsScreen> {
         }),
       ),
       // btn para retornar a loc inicial
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          if (!localizacao) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                content:
-                    Text("Ativa a localização no Perfil para usares isto.")));
-            return;
-          }
-          if (_eu != null) {
-            _mapa.move(_eu!, 15);
-          } else {
-            _obterlocalizacao();
-          }
-        },
-        backgroundColor: Tema.superficie,
-        child: const Icon(Icons.my_location, color: Tema.rosa),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // RF18: "Em alta agora", por cima do botão da localização.
+          // A chama é o símbolo de "em alta"; a bolinha diz quantos spots têm gente.
+          FloatingActionButton.small(
+            heroTag:
+                'emAlta', // 2 FABs no mesmo ecrã precisam de tags diferentes
+            tooltip: 'Em alta agora',
+            onPressed: () => showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              showDragHandle: true,
+              backgroundColor: Tema.superficie,
+              shape: const RoundedRectangleBorder(
+                  borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(26))),
+              builder: (_) => const EmAltaWidget(),
+            ),
+            backgroundColor: Tema.superficie,
+            child: Badge(
+              isLabelVisible: c.spotsEmAlta.isNotEmpty,
+              label: Text('${c.spotsEmAlta.length}'),
+              backgroundColor: Tema.rosa,
+              child: const Icon(Icons.local_fire_department,
+                  color: Colors.orangeAccent),
+            ),
+          ),
+          const SizedBox(height: 12),
+          FloatingActionButton(
+            heroTag: 'localizacao',
+            tooltip: 'Centrar na minha localização',
+            onPressed: () {
+              if (!localizacao) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                    content: Text(
+                        "Ativa a localização no Perfil para usares isto.")));
+                return;
+              }
+              if (_eu != null) {
+                _mapa.move(_eu!, 15);
+              } else {
+                _obterlocalizacao();
+              }
+            },
+            backgroundColor: Tema.superficie,
+            child: const Icon(Icons.my_location, color: Tema.rosa),
+          ),
+        ],
       ),
     );
   }

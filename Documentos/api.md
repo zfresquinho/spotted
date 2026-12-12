@@ -283,7 +283,7 @@ Apaga a conta e, em cascata, todos os dados do utilizador (check-ins, avaliaçõ
 
 ## Listar spots
 
-Devolve todos os spots, com média das avaliações, opcionalmente filtrados por zona.
+Devolve todos os spots, com média das avaliações e o número de pessoas com check-in ativo, opcionalmente filtrados por zona.
 
 * **URL:** `/spots`
 * **Método:** `GET`
@@ -300,14 +300,15 @@ Devolve todos os spots, com média das avaliações, opcionalmente filtrados por
         "morada": "Rua Fictícia do Alecrim, 12",
         "latitude": 38.7089, "longitude": -9.1433, "nivelPreco": 3,
         "horaAbertura": "18:00:00", "horaFecho": "02:00:00",
-        "zona": "Cais do Sodré", "tipo": "Rooftop", "media": 4, "nAvaliacoes": 2
+        "zona": "Cais do Sodré", "tipo": "Rooftop", "media": 4, "nAvaliacoes": 2,
+        "pessoasAgora": 3
       }
     ]
     ```
 * **Resposta de erro:**
   * **Código:** 500 — `{ "erro": "…" }`
 * **Exemplo de chamada:** `curl "http://localhost:3000/api/spots?zona=2"`
-* **Notas:** `media` é `null` quando o spot ainda não tem avaliações.
+* **Notas:** `media` é `null` quando o spot ainda não tem avaliações. `pessoasAgora` conta os check-ins sem checkout e feitos há menos de 4 horas; a app usa-o para a lista "Em alta agora" (RF18), ordenando os spots do mais cheio para o menos cheio.
 
 ---
 
