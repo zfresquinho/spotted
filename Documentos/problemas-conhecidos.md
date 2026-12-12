@@ -1,6 +1,6 @@
 # Problemas conhecidos
 
-Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 23 de novembro de 2026.
+Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 12 de dezembro de 2026.
 
 Quando um problema for resolvido, mover para a secção **Resolvidos** com a data e o commit.
 
@@ -10,8 +10,6 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 |---|---|---|---|---|---|
 | N3 | Não é possível apagar um consumo registado por engano | Servidor e app | Um toque a mais fica na estimativa para sempre | Rota `DELETE /api/noites/atual/consumos/:id` e gesto de apagar na lista | Média |
 | N4 | Não há limite para valores absurdos | `bac_calculador.dart` | A app mostra taxas impossíveis (ex.: 15 g/L) sem aviso | Avisar quando a estimativa ultrapassa um valor plausível | Baixa |
-| N5 | Cada botão regista sempre a primeira bebida da categoria por ordem alfabética | `bebida_botton_widget.dart` | Cerveja regista sempre Caneca (500 ml), nunca Imperial; afeta a estimativa | Deixar escolher a bebida dentro da categoria | Média |
-| N7 | Não há forma de terminar a noite | Servidor e app | A noite fica ativa para sempre; bebidas de dias diferentes entram na mesma noite | Rota e botão "Terminar noite" (`terminada_em = NOW()`) | Média |
 | N8 | Modelo simples desconta eliminação mesmo quando a taxa já estava a zero | `bac_calculador.dart` | Com bebidas muito espaçadas a taxa é subestimada | Fase 2: absorção gradual e simulação passo a passo (Newton/bisseção para a hora) | Média |
 
 ## Registo e autenticação
@@ -24,11 +22,13 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 
 | # | Problema | Onde | Impacto | Correção proposta | Prioridade |
 |---|---|---|---|---|---|
+| O5 | A API não preenche `con_spo_id` nos consumos novos | `noite.model.js` | Não se sabe em que spot foi cada bebida registada pela app | Guardar o spot do check-in ativo ao registar a bebida | Baixa |
+| O6 | Q3 e Q6 do `queries.sql` ignoram o checkout (`che_terminado_em`) | `database/queries.sql` | As consultas contam check-ins já terminados | Juntar `AND che_terminado_em IS NULL`, como no servidor | Baixa |
+| O7 | Não há uma forma manual de terminar a noite | Servidor e app | A noite só termina sozinha, 6 h depois da última bebida | Botão "Terminar noite" e rota `POST /noites/atual/terminar` | Baixa |
 
 ## Dados de teste a limpar
 
-- Noite 3 do utilizador 5 (`@.`) com 25 Caipirinhas. Fechar com `UPDATE noite SET terminada_em = NOW() WHERE id_noite = 3;`
-- Noite 2 da Inês com os consumos dos testes da API (Mojito e Água).
+Nenhum. A BD foi recriada a 05/12/2026 com o `populate.sql` da convenção, e os testes feitos depois disso apagaram os dados que criaram.
 
 ## Resolvidos
 
@@ -47,3 +47,5 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 | O3 | O `AndroidManifest.xml` principal não declara permissões | 08/11/2026 | ebff853 |
 | A4 | O registo não pede peso nem sexo (resolvido no ecrã de perfil) | 23/11/2026 | 2169537 |
 | A6 | O servidor aceitava peso entre 1 e 29 kg, mas a BD só aceita 30–300 | 04/12/2026 | 5f6ed9c |
+| N5 | Cada botão registava sempre a primeira bebida da categoria (resolvido com a escolha da bebida num balão, RF09) | 11/12/2026 | ce59e9c |
+| N7 | A noite nunca terminava (resolvido: o servidor fecha-a ao fim de 6 h sem bebidas; ver O7) | 12/12/2026 | 4f056cb |

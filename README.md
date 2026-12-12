@@ -16,7 +16,7 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 | Proposta inicial (v1) | 02/10/2026 | [g09-proposta-v1.md](Documentos/g09-proposta-v1.md) | [g09-proposta-v1.pdf](Documentos/g09-proposta-v1.pdf) |
 | Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) · [.docx](Documentos/g09-relatorio-intermedio.docx) |
 | Relatório final | 11/12/2026 | — | — |
-| Documentação REST | 06/11/2026 | [api.md](Documentos/api.md) | — |
+| Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) | — |
 | Manual do utilizador | 11/12/2026 | — | — |
 
 - 📁 [Memória e arquivo documental](Spotted/) (estrutura obrigatória do ponto 9.2.3 do briefing) · [guia do arquivo](Documentos/guia-arquivo.md)
@@ -28,8 +28,8 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 | Nome | N.º de estudante | Área principal |
 |---|---|---|
 | José Caeiro | 20231048 | Gestão de projeto, Matemática Discreta |
-| [Nome completo] | [00000000] | UX/UI e usabilidade |
-| [Nome completo] | [00000000] | App Flutter |
+| Ivanildo Durão | 20252389 | UX/UI e usabilidade |
+| Martim Perfeito | 20251863 | App Flutter |
 | José Caeiro | 20231048 | API Node.js, Redes e Base de Dados |
 
 ## 🧱 Estrutura do repositório
@@ -49,9 +49,10 @@ spotted/
 
 | Camada | Tecnologias |
 |---|---|
-| App | Flutter 3 / Dart, flutter_map + OpenStreetMap, geolocator, mobile_scanner, http, provider, fl_chart |
-| Servidor | Node.js 20, Express, mysql2, jsonwebtoken, bcrypt, Socket.io |
-| Base de dados | MySQL 8 |
+| App | Flutter 3 / Dart, flutter_map (mapa CARTO Dark Matter sobre OpenStreetMap), geolocator, mobile_scanner, http, provider, fl_chart, shared_preferences, url_launcher, flutter_localizations (pt-PT) |
+| Servidor | Node.js 20, Express, mysql2, jsonwebtoken, bcrypt (Socket.io instalado para o chat, ainda não usado) |
+| Base de dados | MySQL 8 (Aiven) |
+| Alojamento | API no Render: `https://spotted-htb7.onrender.com/api` |
 | Design | Figma, FigJam |
 | Gestão | GitHub, GitHub Projects, Postman |
 
@@ -59,8 +60,8 @@ spotted/
 
 ### Base de dados
 ```bash
-mysql -u root -p < database/create.sql
-mysql -u root -p spotted < database/populate.sql
+mysql -u root -p < database/create.sql      # apaga e cria a BD spotted
+mysql -u root -p < database/populate.sql    # dados de exemplo (31 spots reais, 23 utilizadores)
 ```
 
 ### Servidor
@@ -74,14 +75,15 @@ npm run dev               # http://localhost:3000/api/health
 ### App
 ```bash
 cd app
-flutter create . --project-name spotted --org pt.iade.spotted --platforms android,ios   # só na 1.ª vez
+cp .env.example .env      # CARTO_KEY (mapa) e API_URL (vazio = servidor local)
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=.env
 ```
+Sem `API_URL`, a app usa o servidor local. Com o valor do `.env.example`, usa a API online no Render.
 Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/README.md).
 
 ### Utilizadores de teste
-`ines@exemplo.pt`, `lukas@exemplo.pt`, `ricardo@exemplo.pt` — palavra-passe `Spotted2026!`
+23 utilizadores `nome@exemplo.pt` (ex.: `ines@exemplo.pt`, `lukas@exemplo.pt`, `ricardo@exemplo.pt`, `beatriz@exemplo.pt`) — palavra-passe `Spotted2026!`
 
 ## 🔀 Convenções de trabalho
 
