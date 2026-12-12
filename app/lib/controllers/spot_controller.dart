@@ -11,32 +11,59 @@ class SpotController extends ChangeNotifier {
   List<Spot> spots = [];
   bool aCarregar = false;
   String? erro;
-  String? filtroTipo;
-  int? filtroPreco;
+  // Filtros com várias opções ao mesmo tempo (vazio = sem filtro)
+  final Set<String> filtroTipos = {};
+  final Set<String> filtroZonas = {};
+  final Set<int> filtroPrecos = {};
+  double? filtroMedia; // classificação mínima (ex.: 4.0), só uma de cada vez
 
   String filtroPesquisa = "";
 
   List<String> get tipo => spots.map((s) => s.tipo).toSet().toList();
+
+  List<String> get zonas => spots.map((s) => s.zona).toSet().toList()..sort();
+
+  /// Há algum filtro escolhido? (mostra a bolinha rosa no botão dos filtros)
+  bool get temFiltros =>
+      filtroTipos.isNotEmpty ||
+      filtroZonas.isNotEmpty ||
+      filtroPrecos.isNotEmpty ||
+      filtroMedia != null;
 
   void definirPesquisa(String texto) {
     filtroPesquisa = texto.trim().toLowerCase();
     notifyListeners();
   }
 
-  void definirTipo(String? tipo) {
-    filtroTipo = tipo;
+  // Se a opção já estava escolhida tira-a, senão junta-a
+  void _alternar<T>(Set<T> filtro, T valor) {
+    if (!filtro.remove(valor)) filtro.add(valor);
     notifyListeners();
   }
 
-  void definirPreco(int? preco) {
-    filtroPreco = preco;
+  void alternarTipo(String tipo) => _alternar(filtroTipos, tipo);
+  void alternarZona(String zona) => _alternar(filtroZonas, zona);
+  void alternarPreco(int preco) => _alternar(filtroPrecos, preco);
+
+  void definirMedia(double? media) {
+    filtroMedia = media;
+    notifyListeners();
+  }
+
+  void limparFiltros() {
+    filtroTipos.clear();
+    filtroZonas.clear();
+    filtroPrecos.clear();
+    filtroMedia = null;
     notifyListeners();
   }
 
   List<Spot> get spotsFiltrados => spots
       .where((s) =>
-          (filtroTipo == null || s.tipo == filtroTipo) &&
-          (filtroPreco == null || s.nivelPreco == filtroPreco) &&
+          (filtroTipos.isEmpty || filtroTipos.contains(s.tipo)) &&
+          (filtroZonas.isEmpty || filtroZonas.contains(s.zona)) &&
+          (filtroPrecos.isEmpty || filtroPrecos.contains(s.nivelPreco)) &&
+          (filtroMedia == null || (s.media ?? 0) >= filtroMedia!) &&
           (filtroPesquisa.isEmpty ||
               s.nome.toLowerCase().contains(filtroPesquisa) ||
               s.zona.toLowerCase().contains(filtroPesquisa)))

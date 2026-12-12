@@ -16,6 +16,9 @@ router.post('/qr', checkinController.qr);
 // Consultar check-ins ativos
 router.get('/ativos', checkinController.listarAtivos);
 
+// Spots onde a pessoa já fez check-in (perfil)
+router.get('/spots', checkinController.listarSpotsVisitados);
+
 // Terminar check-in
 router.post('/:id/checkout', checkinController.checkout);
 

@@ -100,6 +100,27 @@ exports.adicionarsexo = async (req, res, next) => {
         next(error);
     }
 }
+exports.alterarEmail = async (req, res, next) => {
+    try {
+        const { email } = req.body;
+        if (typeof email !== "string" || !email.includes('@') || !email.includes('.')) {
+            return res.status(400).json({ message: 'Email inválido.' });
+        }
+        // Se o email já existe, só pode ser o da própria pessoa (não mudou).
+        const dono = await Utilizador.obteremail(email);
+        if (dono && dono.uti_id !== req.utilizadorId) {
+            return res.status(400).json({ message: 'Email já registado.' });
+        }
+        const atualizar = await Utilizador.alterarEmail(req.utilizadorId, email);
+        if (!atualizar) {
+            return res.status(404).json({ message: "User não encontrado" });
+        }
+        res.status(200).json({ message: "Email alterado com sucesso" });
+    } catch (error) {
+        next(error);
+    }
+}
+
 exports.obterPerfil = async (req, res, next) => {
 try{
 

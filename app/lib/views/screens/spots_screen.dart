@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:spotted/controllers/preferencias_controller.dart';
+import 'package:spotted/utils/config.dart';
 import 'package:spotted/utils/tema.dart';
 import 'package:spotted/views/widgets/filtros_widget.dart';
 import '../../controllers/spot_controller.dart';
@@ -25,6 +27,23 @@ class _SpotsScreenState extends State<SpotsScreen> {
   LatLng? _eu;
   bool _mapaPronto = false;
 
+  IconData _icone(String tipo) {
+    switch (tipo) {
+      case 'Discoteca':
+        return Icons.nightlife;
+      case 'Rooftop':
+        return Icons.roofing;
+      case 'Bar de cocktails':
+        return Icons.local_bar;
+      case 'Tasca':
+        return Icons.wine_bar;
+      case 'Música ao vivo':
+        return Icons.music_note;
+      default:
+        return Icons.sports_bar;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +54,8 @@ class _SpotsScreenState extends State<SpotsScreen> {
   }
 
   Future<void> _obterlocalizacao() async {
+    // Localização desligada no Perfil: não lemos o GPS.
+    if (!context.read<PreferenciasController>().localizacao) return;
     bool localizacaoativa;
     LocationPermission permission;
 
@@ -66,6 +87,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.watch<SpotController>();
+    final localizacao = context.watch<PreferenciasController>().localizacao;
 
     return Scaffold(
       appBar: AppBar(
@@ -95,35 +117,34 @@ class _SpotsScreenState extends State<SpotsScreen> {
             child: TextField(
               onChanged: c.definirPesquisa,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Procurar spot ou zona...',
-                prefixIcon: Icon(Icons.search, color: Tema.textoSecundario),
-                contentPadding: EdgeInsets.symmetric(vertical: 14),
+                prefixIcon:
+                    const Icon(Icons.search, color: Tema.textoSecundario),
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                // Filtros dentro da pesquisa; a bolinha rosa indica filtro ativo
+                suffixIcon: IconButton(
+                  onPressed: () => showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    showDragHandle: true,
+                    backgroundColor: Tema.superficie,
+                    shape: const RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(26))),
+                    builder: (_) => const FiltrosWidget(),
+                  ),
+                  icon: Badge(
+                    isLabelVisible: c.temFiltros,
+                    backgroundColor: Tema.rosa,
+                    smallSize: 8,
+                    child: const Icon(Icons.tune, color: Tema.rosa),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(),
-            child: IconButton(
-              onPressed: () {
-                showModalBottomSheet(
-                    context: context,
-                    backgroundColor: Tema.superficie,
-                    builder: (_) => const FiltrosWidget());
-              },
-              icon: const Icon(Icons.menu, color: Colors.white),
-              style: IconButton.styleFrom(
-                backgroundColor: Tema.superficie,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                fixedSize: const Size(48, 48),
-              ),
-            ),
-          )
-        ],
       ),
       body: RefreshIndicator(
         onRefresh: () => c.carregar(),
@@ -146,39 +167,42 @@ class _SpotsScreenState extends State<SpotsScreen> {
             ),
             children: [
               TileLayer(
-                tileBuilder: darkModeTileBuilder,
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                urlTemplate:
+                    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${Config.cartoKey}',
+                subdomains: const ['a', 'b', 'c', 'd'],
+                retinaMode: RetinaMode.isHighDensity(context),
                 userAgentPackageName: "com.spotted.app",
               ),
               MarkerLayer(
                 markers: c.spotsFiltrados.map((s) {
                   return Marker(
-                    point: LatLng(s.latitude, s.longitude),
-                    width: 44,
-                    height: 44,
-                    child: GestureDetector(
-                      onTap: () => Navigator.push(context,  MaterialPageRoute(builder: (_) => SpotDetalhesScreen(spot: s)
-                    )),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Tema.rosa,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Tema.rosa.withValues(alpha: 0.6),
-                            blurRadius: 12,
+                      point: LatLng(s.latitude, s.longitude),
+                      width: 44,
+                      height: 44,
+                      child: GestureDetector(
+                        onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => SpotDetalhesScreen(spot: s))),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Tema.rosa,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Tema.rosa.withValues(alpha: 0.6),
+                                blurRadius: 12,
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: const Icon(Icons.nightlife,
-                          color: Colors.white, size: 22),
-                    ),
-                    )
-                  );
+                          child: Icon(_icone(s.tipo),
+                              color: Colors.white, size: 22),
+                        ),
+                      ));
                 }).toList(),
               ),
-              if (_eu != null)
+              if (_eu != null && localizacao)
                 MarkerLayer(
                   markers: [
                     Marker(
@@ -195,9 +219,30 @@ class _SpotsScreenState extends State<SpotsScreen> {
                     ),
                   ],
                 ),
+              const SimpleAttributionWidget(
+                source: Text('OpenStreetMap · CARTO'),
+              ),
             ],
           );
         }),
+      ),
+      // btn para retornar a loc inicial
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          if (!localizacao) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content:
+                    Text("Ativa a localização no Perfil para usares isto.")));
+            return;
+          }
+          if (_eu != null) {
+            _mapa.move(_eu!, 15);
+          } else {
+            _obterlocalizacao();
+          }
+        },
+        backgroundColor: Tema.superficie,
+        child: const Icon(Icons.my_location, color: Tema.rosa),
       ),
     );
   }

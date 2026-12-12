@@ -67,4 +67,16 @@ class Spot {
     .toList(),);
 
   String get precoEmEuros => '€' * nivelPreco;
+
+  /// Foto ilustrativa conforme o tipo de spot (usada na ficha e no check-in).
+  String get foto {
+    switch (tipo) {
+      case 'Discoteca':        return 'assets/images/spot_discoteca.jpg';
+      case 'Rooftop':          return 'assets/images/spot_rooftop.jpg';
+      case 'Bar de cocktails': return 'assets/images/spot_cocktails.jpg';
+      case 'Tasca':            return 'assets/images/spot_tasca.jpg';
+      case 'Música ao vivo':   return 'assets/images/spot_musica.jpg';
+      default:                 return 'assets/images/spot_bar.jpg';
+    }
+  }
 }

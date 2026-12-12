@@ -1,3 +1,4 @@
+import 'package:spotted/models/historico.dart';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -198,6 +199,39 @@ class ApiService {
     return corpo["mensagem"] as String;
   }
 
+  Future<List<NoiteResumo>> listarNoites() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/noites"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? "Erro ${resposta.statusCode} ao obter as noites");
+    }
+    final lista = corpo as List<dynamic>;
+    return lista
+        .map((e) => NoiteResumo.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<List<SpotVisitado>> listarSpotsVisitados() async {
+    final resposta = await _client.get(
+      Uri.parse("${Config.apiBaseUrl}/checkins/spots"),
+      headers: await _cabecalhos(),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(corpo["erro"] ??
+          corpo["message"] ??
+          "Erro ${resposta.statusCode} ao obter os spots visitados");
+    }
+    final lista = corpo as List<dynamic>;
+    return lista
+        .map((e) => SpotVisitado.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<List<Checkin>> listarCheckinAtivos() async {
     final resposta = await _client.get(
       Uri.parse("${Config.apiBaseUrl}/checkins/ativos"),
@@ -264,6 +298,19 @@ class ApiService {
     if (resposta.statusCode != 200) {
       throw Exception(
           corpo["message"] ?? 'Erro ${resposta.statusCode}  ao adicionar Sexo');
+    }
+  }
+
+  Future<void> atualizarEmail(String email) async {
+    final resposta = await _client.put(
+      Uri.parse("${Config.apiBaseUrl}/auth/email"),
+      headers: await _cabecalhos(),
+      body: jsonEncode({"email": email}),
+    );
+    final corpo = jsonDecode(utf8.decode(resposta.bodyBytes));
+    if (resposta.statusCode != 200) {
+      throw Exception(
+          corpo["message"] ?? 'Erro ${resposta.statusCode} ao alterar o email');
     }
   }
 
