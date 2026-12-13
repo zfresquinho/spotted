@@ -47,7 +47,7 @@ O relatório final deve manter a estrutura do intermédio (`Documentos/g09-relat
 | RNF03 Segurança | HTTPS no Render; bcrypt; JWT com expiração (`JWT_EXPIRES_IN`); validação de todas as entradas no servidor (ver os casos 400/401/403/409 nos testes); BD com SSL; segredos só no `.env` (fora do Git) |
 | RNF04 Privacidade | Interruptor da localização no perfil, guardado no telemóvel; peso e sexo opcionais; noite privada; exportar e eliminar conta |
 | RNF05 Arquitetura | MVC na app e no servidor (routes → middleware → controllers → models) |
-| RNF06 Compatibilidade | Testado num iPhone 14 Pro Max com iOS 26.6.2 (dispositivo físico). **Não foi testado em Android físico** — só o iOS cumpre a parte "testado num dispositivo físico" |
+| RNF06 Compatibilidade | Testado em dispositivos físicos: iPhone 14 Pro Max com iOS 26.6.2 e um telemóvel Android (13/12/2026, APK do GitHub Actions) **[A CONFIRMAR: modelo e versão do Android]** |
 | RNF07 Dados | MySQL relacional; utilizadores fictícios; os spots passaram a ser **reais** (nomes e coordenadas do OpenStreetMap), com cartas, preços e horários fictícios — diferença em relação à proposta, a justificar |
 | RNF08 Manutenção | GitHub com README, `api.md` (formato Bocoup), testes das rotas, problemas conhecidos; branches `main`/`dev` + features |
 
