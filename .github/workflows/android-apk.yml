@@ -1,0 +1,57 @@
+# Compila o APK Android da app na cloud, para testar num telemóvel Android
+# sem instalar o Android Studio.
+#
+# Corre em cada push para a dev ou a main que mexa na app, e também à mão
+# (separador Actions → "APK Android" → Run workflow).
+#
+# Precisa do secret CARTO_KEY (Settings → Secrets and variables → Actions).
+# O APK fica nos "Artifacts" da execução durante 7 dias. É só para testes:
+# leva a chave dos mapas lá dentro, por isso não o publiquem.
+
+name: APK Android
+
+on:
+  push:
+    branches: [dev, main]
+    paths:
+      - "app/**"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Criar o .env a partir dos secrets
+        env:
+          CARTO_KEY: ${{ secrets.CARTO_KEY }}
+        run: |
+          printf 'API_URL=https://spotted-htb7.onrender.com/api\nCARTO_KEY=%s\n' "$CARTO_KEY" > .env
+
+      - run: flutter pub get
+
+      - name: Compilar o APK
+        run: flutter build apk --release --dart-define-from-file=.env
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spotted-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
