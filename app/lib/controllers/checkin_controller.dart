@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:spotted/models/checkin.dart';
 import 'package:spotted/models/spot.dart';
@@ -12,6 +14,33 @@ class CheckinController extends ChangeNotifier {
   bool aCarregar = false;
   String? erro;
   String? mensagem;
+
+  /// Quanto tempo o aviso (verde ou vermelho) fica no ecrã de Check-in.
+  static const duracaoAviso = Duration(seconds: 10);
+  Timer? _temporizadorAviso;
+
+  /// Apaga o aviso do último check-in (ex.: ao mudar de separador).
+  void limparAvisos() {
+    _temporizadorAviso?.cancel();
+    if (erro == null && mensagem == null) return;
+    erro = null;
+    mensagem = null;
+    notifyListeners();
+  }
+
+  /// Depois de mostrar um resultado, apaga-o sozinho ao fim de [duracaoAviso],
+  /// para um "fora da área" antigo não ficar no ecrã até reabrir a app.
+  void _agendarLimpeza() {
+    _temporizadorAviso?.cancel();
+    if (erro == null && mensagem == null) return;
+    _temporizadorAviso = Timer(duracaoAviso, limparAvisos);
+  }
+
+  @override
+  void dispose() {
+    _temporizadorAviso?.cancel();
+    super.dispose();
+  }
 
   Future<void> carregar() async {
     aCarregar = true;
@@ -81,6 +110,7 @@ class CheckinController extends ChangeNotifier {
     } finally {
       aCarregar = false;
       notifyListeners();
+      _agendarLimpeza(); // ex.: "Serviço de localização desativado"
     }
   }
 
@@ -108,6 +138,7 @@ class CheckinController extends ChangeNotifier {
       _posicao = null; // a próxima vez lê de novo (a pessoa pode ter-se mexido)
       aCarregar = false;
       notifyListeners();
+      _agendarLimpeza();
     }
   }
 
@@ -125,6 +156,7 @@ class CheckinController extends ChangeNotifier {
     } finally {
       aCarregar = false;
       notifyListeners();
+      _agendarLimpeza();
     }
     return mensagem != null;
   }
@@ -143,6 +175,7 @@ class CheckinController extends ChangeNotifier {
     } finally {
       aCarregar = false;
       notifyListeners();
+      _agendarLimpeza();
     }
   }
 }

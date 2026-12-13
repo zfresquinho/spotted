@@ -11,7 +11,7 @@ Guia da pasta [`Spotted/`](../Spotted/). Estrutura **obrigatória** do ponto 9.2
 | `04_Documentacao_Tecnica/` | Arquitetura, diagramas UML, modelo ER, capturas da app, link do repositório | ✅ arquitetura, diagrama de classes, modelo ER e estrutura da BD |
 | `05_Artefactos/` | Ficheiros de design (export Figma), assets, dump da BD | ✅ README com os links e poster (PDF A2 e PNG) |
 | `06_Dados_Investigacao/` | Entrevistas, questionários, guiões e resultados dos testes de usabilidade | ✅ questionário, testes de usabilidade (relatório de Interfaces) e testes da API |
-| `07_Autorizacoes/` | Autorizações de uso de imagem dos participantes nos testes e fotografias | 🟡 questionário anónimo explicado; faltam as dos testes de usabilidade, se houver imagens |
+| `07_Autorizacoes/` | Autorizações de uso de imagem dos participantes nos testes e fotografias | ✅ não há imagens de pessoas: questionário anónimo e testes só com gravação do ecrã (explicado no README) |
 
 > As imagens têm de documentar: processo de trabalho, conceitos, protótipos, interfaces, mockups, artefactos, testes e produto final. Vão juntando ao longo do semestre — não deixem para dezembro.
 >

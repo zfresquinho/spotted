@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:spotted/controllers/checkin_controller.dart';
 import 'package:spotted/views/screens/checkin_screen.dart';
 import 'package:spotted/views/screens/noite_screen.dart';
 import 'package:spotted/views/screens/perfil_screen.dart';
@@ -35,7 +37,13 @@ class _HomeScreenState extends State<HomeScreen> {
         child: BottomNavigationBar(
           currentIndex: indiceAtual,
           type: BottomNavigationBarType.fixed,
-          onTap: (novoindice) => setState(() => indiceAtual = novoindice),
+          onTap: (novoindice) {
+            // Ao mudar de separador, o aviso do último check-in deixa de fazer sentido.
+            if (novoindice != indiceAtual) {
+              context.read<CheckinController>().limparAvisos();
+            }
+            setState(() => indiceAtual = novoindice);
+          },
           backgroundColor: Tema.fundo,
           elevation: 0,
           selectedItemColor: Tema.rosa,
