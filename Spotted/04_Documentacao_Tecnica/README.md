@@ -6,7 +6,7 @@ Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 12 de d
 |---|---|
 | a. Arquitetura do sistema | [abaixo](#a-arquitetura-do-sistema) |
 | b. Diagramas UML | [diagrama de classes](#b-diagrama-de-classes-esboço) |
-| c. Estrutura da base de dados | [`database/create.sql`](../../database/create.sql) · [`populate.sql`](../../database/populate.sql) · [`queries.sql`](../../database/queries.sql) |
+| c. Estrutura da base de dados | [modelo ER](#c-estrutura-da-base-de-dados) · [`database/create.sql`](../../database/create.sql) · [`populate.sql`](../../database/populate.sql) · [`queries.sql`](../../database/queries.sql) |
 | d. Capturas da aplicação | [`02_Imagens/`](../02_Imagens/) |
 | e. Repositório Git | https://github.com/zfresquinho/spotted |
 | Documentação REST | [`Documentos/api.md`](../../Documentos/api.md) (formato Bocoup) |
@@ -148,5 +148,9 @@ classDiagram
 As avaliações ligam-se ao **check-in** e não ao utilizador: assim só avalia quem esteve no spot (1 avaliação por check-in).
 
 ## c. Estrutura da base de dados
+
+![Modelo ER da base de dados](modelo-er.png)
+
+*Modelo ER: as 14 tabelas e as relações entre elas. Pé de galinha = "muitos"; linha a tracejado = participação opcional desse lado (ex.: um consumo pode não ter spot; uma denúncia pode não ter mensagem; um check-in tem no máximo uma avaliação do spot).*
 
 MySQL 8 com 14 tabelas, com os nomes da convenção da UC (prefixo de 3 letras por tabela): `utilizador`, `zona`, `tipo_spot`, `spot`, `checkin`, `avaliacao_spot`, `bebida`, `bebida_spot`, `avaliacao_bebida`, `noite`, `consumo`, `mensagem`, `denuncia`, `bloqueio`. Os dados de exemplo têm 31 spots reais de Lisboa e 23 utilizadores fictícios. O resumo tabela a tabela, as relações e o guia de dados estão em [`contexto_bd.md`](../../Documentos/contexto_bd.md); as regras da convenção em [`database/README.md`](../../database/README.md). O Dicionário de Dados, o Guia de Dados e o BD Report são entregues mais tarde, com autorização do docente de Bases de Dados.

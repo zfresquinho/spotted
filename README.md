@@ -14,10 +14,11 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 | Documento | Entrega | Markdown | PDF |
 |---|---|---|---|
 | Proposta inicial (v1) | 02/10/2026 | [g09-proposta-v1.md](Documentos/g09-proposta-v1.md) | [g09-proposta-v1.pdf](Documentos/g09-proposta-v1.pdf) |
-| Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) · [.docx](Documentos/g09-relatorio-intermedio.docx) |
+| Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) |
 | Relatório final | 11/12/2026 | — | — |
 | Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) · [testes das rotas](postman/RESULTADOS.md) | — |
-| Manual do utilizador | 11/12/2026 | — | — |
+| Vídeo de apresentação (3 min) | 13/12/2026 | — | [demonstracao.mp4](Spotted/03_Videos/demonstracao.mp4) |
+| Manual do utilizador | 11/12/2026 | [manual-utilizador.md](Documentos/manual-utilizador.md) | — |
 
 - 📁 [Memória e arquivo documental](Spotted/) (estrutura obrigatória do ponto 9.2.3 do briefing) · [guia do arquivo](Documentos/guia-arquivo.md)
 - 🎨 Figma: [Protótipo Spotted](https://www.figma.com/design/QpbrqDKeT3QHM4EgVSrmUi/Sem-t%C3%ADtulo?node-id=0-1&t=7jvGWiV2OBHeQSxG-1)
@@ -42,7 +43,6 @@ spotted/
 ├── Documentos/     # Propostas, relatórios, documentação REST e da BD
 ├── Spotted/        # Memória e arquivo documental (estrutura obrigatória)
 ├── postman/        # Testes de todas as rotas da API, respostas e coleção Postman
-├── scripts/        # setup-github.sh (configuração inicial do GitHub)
 └── .github/        # Modelos de issues e pull requests
 ```
 
@@ -88,10 +88,11 @@ Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/
 
 ## 🔀 Convenções de trabalho
 
-- **Branches:** `main` (estável, só por pull request) · `dev` (integração) · `feature/<n.º-issue>-descricao` (ex.: `feature/12-checkin-qr`)
-- **Commits:** em português, no imperativo, com o n.º da issue — ex.: `Adiciona ecrã de check-in por QR (#12)`
-- **Issues:** cada tarefa do GitHub Projects é uma issue com responsável, sprint e etiqueta
-- **Pull requests:** revistos por pelo menos um colega antes de entrar em `dev`
+- **Branches:** `main` (versão estável, publicada no Render) · `dev` (integração) · um branch por funcionalidade ou correção (ex.: `feature/ficha-spot`, `fix/calculadora-absorcao`), juntado à `dev` e depois à `main`
+- **Commits:** em português, no imperativo — ex.: `Adiciona ecrã de check-in com scanner QR`; quando há issue, com o número (`#12`)
+- **Tarefas:** no quadro do GitHub Projects, com responsável e sprint
+- **Problemas:** registados em [`Documentos/problemas-conhecidos.md`](Documentos/problemas-conhecidos.md) e fechados com o commit que os resolve
+- **Testes da API:** `node postman/testar-rotas.mjs` ([resultados](postman/RESULTADOS.md))
 
 ## 📅 Marcos
 
