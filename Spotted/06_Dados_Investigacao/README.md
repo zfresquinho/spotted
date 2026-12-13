@@ -7,4 +7,4 @@
 | Análise do questionário | [`questionario-analise.md`](questionario-analise.md) |
 | Testes de usabilidade (3 participantes: walkthrough, think aloud e gravação de ecrã sobre o protótipo Figma) e SUS | [`interfaces-fase2-testes-usabilidade.pdf`](interfaces-fase2-testes-usabilidade.pdf) — Relatório Fase 2 de Interfaces e Usabilidade (10/12/2026) |
 | Métricas de desempenho e testes da API (51/51 OK; mediana 86 ms, p95 399 ms) | [`postman/RESULTADOS.md`](../../postman/RESULTADOS.md) |
-| Validação à mão do método da bisseção | [`Documentos/contexto-relatorio-final.md`](../../Documentos/contexto-relatorio-final.md), secção 9 |
+| Validação à mão do método da bisseção | [relatório final](../../Documentos/g09-relatorio-final.pdf), Anexo B (e os testes em [`app/test/bac_calculador_test.dart`](../../app/test/bac_calculador_test.dart)) |

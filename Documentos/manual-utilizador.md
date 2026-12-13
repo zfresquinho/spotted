@@ -33,6 +33,7 @@ Grupo g09 · Projeto Multidisciplinar Mobile · Engenharia Informática · IADE,
 - **Internet:** a app precisa de ligação à internet.
 - **Localização:** é opcional. Serve para veres onde estás no mapa e para fazer check-in por GPS. Sem ela, podes fazer check-in pelo código QR.
 - **Câmara:** serve só para ler o código QR do check-in.
+- **Instalar:** em Android, abre o ficheiro APK que o grupo te enviou (gerado no GitHub Actions) e permite "instalar apps desta origem"; se aparecer o aviso do Play Protect, escolhe "Instalar mesmo assim". Em iPhone, a app é instalada pelo grupo a partir do Xcode (ainda não está na App Store). O ícone é um pin rosa com um "s".
 - **Conta de demonstração:** `beatriz@exemplo.pt` · palavra-passe `Spotted2026!` (todos os dados são fictícios).
 
 ---
@@ -117,7 +118,7 @@ A ficha mostra:
 - a **classificação média**, o número de avaliações e quantas pessoas estão lá agora com check-in ("● 2 aqui");
 - **AVALIAÇÃO POR CRITÉRIO:** Ambiente, Música, Preço e Serviço, de 1 a 5;
 - **MAIS BEM AVALIADOS:** as bebidas da carta com melhor nota;
-- o botão **Fazer check-in** (ou **Avaliar**, se já tiveres check-in);
+- o botão **Check-in por GPS** (ou **Avaliar**, se já tiveres check-in);
 - o botão do **chat**, ao lado. O chat ainda não está disponível nesta versão: ao tocar aparece "O chat chega em breve".
 
 Toca na seta no canto superior esquerdo para voltar ao mapa.
@@ -134,7 +135,7 @@ O check-in diz à app que estás no spot. Fica ativo durante **4 horas** e dá a
 
 1. Abre o separador **Check-in**.
 2. Aponta a câmara para o **código QR que está no balcão** do spot.
-3. A app confirma o check-in.
+3. A app confirma o check-in. A mensagem desaparece sozinha ao fim de 10 segundos (ou quando mudas de separador).
 
 ### Por GPS
 
@@ -146,7 +147,7 @@ Só é aceite se estiveres **a menos de 100 m** do spot e o GPS tiver boa precis
 
 ![Spots perto de ti](img/manual/08-gps.png)
 
-Também podes fazer check-in a partir da ficha do spot, com o botão **Fazer check-in**.
+Também podes fazer check-in por GPS a partir da ficha do spot, com o botão **Check-in por GPS**. Enquanto o pedido está a correr, o botão mostra "A fazer check-in..." e não aceita mais toques.
 
 ---
 
