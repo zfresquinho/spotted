@@ -89,10 +89,11 @@ Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/
 
 ## 🔀 Convenções de trabalho
 
-- **Branches:** `main` (estável, só por pull request) · `dev` (integração) · `feature/<n.º-issue>-descricao` (ex.: `feature/12-checkin-qr`)
-- **Commits:** em português, no imperativo, com o n.º da issue — ex.: `Adiciona ecrã de check-in por QR (#12)`
-- **Issues:** cada tarefa do GitHub Projects é uma issue com responsável, sprint e etiqueta
-- **Pull requests:** revistos por pelo menos um colega antes de entrar em `dev`
+- **Branches:** `main` (versão estável, publicada no Render) · `dev` (integração) · um branch por funcionalidade ou correção (ex.: `feature/ficha-spot`, `fix/calculadora-absorcao`), juntado à `dev` e depois à `main`
+- **Commits:** em português, no imperativo — ex.: `Adiciona ecrã de check-in com scanner QR`; quando há issue, com o número (`#12`)
+- **Tarefas:** no quadro do GitHub Projects, com responsável e sprint
+- **Problemas:** registados em [`Documentos/problemas-conhecidos.md`](Documentos/problemas-conhecidos.md) e fechados com o commit que os resolve
+- **Testes da API:** `node postman/testar-rotas.mjs` ([resultados](postman/RESULTADOS.md))
 
 ## 📅 Marcos
 

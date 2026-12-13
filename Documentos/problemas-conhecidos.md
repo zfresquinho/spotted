@@ -10,7 +10,6 @@ Quando um problema for resolvido, mover para a secção **Resolvidos** com a dat
 |---|---|---|---|---|---|
 | N3 | Não é possível apagar um consumo registado por engano | Servidor e app | Um toque a mais fica na estimativa para sempre | Rota `DELETE /api/noites/atual/consumos/:id` e gesto de apagar na lista | Média |
 | N4 | Não há limite para valores absurdos | `bac_calculador.dart` | A app mostra taxas impossíveis (ex.: 15 g/L) sem aviso | Avisar quando a estimativa ultrapassa um valor plausível | Baixa |
-| N8 | Modelo simples desconta eliminação mesmo quando a taxa já estava a zero | `bac_calculador.dart` | Com bebidas muito espaçadas a taxa é subestimada | Fase 2: absorção gradual e simulação passo a passo (Newton/bisseção para a hora) | Média |
 
 ## Registo e autenticação
 
@@ -48,4 +47,5 @@ Nenhum. A BD foi recriada a 05/12/2026 com o `populate.sql` da convenção, e os
 | A4 | O registo não pede peso nem sexo (resolvido no ecrã de perfil) | 23/11/2026 | 2169537 |
 | A6 | O servidor aceitava peso entre 1 e 29 kg, mas a BD só aceita 30–300 | 04/12/2026 | 5f6ed9c |
 | N5 | Cada botão registava sempre a primeira bebida da categoria (resolvido com a escolha da bebida num balão, RF09) | 11/12/2026 | ce59e9c |
+| N8 | O modelo descontava eliminação com a taxa já a zero (resolvido: a noite recomeça quando a taxa chega a 0, absorção em 1 h e hora pelo método da bisseção) | 04/12/2026 | 5aada8e · 3be3e73 · 79dbcbb |
 | N7 | A noite nunca terminava (resolvido: o servidor fecha-a ao fim de 6 h sem bebidas; ver O7) | 12/12/2026 | 4f056cb |
