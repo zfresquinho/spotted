@@ -2,7 +2,7 @@
 
 **Descobre o spot, junta-te à noite, volta bem a casa.**
 
-App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, rooftops), check-in por QR Code ou GPS, avaliações verificadas, chat efémero por spot, avaliação de cocktails e contador de bebidas com estimativa de alcoolemia para consumo responsável.
+App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, rooftops), check-in por QR Code ou GPS, avaliações verificadas do spot e das bebidas, e contador de bebidas com estimativa de alcoolemia para consumo responsável.
 
 > Projeto Multidisciplinar Mobile — Licenciatura em Engenharia Informática, 2.º ano, 3.º semestre
 > IADE — Faculdade de Design, Tecnologia e Comunicação · Universidade Europeia · 2026/2027
@@ -15,9 +15,11 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 |---|---|---|---|
 | Proposta inicial (v1) | 02/10/2026 | [g09-proposta-v1.md](Documentos/g09-proposta-v1.md) | [g09-proposta-v1.pdf](Documentos/g09-proposta-v1.pdf) |
 | Relatório intermédio | 06/11/2026 | [g09-relatorio-intermedio.md](Documentos/g09-relatorio-intermedio.md) | [g09-relatorio-intermedio.pdf](Documentos/g09-relatorio-intermedio.pdf) |
-| Relatório final | 11/12/2026 | — | — |
-| Documentação REST | atualizada a 12/12/2026 | [api.md](Documentos/api.md) · [testes das rotas](postman/RESULTADOS.md) | — |
-| Vídeo de apresentação (3 min) | 13/12/2026 | — | [demonstracao.mp4](Spotted/03_Videos/demonstracao.mp4) |
+| Relatório final | 11/12/2026 | — | [g09-relatorio-final.pdf](Documentos/g09-relatorio-final.pdf) |
+| Documentação REST | atualizada a 13/12/2026 | [api.md](Documentos/api.md) · [testes das rotas](postman/RESULTADOS.md) | — |
+| Vídeo de demonstração (2 min 57 s) | 13/12/2026 | — | [demonstracao.mp4](Spotted/03_Videos/demonstracao.mp4) |
+| Poster (A2) | 13/12/2026 | — | [g09-poster-spotted.pdf](Spotted/05_Artefactos/g09-poster-spotted.pdf) |
+| Apresentação final (slides) | 13/12/2026 | — | [g09-apresentacao-final.pdf](Spotted/05_Artefactos/g09-apresentacao-final.pdf) |
 | Manual do utilizador | 11/12/2026 | [manual-utilizador.md](Documentos/manual-utilizador.md) | — |
 
 - 📁 [Memória e arquivo documental](Spotted/) (estrutura obrigatória do ponto 9.2.3 do briefing) · [guia do arquivo](Documentos/guia-arquivo.md)
@@ -44,7 +46,7 @@ spotted/
 ├── Documentos/     # Propostas, relatórios, documentação REST e da BD
 ├── Spotted/        # Memória e arquivo documental (estrutura obrigatória)
 ├── postman/        # Testes de todas as rotas da API, respostas e coleção Postman
-└── .github/        # Modelos de issues e pull requests
+└── .github/        # Modelos de issues e pull requests, workflow do APK Android
 ```
 
 ## 🛠️ Tecnologias
@@ -52,11 +54,11 @@ spotted/
 | Camada | Tecnologias |
 |---|---|
 | App | Flutter 3 / Dart, flutter_map (mapa CARTO Dark Matter sobre OpenStreetMap), geolocator, mobile_scanner, http, provider, fl_chart, shared_preferences, url_launcher, flutter_localizations (pt-PT) |
-| Servidor | Node.js 20, Express, mysql2, jsonwebtoken, bcrypt (Socket.io instalado para o chat, ainda não usado) |
+| Servidor | Node.js, Express 5, mysql2, jsonwebtoken, bcrypt, dotenv, cors (Socket.io instalado para o chat, que não chegou a ser feito) |
 | Base de dados | MySQL 8 (Aiven) |
 | Alojamento | API no Render: `https://spotted-htb7.onrender.com/api` |
 | Design | Figma, FigJam |
-| Gestão | GitHub, GitHub Projects, Postman |
+| Gestão | GitHub, GitHub Projects, GitHub Actions (APK Android), Postman |
 
 ## 🚀 Como executar
 
@@ -86,6 +88,12 @@ Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/
 
 **APK Android sem instalar o Android Studio:** cada push para a `dev` ou a `main` que mexa em `app/` compila o APK no GitHub Actions ([`android-apk.yml`](.github/workflows/android-apk.yml)). Descarrega-se em *Actions → APK Android → Artifacts* (fica 7 dias). Precisa do secret `CARTO_KEY` no repositório. Serve só para testes: não publicar o APK, porque leva a chave dos mapas.
 
+### Testes
+```bash
+cd app && flutter test                 # 8 testes da estimativa + 1 de widget
+node postman/testar-rotas.mjs          # 51 testes às 22 rotas da API (Render)
+```
+
 ### Utilizadores de teste
 23 utilizadores `nome@exemplo.pt` (ex.: `ines@exemplo.pt`, `lukas@exemplo.pt`, `ricardo@exemplo.pt`, `beatriz@exemplo.pt`) — palavra-passe `Spotted2026!`
 
@@ -107,4 +115,4 @@ Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/
 
 ---
 
-*Todos os spots, utilizadores e dados usados na app são fictícios. A estimativa de alcoolemia é apenas indicativa e nunca deve ser usada para decidir conduzir.*
+*Os spots são reais (nomes e coordenadas do OpenStreetMap), mas as cartas, preços, horários, utilizadores e avaliações são fictícios. A estimativa de alcoolemia é apenas indicativa e nunca deve ser usada para decidir conduzir.*

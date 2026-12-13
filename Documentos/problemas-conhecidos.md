@@ -1,6 +1,6 @@
 # Problemas conhecidos
 
-Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 12 de dezembro de 2026.
+Lista de problemas encontrados durante o desenvolvimento e ainda por resolver. Atualizado a 13 de dezembro de 2026.
 
 Quando um problema for resolvido, mover para a secção **Resolvidos** com a data e o commit.
 
@@ -49,3 +49,7 @@ Nenhum. A BD foi recriada a 05/12/2026 com o `populate.sql` da convenção, e os
 | N5 | Cada botão registava sempre a primeira bebida da categoria (resolvido com a escolha da bebida num balão, RF09) | 11/12/2026 | ce59e9c |
 | N8 | O modelo descontava eliminação com a taxa já a zero (resolvido: a noite recomeça quando a taxa chega a 0, absorção em 1 h e hora pelo método da bisseção) | 04/12/2026 | 5aada8e · 3be3e73 · 79dbcbb |
 | N7 | A noite nunca terminava (resolvido: o servidor fecha-a ao fim de 6 h sem bebidas; ver O7) | 12/12/2026 | 4f056cb |
+| C1 | Na ficha do spot, tocar várias vezes em "Fazer check-in" mostrava "Check-in feito" sem o check-in ser feito (o botão fazia GPS mas tinha o ícone do QR) | 13/12/2026 | ef1ee4b |
+| C2 | Os check-ins com mais de 4 h ficavam sem hora de fim na BD (resolvido: o servidor fecha-os com a hora do check-in + 4 h) | 13/12/2026 | ef1ee4b |
+| C3 | O aviso "fora da área permitida" ficava no ecrã de Check-in até reabrir a app (resolvido: desaparece ao fim de 10 s ou ao mudar de separador) | 13/12/2026 | 24e13f5 |
+| O8 | 3 dos 8 testes da estimativa ainda esperavam os valores do modelo antigo e falhavam | 13/12/2026 | 501dc9e |

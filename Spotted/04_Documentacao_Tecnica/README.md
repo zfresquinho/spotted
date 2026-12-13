@@ -1,6 +1,6 @@
 # Documentação técnica — Spotted
 
-Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 12 de dezembro de 2026 (versão final, 3.ª entrega).
+Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 13 de dezembro de 2026 (versão final, 3.ª entrega).
 
 | Item | Onde |
 |---|---|
@@ -10,7 +10,7 @@ Ficheiros técnicos do projeto (ponto 9.2.1.4 do briefing). Atualizado a 12 de d
 | d. Capturas da aplicação | [`02_Imagens/`](../02_Imagens/) |
 | e. Repositório Git | https://github.com/zfresquinho/spotted |
 | Documentação REST | [`Documentos/api.md`](../../Documentos/api.md) (formato Bocoup) |
-| Relatório intermédio | [`Documentos/g09-relatorio-intermedio.md`](../../Documentos/g09-relatorio-intermedio.md) |
+| Relatórios | [intermédio](../../Documentos/g09-relatorio-intermedio.md) · [final (PDF)](../../Documentos/g09-relatorio-final.pdf) |
 
 ## a. Arquitetura do sistema
 
@@ -37,7 +37,7 @@ flowchart TB
 
 - A API corre no **Render** (`https://spotted-htb7.onrender.com/api`) e a BD MySQL no **Aiven**. A app escolhe o servidor pelo `API_URL` do `.env`.
 - A estimativa de alcoolemia é calculada **no dispositivo** (`BACCalculador`, modelo de Widmark).
-- A validação do check-in (distância por Haversine, raio de 100 m, janela de 4 h) é feita **no servidor**, para não poder ser contornada.
+- A validação do check-in (distância por Haversine, raio de 100 m, janela de 4 h) é feita **no servidor**, para não poder ser contornada. Os check-ins com mais de 4 h são fechados sozinhos pelo servidor.
 
 | Camada | Pastas no repositório |
 |---|---|

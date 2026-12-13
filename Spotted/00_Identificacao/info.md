@@ -10,7 +10,7 @@
 | **6. Docente(s)** | Fabio Guilherme (Projeto de Desenvolvimento Móvel) · João Monge (Programação de Dispositivos Móveis) · Miguel Boavida (Bases de Dados) · Nathan Campos e Pedro Rosa (Redes e Comunicação de Dados) · Paula Neves (Interfaces e Usabilidade) · André Torcato e Ricardo Sousa (Matemática Discreta) |
 | **7. Estudantes participantes** | Ver tabela abaixo |
 | **8. Palavras-chave** | Vida noturna; geolocalização; check-in por QR Code; avaliações verificadas; consumo responsável; estimativa de alcoolemia; método da bisseção; Flutter; Node.js; MySQL |
-| **9. Tecnologias utilizadas** | Flutter 3 / Dart, Node.js 20, Express, MySQL 8 (Aiven), Render, flutter_map com mapas CARTO/OpenStreetMap, JWT, bcrypt, Figma, GitHub, GitHub Projects, Postman |
+| **9. Tecnologias utilizadas** | Flutter 3 / Dart, Node.js, Express 5, MySQL 8 (Aiven), Render, flutter_map com mapas CARTO/OpenStreetMap, JWT, bcrypt, Figma, GitHub, GitHub Projects, GitHub Actions, Postman |
 
 ## Estudantes
 

@@ -1,15 +1,15 @@
 # Spotted — app Flutter
 
-O repositório guarda só o código Dart (`lib/`) e o `pubspec.yaml`. As pastas de cada plataforma (`android/`, `ios/`…) geram-se **uma vez**, em cada computador:
+O repositório tem o código Dart (`lib/`), os testes (`test/`) e as pastas `android/` e `ios/`. Para correr:
 
 ```bash
 cd app
-flutter create . --project-name spotted --org pt.iade.spotted --platforms android,ios
+cp .env.example .env      # preencher a CARTO_KEY
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=.env
 ```
 
-> O `flutter create .` não substitui o `lib/main.dart` que já existe, só acrescenta o que falta. Depois de gerar `android/` e `ios/`, façam *commit* dessas pastas (o `.gitignore` já exclui o que é temporário), para todos terem a mesma configuração.
+> Não façam *commit* dos ficheiros que o Flutter gera sozinho a cada compilação: `GeneratedPluginRegistrant.java/.m`, `ios/Flutter/ephemeral/…/Package.swift` e `flutter_native_integration.env`.
 
 ## Configuração (`.env`)
 
@@ -27,6 +27,18 @@ flutter run --dart-define-from-file=.env
 
 O `.env` não vai para o GitHub (está no `.gitignore`). Os valores só são lidos no arranque: depois de os mudar, é preciso parar e voltar a correr a app (o hot restart não chega). No VS Code, a configuração "Spotted" do `.vscode/launch.json` já passa o `--dart-define-from-file=.env`.
 
+## Testes
+
+```bash
+flutter test      # 8 testes da estimativa (test/bac_calculador_test.dart) + 1 de widget
+```
+
+Os testes da estimativa usam a noite do Anexo B do relatório final, calculada à mão (0,709 g/L à 01:00 e abaixo de 0,5 g/L às 02:23:29).
+
+## APK Android (sem Android Studio)
+
+Cada push para a `dev` ou a `main` que mexa em `app/` compila o APK no GitHub Actions ([`android-apk.yml`](../.github/workflows/android-apk.yml)). Descarrega-se em *Actions → APK Android → Artifacts* (fica 7 dias) e instala-se no telemóvel abrindo o ficheiro (é preciso permitir "instalar apps desta origem"). Precisa do secret `CARTO_KEY` no repositório. Serve só para testes: não publicar o APK, porque leva a chave dos mapas.
+
 ## Instalar num iPhone
 
 ```bash
@@ -39,6 +51,16 @@ Na primeira vez: ativar o Modo de programador no iPhone, escolher a equipa (Team
 
 O Android bloqueia `http://` por omissão. Em `android/app/src/main/AndroidManifest.xml`, acrescentar à tag `<application>` `android:usesCleartextTraffic="true"` e, antes dela, `<uses-permission android:name="android.permission.INTERNET"/>`. Com a API no Render (`https://`) isto não é preciso.
 
+## Ícone da app
+
+Os originais estão em `assets/icon/` (`icon.png` com 1024 × 1024 px e `icon-foreground.png` para o ícone adaptativo do Android). Para voltar a gerar os ícones das duas plataformas:
+
+```bash
+/opt/homebrew/share/flutter/bin/dart run flutter_launcher_icons
+```
+
+Usar o `dart` do Flutter (o do Homebrew não encontra o SDK). A ferramenta muda por engano uma linha do `ios/Runner.xcodeproj/project.pbxproj` (`ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS`): reverter essa alteração antes do commit.
+
 ## Arquitetura (MVC)
 
 ```
@@ -50,7 +72,7 @@ lib/
 ├── views/
 │   ├── screens/         # um ficheiro por ecrã
 │   └── widgets/         # componentes reutilizáveis
-└── utils/               # tema, configuração, cálculo da estimativa (BacCalculator)
+└── utils/               # tema, configuração, cálculo da estimativa (BACCalculador)
 ```
 
 Regra: as views nunca chamam a API diretamente; passam sempre por um controller.

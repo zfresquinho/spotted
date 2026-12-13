@@ -1,6 +1,6 @@
 # Memória Descritiva — Spotted
 
-> Versão final (3.ª entrega). Atualizada a 12/12/2026.
+> Versão final (3.ª entrega). Atualizada a 13/12/2026.
 
 ## a. Identificação
 
@@ -101,7 +101,7 @@ Manual do utilizador com capturas de cada ecrã: [`Documentos/manual-utilizador.
 
 ### ii. Limitações
 - O chat por spot, as denúncias e os bloqueios (RF12–14) não foram feitos; as tabelas existem na BD.
-- A app foi testada em telemóveis físicos com iOS (iPhone 14 Pro Max) e Android (APK compilado no GitHub Actions, 13/12/2026); não há testes automáticos de interface.
+- A app foi testada em telemóveis físicos com iOS (iPhone 14 Pro Max, iOS 26.6.2) e Android (Xiaomi 12, Android 13, APK compilado no GitHub Actions); não há testes automáticos de interface.
 - A estimativa de alcoolemia é indicativa: usa um modelo simplificado (absorção linear e eliminação constante) e não deve ser usada para decidir conduzir.
 - Não se pode apagar um consumo registado por engano, nem terminar a noite manualmente (fecha sozinha 6 h depois da última bebida).
 - A média das avaliações é simples; a média bayesiana só existe numa consulta de exemplo.
@@ -111,5 +111,5 @@ Manual do utilizador com capturas de cada ecrã: [`Documentos/manual-utilizador.
 - Chat efémero por spot (Socket.io) com denúncias e bloqueios.
 - Apagar consumos e terminar a noite manualmente.
 - Média bayesiana nas classificações.
-- Testes num telemóvel Android e publicação nas lojas.
+- Publicação nas lojas (App Store e Google Play).
 - Modelo de absorção mais realista na estimativa de alcoolemia.
