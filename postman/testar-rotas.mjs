@@ -221,7 +221,7 @@ node postman/testar-rotas.mjs                              # API online (Render)
 node postman/testar-rotas.mjs http://localhost:3000/api    # servidor local
 \`\`\`
 
-Para usar no Postman: importar [\`Spotted.postman_collection.json\`](Spotted.postman_collection.json) e correr a coleção pela ordem (Run collection). O login guarda o token e o check-in guarda o \`idCheckin\` nas variáveis da coleção. Antes de cada execução, mudar o email nos pedidos de registo e login, porque o email não pode repetir.
+Para usar no Postman: importar [\`Spotted.postman_collection.json\`](Spotted.postman_collection.json) e um dos environments ([\`Spotted.postman_environment.json\`](Spotted.postman_environment.json) para o Render ou [\`Spotted-local.postman_environment.json\`](Spotted-local.postman_environment.json) para o servidor local), e correr a coleção pela ordem (Run collection). O login guarda o token e o check-in guarda o \`idCheckin\` nas variáveis da coleção. Antes de cada execução, mudar o email nos pedidos de registo e login, porque o email não pode repetir.
 `);
 
   await writeFile(join(PASTA, "Spotted.postman_collection.json"), JSON.stringify(colecao(), null, 2) + "\n");

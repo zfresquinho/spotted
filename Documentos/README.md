@@ -5,7 +5,7 @@ Todos os relatórios do projeto, em Markdown e no PDF exportado que é entregue 
 | Ficheiro | Conteúdo |
 |---|---|
 | `g09-proposta-v1.md` / `.pdf` | Proposta inicial (1.ª entrega, 02/10) |
-| `g09-relatorio-intermedio.md` / `.pdf` / `.docx` | Relatório intermédio (2.ª entrega, 06/11) |
+| `g09-relatorio-intermedio.md` / `.pdf` | Relatório intermédio (2.ª entrega, 06/11) |
 | `g09-relatorio-final.md` / `.pdf` | Relatório final (3.ª entrega, 11/12) |
 | `api.md` | Documentação REST (formato Bocoup) |
 | `img/` | Imagens dos relatórios e do manual (`img/manual/`) |
