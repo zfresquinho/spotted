@@ -101,7 +101,7 @@ Manual do utilizador com capturas de cada ecrã: [`Documentos/manual-utilizador.
 
 ### ii. Limitações
 - O chat por spot, as denúncias e os bloqueios (RF12–14) não foram feitos; as tabelas existem na BD.
-- A app só foi testada num telemóvel físico com iOS (iPhone 14 Pro Max); não foi testada num Android físico.
+- A app foi testada em telemóveis físicos com iOS (iPhone 14 Pro Max) e Android (APK compilado no GitHub Actions, 13/12/2026); não há testes automáticos de interface.
 - A estimativa de alcoolemia é indicativa: usa um modelo simplificado (absorção linear e eliminação constante) e não deve ser usada para decidir conduzir.
 - Não se pode apagar um consumo registado por engano, nem terminar a noite manualmente (fecha sozinha 6 h depois da última bebida).
 - A média das avaliações é simples; a média bayesiana só existe numa consulta de exemplo.

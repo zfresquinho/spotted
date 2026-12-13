@@ -84,6 +84,8 @@ flutter run --dart-define-from-file=.env
 Sem `API_URL`, a app usa o servidor local. Com o valor do `.env.example`, usa a API online no Render.
 Mais detalhes (emulador vs. telemóvel, HTTP no Android) em [app/README.md](app/README.md).
 
+**APK Android sem instalar o Android Studio:** cada push para a `dev` ou a `main` que mexa em `app/` compila o APK no GitHub Actions ([`android-apk.yml`](.github/workflows/android-apk.yml)). Descarrega-se em *Actions → APK Android → Artifacts* (fica 7 dias). Precisa do secret `CARTO_KEY` no repositório. Serve só para testes: não publicar o APK, porque leva a chave dos mapas.
+
 ### Utilizadores de teste
 23 utilizadores `nome@exemplo.pt` (ex.: `ines@exemplo.pt`, `lukas@exemplo.pt`, `ricardo@exemplo.pt`, `beatriz@exemplo.pt`) — palavra-passe `Spotted2026!`
 
