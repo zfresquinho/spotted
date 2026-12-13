@@ -71,6 +71,7 @@ exports.gps = async (req, res, next) => {
             });
         }
 
+        await Checkin.fecharExpirados(); // check-ins com mais de 4 h ficam terminados
         const resultado = await Checkin.criar({
             idUtilizador: req.utilizadorId,
             idSpot,
@@ -111,6 +112,7 @@ exports.qr = async (req, res, next) => {
             });
         }
 
+        await Checkin.fecharExpirados(); // check-ins com mais de 4 h ficam terminados
         const resultado = await Checkin.criar({
             idUtilizador: req.utilizadorId,
             idSpot: spot.id,
@@ -133,6 +135,7 @@ exports.qr = async (req, res, next) => {
 // Consultar check-ins ativos do utilizador autenticado
 exports.listarAtivos = async (req, res, next) => {
     try {
+        await Checkin.fecharExpirados(); // check-ins com mais de 4 h ficam terminados
         const checkins = await Checkin.listarAtivos(req.utilizadorId);
         res.json(checkins);
     } catch (error) {
