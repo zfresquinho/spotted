@@ -108,7 +108,7 @@ class CheckinScreen extends StatelessWidget {
       backgroundColor: Tema.superficie,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
-      builder: (_) => SafeArea(
+      builder: (painel) => SafeArea(
         child: SingleChildScrollView(
           // se mesmo assim não couber (ecrã pequeno), dá para fazer scroll
           child: Padding(
@@ -127,7 +127,10 @@ class CheckinScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 for (final p in perto)
                   _cartaoSpot(p.spot, p.metros, () {
-                    Navigator.pop(context);
+                    // Fecha só o painel (com o context dele): dois toques
+                    // rápidos não podem fechar também o ecrã por baixo.
+                    if (c.aCarregar) return;
+                    Navigator.pop(painel);
                     c.iniciarCheckin(p.spot.id);
                   }),
               ],

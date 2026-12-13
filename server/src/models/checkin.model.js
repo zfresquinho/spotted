@@ -2,6 +2,18 @@
 // Model: operações SQL relacionadas com os check-ins
 const db = require('../config/db');
 
+// Fecha os check-ins "esquecidos": abertos há mais de 4 horas.
+// O fim fica a hora em que expiraram (feito + 4 h), não a hora em que o fechámos.
+// Corre antes de criar ou listar check-ins, como as noites (Noite.fecharParadas).
+exports.fecharExpirados = async () => {
+    await db.query(
+        `UPDATE checkin
+         SET che_terminado_em = che_feito_em + INTERVAL 4 HOUR
+         WHERE che_terminado_em IS NULL
+           AND che_feito_em < NOW() - INTERVAL 4 HOUR`
+    );
+};
+
 // Procurar um Spot pelo seu identificador
 exports.obterSpotPorId = async (idSpot) => {
     const [rows] = await db.query(

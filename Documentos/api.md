@@ -425,7 +425,7 @@ Faz check-in num spot se o utilizador estiver dentro do raio permitido.
     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
     -d '{"idSpot":1,"latitude":38.70892,"longitude":-9.14331,"accuracy":12}'
   ```
-* **Notas:** a distância é calculada com a fórmula de Haversine. O raio (`CHECKIN_GPS_RADIUS_METERS`) e a precisão máxima (`CHECKIN_GPS_MAX_ACCURACY_METERS`) vêm do `.env` e valem 100 m por omissão. Um check-in conta como ativo durante 4 horas ou até ser feito o checkout. O utilizador pode ter check-ins ativos em vários spots ao mesmo tempo, mas não dois no mesmo spot (a criação usa uma transação com `FOR UPDATE` para evitar duplicados).
+* **Notas:** a distância é calculada com a fórmula de Haversine. O raio (`CHECKIN_GPS_RADIUS_METERS`) e a precisão máxima (`CHECKIN_GPS_MAX_ACCURACY_METERS`) vêm do `.env` e valem 100 m por omissão. Um check-in conta como ativo durante 4 horas ou até ser feito o checkout. Os check-ins com mais de 4 horas são fechados sozinhos (`che_terminado_em` = hora do check-in + 4 h) sempre que se cria ou lista um check-in. O utilizador pode ter check-ins ativos em vários spots ao mesmo tempo, mas não dois no mesmo spot (a criação usa uma transação com `FOR UPDATE` para evitar duplicados).
 
 ---
 

@@ -7,6 +7,8 @@ class SpotAcoesWidget extends StatelessWidget {
   final VoidCallback? onChat;
   final bool temCheckin;
   final bool jaAvaliou;
+  /// Há um check-in a correr: o botão fica desligado até chegar a resposta.
+  final bool aCarregar;
 
   const SpotAcoesWidget(
       {super.key,
@@ -14,7 +16,8 @@ class SpotAcoesWidget extends StatelessWidget {
       this.onAvaliar,
       this.onChat,
       this.temCheckin = false,
-      this.jaAvaliou = false});
+      this.jaAvaliou = false,
+      this.aCarregar = false});
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +27,14 @@ class SpotAcoesWidget extends StatelessWidget {
           children: [
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: !temCheckin ? onCheckin : (jaAvaliou ? null : onAvaliar),
-                icon: Icon(temCheckin ? Icons.star : Icons.qr_code_scanner),
+                onPressed: !temCheckin
+                    ? (aCarregar ? null : onCheckin)
+                    : (jaAvaliou ? null : onAvaliar),
+                // Na ficha o check-in é por GPS (o QR é no separador Check-in).
+                icon: Icon(temCheckin ? Icons.star : Icons.my_location),
                 label: Text(
                     !temCheckin
-                        ? "Fazer check-in"
+                        ? (aCarregar ? "A fazer check-in..." : "Check-in por GPS")
                         : (jaAvaliou ? "Já avaliaste" : "Avaliar"),
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold)),

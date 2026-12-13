@@ -74,7 +74,7 @@ O relatório final deve manter a estrutura do intermédio (`Documentos/g09-relat
 - **Dicionário de Dados / BD Report:** entregues num relatório à parte para Bases de Dados (já existe). Aqui basta referi-lo; a base está em `Documentos/contexto_bd.md`.
 - **Testes de usabilidade** (`Spotted/06_Dados_Investigacao/interfaces-fase2-testes-usabilidade.pdf`, entregue a 10/12): feitos com **3 participantes** sobre o **protótipo Figma** (9 ecrãs), por walkthrough, think aloud e gravação de ecrã. Só o P1 respondeu ao SUS: **92,5/100**. Problema principal (U1): a entrada para avaliar o spot (menu ⋮ do chat) não se encontrava — 2 dos 3 participantes procuraram avaliar no campo de mensagem. **Na app final, "Avaliar" é um botão visível na ficha do spot depois do check-in**, o que responde a este problema. Limitações apontadas no próprio relatório: só 1 SUS, gravações sem som, um participante viu o caminho ideal. Usar só o que está no relatório.
 - **Bisseção validada à mão:** feita agora — ver o exemplo resolvido na secção 9 (pode ir como anexo do relatório).
-- **Poster, vídeo, slides e manual do utilizador:** **ainda por fazer** (as pastas `Spotted/03_Videos/` e `Spotted/05_Artefactos/` estão vazias).
+- **Poster, vídeo e manual do utilizador:** feitos (`Spotted/05_Artefactos/`, `Spotted/03_Videos/demonstracao.mp4`, `Documentos/manual-utilizador.md`). **Slides: por fazer.**
 
 ## 6. Guiões de teste (atualizar a secção 6)
 
@@ -91,15 +91,15 @@ Os guiões do intermédio continuam válidos, com estas mudanças:
 | 23/11–04/12 (S5) | Ficha do spot (RF05), avaliar spot (RF08), RF17, bisseção, convenção da BD, Aiven |
 | 05–12/12 (S6) | Diálogos, BD na convenção em produção, design final, RF09, RF11, RF15, RF16, RF18, testes da API, documentação |
 
-Poster, vídeo, slides e manual: ainda por fazer. Testes de usabilidade: ver as datas no relatório de Interfaces.
+Poster, vídeo e manual: feitos (dezembro de 2026). Slides: por fazer. Testes de usabilidade: ver as datas no relatório de Interfaces.
 
 ## 8. Equipa
 
 | Nome | N.º | Área principal |
 |---|---|---|
-| José Caeiro | 20231048 | Gestão de projeto, API, Base de Dados, Matemática Discreta |
-| Ivanildo Durão | 20252389 | UX/UI e usabilidade |
-| Martim Perfeito | 20251863 | App Flutter |
+| José Caeiro | 20231048 | Gestão de projeto, API Node.js e alojamento, Base de Dados, Matemática Discreta |
+| Martim Perfeito | 20251863 | App Flutter, gestão e relatórios, pesquisa, mockups e testes de usabilidade, Base de Dados, Matemática Discreta |
+| Ivanildo Durão | 20252389 | Apoio na app Flutter e nos relatórios |
 
 ## 9. Exemplo resolvido à mão: estimativa e bisseção (Matemática Discreta)
 
