@@ -59,9 +59,9 @@ Flutter 3 / Dart (provider, flutter_map, geolocator, mobile_scanner, fl_chart, s
 
 | Elemento | Papel principal |
 |---|---|
-| José Caeiro (20231048) | Gestão de projeto, API Node.js, Base de Dados, Matemática Discreta |
-| Ivanildo Durão (20252389) | UX/UI e usabilidade |
-| Martim Perfeito (20251863) | App Flutter |
+| José Caeiro (20231048) | Gestão de projeto, API Node.js e alojamento, Base de Dados, Matemática Discreta |
+| Martim Perfeito (20251863) | App Flutter, gestão e relatórios, pesquisa, mockups e testes de usabilidade, Base de Dados, Matemática Discreta |
+| Ivanildo Durão (20252389) | Apoio na app Flutter e nos relatórios |
 
 ## e. Resultados
 

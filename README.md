@@ -28,10 +28,11 @@ App móvel de vida noturna em Lisboa: mapa de *spots* (bares, discotecas, roofto
 
 | Nome | N.º de estudante | Área principal |
 |---|---|---|
-| José Caeiro | 20231048 | Gestão de projeto, Matemática Discreta |
-| Ivanildo Durão | 20252389 | UX/UI e usabilidade |
-| Martim Perfeito | 20251863 | App Flutter |
-| José Caeiro | 20231048 | API Node.js, Redes e Base de Dados |
+| José Caeiro | 20231048 | Gestão de projeto, API Node.js e alojamento, Base de Dados, Matemática Discreta |
+| Martim Perfeito | 20251863 | App Flutter, gestão e relatórios, pesquisa, mockups e testes de usabilidade, Base de Dados, Matemática Discreta |
+| Ivanildo Durão | 20252389 | Apoio na app Flutter e nos relatórios |
+
+Percentagens por tarefa no relatório final (secção 2).
 
 ## 🧱 Estrutura do repositório
 
