@@ -3,8 +3,8 @@ import 'package:spotted/models/bebida.dart';
 import 'package:spotted/models/consumo.dart';
 import 'package:spotted/utils/bac_calculador.dart';
 
-/// Valida o BACCalculador contra a noite do Ricardo (populate.sql),
-/// calculada à mão: 75 kg, sexo M, r = 0,68, beta = 0,15 g/L/h.
+/// Valida o BACCalculador contra noites calculadas à mão:
+/// 75 kg, sexo M, r = 0,68, beta = 0,15 g/L/h, absorção ao longo de 1 h.
 void main() {
   const caneca = Bebida(id: 2, nome: 'Caneca', categoria: 'Cerveja', volumeMl: 500, teorAlcool: 5.0);
   const agua = Bebida(id: 9, nome: 'Água', categoria: 'Sem alcool', volumeMl: 330, teorAlcool: 0.0);
@@ -27,18 +27,36 @@ void main() {
       expect(ricardo.taxaEm(DateTime.parse('2026-09-26 23:00:00')), 0);
     });
 
-    test('taxa às 23:10: 19,73 g / 51 = 0,387 g/L', () {
-      expect(ricardo.taxaEm(DateTime.parse('2026-09-26 23:10:00')), closeTo(0.387, 0.001));
+  });
+
+  // Noite do Anexo B do relatório final, feita à mão:
+  // 23:00 caneca, 23:30 caneca, 00:00 shot; r·P = 0,68 × 75 = 51.
+  // Cada bebida é absorvida ao longo de 1 h.
+  final noiteAnexoB = BACCalculador(pesoKg: 75, sexo: 'M', consumos: [
+    consumo(1, '2026-09-26 23:00:00', caneca),
+    consumo(2, '2026-09-26 23:30:00', caneca),
+    consumo(3, '2026-09-27 00:00:00', shot),
+  ]);
+
+  group('Noite do Anexo B', () {
+    test('00:00: 29,5875 g / 51 - 0,15 x 1 h = 0,430 g/L (absorção a meio)', () {
+      expect(noiteAnexoB.taxaEm(DateTime.parse('2026-09-26 23:30:00')), closeTo(0.118, 0.001));
+      expect(noiteAnexoB.taxaEm(DateTime.parse('2026-09-27 00:00:00')), closeTo(0.430, 0.001));
     });
 
-    test('taxa às 00:45: 51,44 g / 51 - 0,15 x 1,58 h = 0,771 g/L', () {
-      expect(ricardo.taxaEm(DateTime.parse('2026-09-27 00:45:00')), closeTo(0.771, 0.001));
+    test('01:00: 51,443 g / 51 - 0,15 x 2 h = 0,709 g/L (tudo absorvido)', () {
+      expect(noiteAnexoB.taxaEm(DateTime.parse('2026-09-27 01:00:00')), closeTo(0.709, 0.001));
     });
 
-    test('fica abaixo de 0,5 g/L às 02:33', () {
-      expect(ricardo.horaAbaixoDe(0.5), DateTime.parse('2026-09-27 02:33:28'));
+    test('bisseção: abaixo de 0,5 g/L às 02:23:29 (exato: 02:23:28)', () {
+      final hora = noiteAnexoB.horaAbaixoDe(0.5)!;
+      expect(hora, DateTime.parse('2026-09-27 02:23:29'));
+      // precisão pedida: menos de 1 minuto em relação à solução exata
+      expect(hora.difference(DateTime.parse('2026-09-27 02:23:28')).inSeconds.abs(), lessThan(60));
     });
+  });
 
+  group('Noite do Ricardo (série)', () {
     test('série começa na primeira bebida e acaba em zero', () {
       final pontos = ricardo.serie();
       expect(pontos.first.$1, DateTime.parse('2026-09-26 23:10:00'));
