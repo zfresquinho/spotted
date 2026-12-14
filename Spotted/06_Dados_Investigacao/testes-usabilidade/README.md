@@ -16,5 +16,3 @@ As gravações mostram só o ecrã: não há imagens dos participantes. Não tê
 
 - Os resultados completos (sucesso e tempo por tarefa, problemas U1–U4, SUS) estão no relatório da Fase 2: [`../interfaces-fase2-testes-usabilidade.pdf`](../interfaces-fase2-testes-usabilidade.pdf).
 - Há um resumo no [relatório final](../../../Documentos/g09-relatorio-final.md#anexo-c--testes-de-usabilidade-e-problemas-conhecidos), Anexo C.
-
-**Limitações:** amostra pequena (n = 3); gravações sem som; só o P1 respondeu ao SUS (92,5/100); o P2 não seguiu a ordem do guião e o P3 leu os cenários na folha do observador. Algumas tarefas do P2 e do P3 não ficaram gravadas.
